@@ -77,7 +77,7 @@
     revealB.addEventListener('click', () => {
       list.innerHTML = '';
       for (const [name, from, place, day] of CHAIN) list.append(h('div', { class: 'case', style: `--c:${COL[place]}` }, h('b', null, name), h('span', null, place), h('em', null, 'day ' + day), h('i', null, from ? 'caught it from ' + from : 'brought it into the town')));
-      say.textContent = 'Cases 9 and 11 were at the café, but their genomes sit with the school and the ward: they caught it from Case 3 and Case 7, and took it to the café. Public health teams used exactly this reasoning during the COVID-19 pandemic, when the COG-UK consortium sequenced more than two million genomes of the virus in the UK.';
+      say.textContent = 'Cases 9 and 11 were at the café, but their genomes sit with the school and the ward: they caught it from Case 3 and Case 7, and took it to the café. Public health teams used exactly this reasoning during the COVID-19 pandemic, when more than two million genomes of the virus were sequenced in the UK.';
       api.emit('outbreak:reveal', 1);
     });
     seedB.addEventListener('click', () => { seed = Math.floor(Math.random() * 1e9); build(); say.textContent = 'A new outbreak, with different random mutations. Sequence the samples again.'; });
