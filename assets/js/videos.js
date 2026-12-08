@@ -77,5 +77,11 @@ window.LP.videos = {
     brief: 'A biocurator shows how a finding in a published paper becomes a structured entry in a public database, and why checking every detail matters.' },
   'm09-career': { who: 'biocurator', minutes: 3, youtube: '', file: '',
     title: 'Careers in biological data',
-    brief: 'Biocurators and data scientists describe their routes in, the mix of biology and computing in their work, and the databases that doctors and scientists rely on.' }
+    brief: 'Biocurators and data scientists describe their routes in, the mix of biology and computing in their work, and the databases that doctors and scientists rely on.' },
+  'm10-guide': { who: 'consultant-geneticist', minutes: 2, youtube: '', file: '',
+    title: 'Meet the consultant geneticist',
+    brief: 'A clinical geneticist describes a clinic appointment: taking a family history, examining a child, and deciding whether to offer whole genome sequencing.' },
+  'm10-career': { who: 'consultant-geneticist', minutes: 3, youtube: '', file: '',
+    title: 'Becoming a clinical geneticist',
+    brief: 'The route through medicine into clinical genetics, what the work involves, and a family whose diagnosis made a difference (with their permission, or as an anonymised story).' }
 };

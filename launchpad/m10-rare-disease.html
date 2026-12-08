@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rare disease and the whole genome. Launchpad module 10</title>
+<meta name="description" content="Launchpad module 10, with the consultant geneticist: new mutations and meiosis, filtering a whole genome with Boolean logic, matching a child's features to a gene, Bayes' theorem and screening, and sequencing every newborn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m10-rare-disease">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="trio" data-time="7">
+  <h2>A child without a diagnosis</h2>
+  <div class="guide" data-who="consultant-geneticist">
+    <p>Hello, I'm a consultant clinical geneticist: a doctor who specialises in genetic conditions, for children and adults.</p>
+    <p>This morning I met Maya, who is four. She was slow to sit, crawl and walk, she says only a few words, and she has some unusual features that I noticed when I examined her. She has had many tests, all normal. Her parents have been searching for an answer for years: families call it the diagnostic odyssey. Today I can offer something that did not exist when I trained: sequencing the whole genome of Maya and both her parents, through the NHS.</p>
+  </div>
+  <div class="video" data-video="m10-guide"></div>
+  <p>A condition is called rare in the UK if it affects fewer than 1 person in 2,000. There are more than 7,000 rare conditions, so although each is rare, together they will affect about 1 person in 17 at some point in their lives. Most have a genetic cause.</p>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>explain how new mutations arise, and how meiosis creates genetic variation;</li>
+    <li>use Boolean logic to filter millions of variants down to a few;</li>
+    <li>match a patient's features to a gene, giving rare features more weight;</li>
+    <li>use Bayes' theorem to work out what a positive screening result means;</li>
+    <li>discuss whether every newborn baby's genome should be sequenced.</li>
+  </ul>
+  <div class="q" data-q="m10-warm" data-type="num" data-answer="2000" data-tol="0">
+    <p class="q-text">In the UK, a condition is rare if it affects fewer than 1 person in how many?</p>
+    <div class="q-model">2,000.</div>
+  </div>
+</section>
+
+<section class="chapter" id="denovo" data-lab="denovo" data-time="16">
+  <h2>Where new variants come from</h2>
+  <p>We inherit most of our variants from our parents, but not all. Every time a cell copies its DNA, there is a tiny chance of a mistake, and DNA is also damaged by chemicals and radiation. A mutation in a cell that makes eggs or sperm can be passed on: the child then has a <dfn data-def="A variant that is present in a child but in neither parent.">de novo</dfn> variant that neither parent has. On average, each of us has around 60 of them.</p>
+  <p>Most come from the father, and the older he is, the more there are: about one and a half extra for each year of his age, compared with fewer than half a one for each year of the mother's. The reason is cell division. A woman's eggs are formed before she is born, but the cells that make sperm keep dividing throughout a man's life, copying their DNA each time.</p>
+  <p>Meiosis creates variation in other ways too. <strong>Crossing over</strong> swaps sections between the chromosomes of each pair, and <strong>independent assortment</strong> shuffles which chromosome of each pair goes into each egg or sperm. So, apart from identical twins, every child's genome is new.</p>
+  <p>Almost all new mutations are harmless. But when one damages an important gene, it can cause a condition in a child whose parents are both unaffected. In a UK study of more than 4,000 families of children with severe developmental disorders, about 4 in 10 of the children were estimated to have a harmful de novo mutation.</p>
+  <button class="try" type="button" data-open-lab="denovo">Simulate a child's genome</button>
+  <div class="activity">
+    <p class="act-t">Count new mutations</p>
+    <ol class="steps">
+      <li data-task="m10-dn1" data-auto="denovo:sim">Simulate a few children with parents aged 30. How many new mutations land in protein-coding sequence?</li>
+      <li data-task="m10-dn2" data-auto="denovo:olddad">Make the father 45 or older. What changes?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m10-dad">
+    <p class="q-text">Why do most new mutations come from the father?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. More divisions mean more DNA copying, and more chances for copying errors.">The cells that make sperm keep dividing throughout life, copying their DNA each time</li>
+      <li data-why="Sperm and eggs carry the same amount of DNA (one copy of each chromosome).">Sperm contain more DNA than eggs</li>
+      <li data-why="Eggs are not protected from mutation; they simply go through far fewer divisions.">Eggs cannot mutate</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-age" data-type="num" data-answer="15" data-tol="1.5">
+    <p class="q-text">About how many more new mutations would we expect from a father aged 40 than from one aged 30, at about 1.5 per year?</p>
+    <div class="q-model">1.5 × 10 = 15 more, on average.</div>
+  </div>
+  <div class="q" data-q="m10-meiosis" data-type="multi">
+    <p class="q-text">Which of these create genetic variation in meiosis? Choose all that apply.</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: sections are exchanged between the chromosomes of a pair.">Crossing over</li>
+      <li data-correct data-why="Yes: each pair lines up and separates independently of the others.">Independent assortment</li>
+      <li data-why="DNA replication copies the chromosomes before meiosis; it is not designed to create variation, although its rare mistakes are mutations.">Making exact copies of each chromosome</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-recur">
+    <p class="q-text">Maya's condition is caused by a de novo variant. Her parents ask about the chance for a future child. What is the best answer?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. The variant is not in their blood, so the chance is low, but occasionally a parent carries it in some of their egg or sperm cells (germline mosaicism), so it is not zero.">Low, usually around 1 in 100, but not zero</li>
+      <li data-why="A dominant condition carried by a parent would give 1 in 2, but neither parent carries this variant in their blood.">1 in 2</li>
+      <li data-why="It is very low, but a parent can carry the variant in some egg or sperm cells, so it is not impossible.">Zero</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="filter" data-lab="trio" data-time="16">
+  <h2>One change among millions</h2>
+  <p>Maya's genome differs from the reference genome at about 4.5 million places. Nearly all are common, harmless variants. Bioinformatic filters cut the list down step by step: remove poor-quality calls, keep only rare variants, keep those that change a protein, and keep those in genes linked to disease.</p>
+  <p>Sequencing both parents (a <strong>trio</strong>) is powerful: it shows which variants are new in the child, and whether two variants in the same gene came from different parents, which matters for recessive conditions. The last filters are <strong>Boolean</strong> conditions, combined with AND, OR and NOT. For each variant, the computer evaluates a condition like this and keeps the variant only if the result is TRUE:</p>
+  <p class="formula">(de_novo OR recessive) AND in_panel</p>
+  <p>NHS laboratories use <strong>panels</strong>: lists of genes known to cause each kind of condition, agreed by experts and kept in Genomics England's PanelApp.</p>
+  <button class="try" type="button" data-open-lab="trio">Filter Maya's variants</button>
+  <div class="activity">
+    <p class="act-t">Build a filter</p>
+    <ol class="steps">
+      <li data-task="m10-f1" data-auto="trio:found">Combine the conditions until three or fewer variants are left, with the right one among them.</li>
+      <li data-task="m10-f2" data-auto="trio:filter==1" data-optional>If you have time: add the loss-of-function condition. What would you lose if the cause were a missense variant?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m10-bool">
+    <p class="q-text">A variant was inherited from Maya's mother only, is in a gene on the panel, and there is no second variant in that gene. Does it pass the filter <code>(de_novo OR recessive) AND in_panel</code>?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. de_novo is FALSE and recessive is FALSE, so the bracket is FALSE, and FALSE AND TRUE is FALSE.">No: the bracket is FALSE, so the whole condition is FALSE</li>
+      <li data-why="in_panel is TRUE, but AND needs both sides to be TRUE.">Yes: it is in the panel</li>
+      <li data-why="Every part has a definite value here: work it out.">It cannot be decided</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-trio-why">
+    <p class="q-text">Why sequence both parents as well as the child?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Without the parents, you cannot tell new variants from inherited ones, or tell whether two variants in one gene are on different copies.">To see which variants are new in the child, and which parent each inherited variant came from</li>
+      <li data-why="The parents are not usually ill; they are sequenced for comparison.">To diagnose the parents</li>
+      <li data-why="The child's genome is complete without them; the parents add information about inheritance.">Because the child's genome cannot be read on its own</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="phenotype" data-lab="phenomatch" data-time="14">
+  <h2>Matching a child to a gene</h2>
+  <p>After filtering, two genes remain: ARID1B, with a new frameshift, and VPS13B, with one missense variant from each parent. Which explains Maya's condition? Now the clinical description matters. I described her using terms from the Human Phenotype Ontology, which you met in module 9, and computer tools compare them with the features known for each gene's condition.</p>
+  <p>Not all features are equally useful. Developmental delay is common in children referred for genetic testing, so sharing it says little. A rare, specific feature, such as an underdeveloped fifth fingernail, says much more. Tools measure this with each term's <strong>information content</strong>: the rarer a feature, the higher its score, using logarithms: IC = log<sub>2</sub>(1 ÷ frequency).</p>
+  <button class="try" type="button" data-open-lab="phenomatch">Compare the candidates</button>
+  <div class="activity">
+    <p class="act-t">Which gene fits?</p>
+    <ol class="steps">
+      <li data-task="m10-p1" data-auto="pheno:match">Count the shared features for each gene.</li>
+      <li data-task="m10-p2" data-auto="pheno:weighted">Weight rare features more. Does the ranking become clearer?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m10-ic" data-type="num" data-answer="6.64" data-tol="0.05">
+    <p class="q-text">A feature is found in 1 in 100 children referred for testing. What is its information content, log<sub>2</sub>(100)? Give 2 decimal places.</p>
+    <div class="q-model">log₂ 100 = ln 100 ÷ ln 2 ≈ 6.64. A feature found in 1 in 2 children scores only log₂ 2 = 1.</div>
+  </div>
+  <p>Maya's features match Coffin–Siris syndrome, caused by ARID1B. Her new frameshift variant is classified as pathogenic (very strong evidence that the gene stops working, plus strong evidence from it being de novo: the points from module 5). Her parents have an answer: they can meet other families, her doctors know what to watch for, and the chance of it happening again is low.</p>
+  <div class="q" data-q="m10-dx" data-type="text">
+    <p class="q-text">A diagnosis does not usually cure a rare condition. Give three ways in which it still helps a family.</p>
+    <div class="q-model">It ends the search and the uncertainty; doctors know what health problems to look out for and how to manage them; the family can be told the chance of it happening again in another child; they can connect with other families and support groups; and occasionally there is a specific treatment or a clinical trial.</div>
+  </div>
+</section>
+
+<section class="chapter" id="screen" data-lab="funnel" data-time="15">
+  <h2>Screening tests and Bayes</h2>
+  <p>Diagnostic sequencing looks for the cause of a condition someone already has. Screening tests a whole population to find the few people who may have a condition. Even an excellent screening test gives surprising results when a condition is rare.</p>
+  <p>Suppose a condition affects 1 baby in 10,000, and a test finds 99% of babies who have it (its <strong>sensitivity</strong>) and wrongly flags only 0.1% of babies who do not. Of 1,000,000 babies, 100 have the condition and the test finds 99 of them. But it also flags 0.1% of the 999,900 who do not: about 1,000 babies. So of about 1,099 positive results, only 99 are right: 9%.</p>
+  <p>This is <strong>Bayes' theorem</strong>, which turns P(positive | condition) into the probability we actually want, P(condition | positive):</p>
+  <p class="formula">P(C | +) = P(+ | C) P(C) ÷ [P(+ | C) P(C) + P(+ | not C) P(not C)]</p>
+  <button class="try" type="button" data-open-lab="funnel">Screen a million babies</button>
+  <div class="activity">
+    <p class="act-t">How much does a positive result mean?</p>
+    <ol class="steps">
+      <li data-task="m10-s1" data-auto="funnel:calc">With the starting numbers, what fraction of positive results are right?</li>
+      <li data-task="m10-s2" data-auto="funnel:two">Add a second, confirmatory test for everyone who screens positive.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m10-bayes" data-type="num" data-answer="0.5" data-tol="0.01">
+    <p class="q-text">A condition affects 1 in 1,000 people. A test has 100% sensitivity and a false-positive rate of 0.1%. What is P(condition | positive), as a decimal?</p>
+    <p class="q-hint">Imagine 1,000,000 people: how many have the condition, and how many false positives are there?</p>
+    <div class="q-model">Of 1,000,000 people, 1,000 have the condition and all test positive; 0.1% of the other 999,000, about 999, are false positives. So P = 1,000 ÷ 1,999 ≈ 0.5.</div>
+  </div>
+  <div class="q" data-q="m10-prior">
+    <p class="q-text">The same test is used in a clinic where 1 in 10 patients has the condition. What happens to P(condition | positive)?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. With a higher prior probability, true positives far outnumber false positives. The meaning of a result depends on who is tested.">It rises a lot, because the condition is much more common in the people tested</li>
+      <li data-why="The test's sensitivity and false-positive rate are unchanged, but the result's meaning depends on the prior probability.">It stays the same, because it is the same test</li>
+      <li data-why="More people with the condition means more true positives, not fewer.">It falls</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="15">
+  <h2>Ethics lab: sequencing newborns</h2>
+  <p>Every baby in England is offered the newborn blood spot test, which screens for nine conditions. Genomics England's <strong>Generation Study</strong>, run with the NHS, is testing a much bigger idea: sequencing the whole genomes of 100,000 newborn babies, with their parents' consent, and looking for more than 200 rare conditions that appear in early childhood and can be treated or managed if found early. The government's 10 Year Health Plan for England supports it, to inform whether genome sequencing should one day be offered to every baby.</p>
+  <p>The study looks only at genes for treatable childhood conditions. But a whole genome holds far more: risks of adult diseases, information about relatives, and much that no one yet understands.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m10-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m10-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m10-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m10-eth-text" data-type="text">
+    <p class="q-text">A baby cannot consent to having their genome sequenced. Is that a reason not to do it? Explain your view.</p>
+    <div class="q-model">One view: parents consent for babies all the time (vaccinations, the blood spot test), and finding a treatable condition early is clearly in the baby's interests. Another: a genome contains information the child might never want to know, such as adult-onset risks, so looking only at treatable childhood conditions, and leaving the rest for the child to decide later, protects their "right to an open future". How the data are stored and who can use them also matter.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the consultant geneticist</h2>
+  <div class="guide" data-who="consultant-geneticist"><p>Genetics is one of the few medical specialties that looks after whole families, sometimes over generations. We use the newest technology in medicine, but the conversations are as human as they get.</p></div>
+  <p>Clinical geneticists are doctors. After a medical degree and two foundation years, they train first in general medicine or paediatrics and then in clinical genetics, in the NHS's regional genetics services. They diagnose rare conditions, explain inheritance and risks, and look after families with inherited cancers, heart conditions and more. Many also do research.</p>
+  <div class="video" data-video="m10-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m10-final-1">
+    <p class="q-text">Which variants does the condition <code>de_novo AND NOT in_panel</code> keep?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: NOT in_panel is TRUE for genes off the panel.">New variants in genes that are not on the panel</li>
+      <li data-why="AND requires de_novo to be TRUE.">All variants not on the panel</li>
+      <li data-why="NOT in_panel excludes panel genes.">New variants in panel genes</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-final-2">
+    <p class="q-text">Why do rare features carry more weight than common ones when matching a patient to a condition?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right: a common feature fits many conditions, so it hardly narrows the search.">A rare feature is shared by few conditions, so a match is much stronger evidence</li>
+      <li data-why="Rare features are not necessarily more severe; they are more specific.">Rare features are more serious</li>
+      <li data-why="Both kinds can be recorded accurately; the difference is how informative they are.">Common features are usually recorded wrongly</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-final-3" data-type="num" data-answer="0.09" data-tol="0.01">
+    <p class="q-text">A test with 99% sensitivity and a 1% false-positive rate is used for a condition affecting 1 in 1,000 people. What is P(condition | positive), to 2 decimal places?</p>
+    <div class="q-model">Of 100,000 people, 100 have it and 99 test positive; 1% of 99,900, about 999, are false positives. P ≈ 99 ÷ 1,098 ≈ 0.09.</div>
+  </div>
+  <div class="q" data-q="m10-final-4" data-type="text">
+    <p class="q-text">Explain, step by step, how whole genome sequencing of a family trio found the cause of Maya's condition.</p>
+    <div class="q-model">The genomes of Maya and both parents were sequenced and compared with the reference. Filters removed poor-quality, common and non-protein-changing variants. Comparing with her parents showed which variants were new and which were inherited from each parent, and a Boolean filter kept only new or recessive variants in genes on the panel for her condition. That left two genes; matching her HPO features, especially rare ones, to each gene's condition pointed to ARID1B, and the new frameshift variant was classified as pathogenic using the evidence rules.</div>
+  </div>
+  <p>Next, in module 11, the PhD student shows how scientists can now edit a genome, and asks where we should draw the line.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="denovo" data-title="New mutations"></div>
+  <div class="lab" data-lab="trio" data-title="Filter"></div>
+  <div class="lab" data-lab="phenomatch" data-title="Phenotype"></div>
+  <div class="lab" data-lab="funnel" data-title="Screening"><script type="application/json">
+  { "title": "Screening a million newborn babies",
+    "intro": "A condition affects 1 baby in 10,000. Change the test's sensitivity and false-positive rate, or how rare the condition is, and see how many positive results are right.",
+    "who": "babies", "condition": "the condition", "n": 1000000, "prev": 10000,
+    "stages": [
+      { "name": "Screening test", "sens": 99, "fpr": 0.1 },
+      { "name": "Confirmatory test", "sens": 99, "fpr": 0.1, "note": "A different test, done only for babies who screened positive." } ] }
+  </script></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "A genome for every baby?",
+    "scenario": "<p>Imagine that, in ten years' time, the NHS could sequence every newborn baby's genome, for about the cost of a few days in hospital. At first, it would look for a few hundred treatable childhood conditions. The genome could be stored, so that it could be looked at again as the child grows up, or used for research.</p>",
+    "question": "Should every newborn baby's genome be sequenced?",
+    "choices": ["Yes, for every baby whose parents agree", "Only for treatable childhood conditions, and then delete the data", "No: wait until the child can decide for themselves"],
+    "lenses": [
+      { "theory": "principles", "text": "Beneficence: finding a treatable condition before symptoms can save a child's life or health. Autonomy: the baby cannot consent, and adult-onset risks belong to the future adult's decision, their 'right to an open future'. Non-maleficence: false positives and worrying uncertain results can harm families. Justice: will every family be offered it fairly?" },
+      { "theory": "utilitarian", "text": "Count the outcomes across a whole population: children saved from harm by early treatment, against anxiety from false alarms, the cost, and the risk of the data being misused. Stored genomes could also power research that helps future children. A utilitarian would want good evidence on each of these, which is exactly what the Generation Study is collecting." },
+      { "theory": "kant", "text": "Each child must be treated as an end in themselves, never merely as a means. Sequencing a baby to help them is consistent with that; storing their genome mainly for research, without their consent, might use them as a means for others' benefit. A Kantian would insist the child can decide about their own data when they are old enough." }
+    ],
+    "after": "The Generation Study is real; this future scenario is not yet." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"consultant-geneticist"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/denovo.js"></script>
+<script src="../assets/js/labs/trio.js"></script>
+<script src="../assets/js/labs/phenomatch.js"></script>
+<script src="../assets/js/labs/funnel.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>
