@@ -58,7 +58,7 @@
     const topbar = h('header', { class: 'topbar' },
       h('a', { class: 'home', href: LP.root + 'launchpad/', title: 'All the modules', html: ICON.home }),
       h('img', { class: 'who', src: LP.avatar(guide.id, 160), alt: '' }),
-      h('div', { class: 'titles' }, h('span', { class: 't1' }, 'Module ' + mod.n + ': ' + mod.title), h('span', { class: 't2' }, 'With the ' + LP.lower(guide.title) + '. Launchpad for Next Generation Medicine')),
+      h('div', { class: 'titles' }, h('h1', { class: 't1' }, 'Module ' + mod.n + ': ' + mod.title), h('span', { class: 't2' }, 'With the ' + LP.lower(guide.title) + '. Launchpad for Next Generation Medicine')),
       h('span', { class: 'spacer' }),
       h('span', { class: 'prog', title: 'Steps done and questions answered, saved in this browser' }, pct, h('span', { class: 'bar' }, bar)),
       h('a', { class: 'tb-btn', href: LP.root + 'launchpad/', html: ICON.map + '<span class="lbl">All modules</span>' }),
@@ -323,7 +323,7 @@
     } else {
       box.classList.add('placeholder');
       box.append(h('div', { class: 'ph' }, h('img', { src: LP.avatar(who.id, 160), alt: '' }),
-        h('div', null, h('h4', null, title), h('p', null, v.brief || box.dataset.brief || 'A short film for this chapter.'),
+        h('div', null, h('h3', null, title), h('p', null, v.brief || box.dataset.brief || 'A short film for this chapter.'),
           h('span', { class: 'soon' }, 'Video coming soon' + (v.minutes ? ', about ' + v.minutes + ' minutes' : '')))));
     }
   }

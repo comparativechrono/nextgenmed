@@ -1,0 +1,61 @@
+# Third-party software, data and fonts
+
+Everything the site serves is in this repository: nothing is loaded from a content delivery network,
+an analytics service or a social network. This file lists what came from other people, and under what
+terms. Full licence texts are kept beside the files they cover.
+
+## Software in `assets/vendor/`
+
+| What | Version | Used for | Licence | Where it came from |
+|---|---|---|---|---|
+| **NGL Viewer** | 2.5.0 | The 3D molecule labs (modules 1, 5, 7, 8, 12) | MIT, see `assets/vendor/ngl/LICENSE` | <https://nglviewer.org/> |
+| **Biowasm** programs and the **Aioli** runner | base 1.0.0, seq-align 2017.10.18, Kalign 3.3.1, FastTree 2.1.11 | Real bioinformatics programs, compiled to WebAssembly, in modules 4 and 12 | MIT, see `assets/vendor/biowasm/LICENSE.txt`; the programs keep their own licences (seq-align: public domain; Kalign: GPL-3.0; FastTree: GPL-2.0-or-later) | <https://biowasm.com/> |
+| **sql.js** | 1.17.0 | SQLite in the browser, for the SQL lab in module 9 | MIT, see `assets/vendor/sqljs/LICENSE`; SQLite itself is public domain | <https://sql.js.org/> |
+
+Local changes to the Biowasm runtime are described in `assets/vendor/biowasm/RUNTIME-PATCHES.txt`,
+with the reason for each one. They were made so that the programs behave in a web page as they do on
+Linux (exit statuses, standard input and output, and output that is not lost).
+
+**Pyodide** (Python in the browser, module 4) is the one exception to "everything is in this
+repository": it is about 10 MB, so it is loaded from the jsDelivr CDN when a student opens the Python
+lab, and not before. Pyodide is Mozilla Public License 2.0; see <https://pyodide.org/>.
+
+## Fonts in `assets/fonts/`
+
+| Font | Licence | Where it came from |
+|---|---|---|
+| **Recursive** (variable) | SIL Open Font License 1.1, see `assets/fonts/LICENSE-Recursive.txt` | <https://www.recursive.design/> |
+| **Atkinson Hyperlegible Next** | SIL Open Font License 1.1, see `assets/fonts/LICENSE-AtkinsonHyperlegibleNext.txt` | Braille Institute of America, <https://www.brailleinstitute.org/freefont/> |
+
+Atkinson Hyperlegible was designed to be easy to read for people with low vision, which is why it is
+the body font here.
+
+## Data in `assets/data/`
+
+| File | What it is | Source and terms |
+|---|---|---|
+| `pdb/1BNA.pdb.gz` | The Dickerson–Drew DNA dodecamer | Protein Data Bank, Drew and colleagues, 1981 |
+| `pdb/4HHB.pdb.gz` | Human deoxyhaemoglobin | Protein Data Bank, Fermi and colleagues, 1984 |
+| `pdb/2HBS.pdb.gz` | Sickle-cell haemoglobin | Protein Data Bank, Harrington and colleagues, 1997 |
+| `pdb/1IEP.pdb.gz` | ABL kinase with imatinib | Protein Data Bank, Nagar and colleagues, 2002 |
+| `pdb/6M0J.pdb.gz` | SARS-CoV-2 spike receptor-binding domain with ACE2 | Protein Data Bank, Lan and colleagues, 2020 |
+| `pdb/8EIQ.cif.gz` | F508del CFTR with the three Kaftrio medicines | Protein Data Bank, Fiedorczuk and Chen, 2022 |
+| `hbb.json` | The human *HBB* gene, its exons and its protein | NCBI RefSeq NM_000518.5 and Ensembl GRCh38 |
+| `globins.json` | Beta-globin proteins of eleven animals | UniProt |
+
+Protein Data Bank entries are released without restriction on use (CC0). The sequence databases
+(NCBI, Ensembl, UniProt) place no restriction on the use of the sequences themselves. Each is cited
+on the page that uses it, and in the credits on the about page.
+
+Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
+"Sequencing costs" data, which is in the public domain.
+
+## Avatars
+
+The twelve avatars in `assets/img/avatars/` come from the original Launchpad site (2019), where they
+were made for the project. They are drawings, not portraits of particular people.
+
+## What is ours
+
+Everything else — the words, the course, the questions, the labs, the design and the code — was
+written for Launchpad. See `README.md` for how it is licensed and how to reuse it.
