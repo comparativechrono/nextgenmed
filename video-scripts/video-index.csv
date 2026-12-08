@@ -1,0 +1,31 @@
+film id,module,avatar,length,narration words,title,script,status
+m01-career,1 · The code of life,Medical student,3:00,378,Routes into medicine,scripts/m01-career.md,not started
+m01-guide,1 · The code of life,Medical student,2:00,259,Meet the medical student,scripts/m01-guide.md,not started
+m01-helix,1 · The code of life,Medical student (voice and two short appearances),3:00,354,How the double helix is built,scripts/m01-helix.md,not started
+m02-career,2 · Copying DNA: PCR and gels,Laboratory technician,3:00,377,Earning while you learn: healthcare science apprenticeships,scripts/m02-career.md,not started
+m02-guide,2 · Copying DNA: PCR and gels,Laboratory technician,2:00,262,Meet the laboratory technician,scripts/m02-guide.md,not started
+m02-pcr,2 · Copying DNA: PCR and gels,Laboratory technician,4:20,472,Setting up a PCR,scripts/m02-pcr.md,not started
+m03-career,3 · Reading DNA: sequencing,Laboratory manager,3:00,350,From the bench to running a lab,scripts/m03-career.md,not started
+m03-guide,3 · Reading DNA: sequencing,Laboratory manager,2:00,284,Meet the laboratory manager,scripts/m03-guide.md,not started
+m03-ngs,3 · Reading DNA: sequencing,Laboratory manager,4:30,469,How a short-read sequencer works,scripts/m03-ngs.md,not started
+m04-career,4 · Algorithms that read genomes,Bioinformatician,3:00,357,Routes into bioinformatics,scripts/m04-career.md,not started
+m04-dp,4 · Algorithms that read genomes,Bioinformatician,4:20,455,"Dynamic programming, step by step",scripts/m04-dp.md,not started
+m04-guide,4 · Algorithms that read genomes,Bioinformatician,2:15,260,Meet the bioinformatician,scripts/m04-guide.md,not started
+m05-career,5 · When one letter changes,Clinical scientist,3:00,327,Becoming a clinical scientist,scripts/m05-career.md,not started
+m05-guide,5 · When one letter changes,Clinical scientist,2:00,245,Meet the clinical scientist,scripts/m05-guide.md,not started
+m05-sickle,5 · When one letter changes,Clinical scientist,4:00,427,Sickle cell disease: from one letter to a whole life,scripts/m05-sickle.md,not started
+m06-career,"6 · Families, inheritance and risk",Genetic counsellor,3:00,327,Becoming a genetic counsellor,scripts/m06-career.md,not started
+m06-guide,"6 · Families, inheritance and risk",Genetic counsellor,2:00,236,Meet the genetic counsellor,scripts/m06-guide.md,not started
+m07-career,"7 · Cells, membranes and cystic fibrosis",Clinical lecturer,3:15,348,Doctor and scientist,scripts/m07-career.md,not started
+m07-guide,"7 · Cells, membranes and cystic fibrosis",Clinical lecturer,2:00,236,Meet the clinical lecturer,scripts/m07-guide.md,not started
+m08-career,8 · Medicines by design,Drug discovery scientist,3:00,344,Routes into drug discovery,scripts/m08-career.md,not started
+m08-guide,8 · Medicines by design,Drug discovery scientist,2:20,260,Meet the drug discovery scientist,scripts/m08-guide.md,not started
+m09-career,"9 · Data, databases and genes",Biocurator,3:00,345,Careers in biological data,scripts/m09-career.md,not started
+m09-guide,"9 · Data, databases and genes",Biocurator,2:20,251,Meet the biocurator,scripts/m09-guide.md,not started
+m10-career,10 · Rare disease and the whole genome,Consultant clinical geneticist,3:20,370,Becoming a clinical geneticist,scripts/m10-career.md,not started
+m10-guide,10 · Rare disease and the whole genome,Consultant clinical geneticist,2:00,257,Meet the consultant geneticist,scripts/m10-guide.md,not started
+m11-career,11 · Editing the genome,PhD student,3:00,371,Should I do a PhD?,scripts/m11-career.md,not started
+m11-guide,11 · Editing the genome,PhD student,2:15,241,Meet the PhD student,scripts/m11-guide.md,not started
+m11-therapy,11 · Editing the genome,PhD student,4:00,482,"Gene therapy, from lab to patient",scripts/m11-therapy.md,not started
+m12-career,12 · Outbreak!,Science communicator,3:00,344,Careers in science communication,scripts/m12-career.md,not started
+m12-guide,12 · Outbreak!,Science communicator,2:15,246,Meet the science communicator,scripts/m12-guide.md,not started

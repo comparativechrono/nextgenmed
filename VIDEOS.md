@@ -4,6 +4,14 @@ Every module has places for short films. Until a film exists the page shows its 
 description, marked "Video coming soon", so the course works without them. Add them whenever you like,
 one at a time.
 
+## Full scripts
+
+Every film now has a complete script: purpose, narration word for word, a timecoded shot list, and
+the facts behind it. They are in `video-scripts/`, with a production guide, a character sheet for
+the twelve avatars, and the brand rules. Start at `video-scripts/00-read-me-first.md`.
+
+The table below is the summary; the scripts are the thing to send to an animator.
+
 ## How to add one
 
 Open `assets/js/videos.js` and fill in **one** of these for the film's entry:
