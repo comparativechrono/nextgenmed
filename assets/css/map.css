@@ -1,0 +1,47 @@
+/* The course map, the ethics toolkit and the certificate. */
+.overall { margin-top: 1.5rem; max-width: 560px; }
+.overall p { margin: 0 0 .4rem; font-weight: 600; }
+.bar { display: block; height: 10px; border-radius: 5px; background: var(--panel); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--disc); border-radius: 5px; transition: width .4s ease; }
+
+.modules { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.mcard { display: grid; grid-template-columns: 88px 1fr; gap: .9rem; align-items: start; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-l); padding: 1rem; background: var(--paper); height: 100%; transition: border-color .2s, transform .2s; }
+.mcard:hover { border-color: var(--disc); transform: translateY(-2px); }
+.mcard.complete { border-color: var(--good); background: var(--good-soft); }
+.mcard.started { border-color: var(--disc); }
+.mcard .avatar { width: 88px; border-radius: 50%; background: var(--panel); }
+.mcard h3 { font-size: 1.22rem; margin: .1rem 0 .3rem; }
+.mcard-who { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0; text-transform: none; }
+.mcard-line { color: var(--ink-2); font-size: .95rem; margin: 0 0 .6rem; }
+.mcard .chips { margin-bottom: .6rem; }
+.mcard-prog { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .85rem; }
+.mcard-prog .bar { flex: 1; height: 8px; }
+.mcard-prog b { white-space: nowrap; font-weight: 700; color: var(--ink-2); }
+.mcard.complete .mcard-prog b { color: var(--good); }
+@media (max-width: 420px) { .mcard { grid-template-columns: 64px 1fr; } .mcard .avatar { width: 64px; } }
+
+.theories { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.theory { border: 1px solid var(--line); border-top: 5px solid var(--ink-3); border-radius: var(--r-m); padding: 1rem 1.1rem; background: var(--paper); }
+.theory h3 { font-size: 1.2rem; margin: 0 0 .3rem; }
+.theory h3 span { font-weight: 400; font-size: .9rem; color: var(--ink-2); font-family: var(--body); }
+.theory h4 { font-size: .92rem; margin: .8rem 0 .3rem; }
+.theory .t-line { font-weight: 600; margin: 0; }
+.theory ul { margin: 0 0 .7rem; padding-left: 1.1rem; }
+.theory li { margin: .25rem 0; font-size: .95rem; }
+.theory.utilitarian { border-top-color: var(--bio); } .theory.kant { border-top-color: var(--chem); }
+.theory.virtue { border-top-color: var(--cs-bright); } .theory.principles { border-top-color: var(--disc); }
+.theory.naturallaw { border-top-color: var(--maths); } .theory.situation { border-top-color: var(--ethics); }
+
+/* The certificate. */
+.cert { border: 3px double var(--ink); border-radius: var(--r-m); padding: clamp(1.2rem, 4vw, 2.5rem); background: #fff; max-width: 820px; margin: 0 auto; text-align: center; }
+.cert .seal { width: 92px; margin: 0 auto .6rem; display: block; }
+.cert h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: .2rem 0; }
+.cert .who { font-size: clamp(1.4rem, 4vw, 2rem); font-family: var(--display); font-variation-settings: 'CASL' 1; font-weight: 700; border-bottom: 2px solid var(--line); display: inline-block; min-width: 14ch; padding: 0 .5rem .2rem; margin: .6rem 0; }
+.cert ul.done-list { list-style: none; padding: 0; margin: 1rem auto; max-width: 520px; text-align: left; columns: 2; font-size: .9rem; }
+@media (max-width: 560px) { .cert ul.done-list { columns: 1; } }
+.cert ul.done-list li::before { content: '✓ '; color: var(--good); font-weight: 800; }
+.cert ul.done-list li.not::before { content: '· '; color: var(--ink-3); }
+.cert ul.done-list li.not { color: var(--ink-3); }
+.cert .sig { display: flex; justify-content: space-around; gap: 1rem; margin-top: 1.5rem; font-size: .9rem; color: var(--ink-2); flex-wrap: wrap; }
+@media print { .cert { border-color: #000; } .no-print, .site-head, .site-foot { display: none !important; } }

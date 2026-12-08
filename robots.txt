@@ -1,0 +1,6 @@
+# Launchpad for Next Generation Medicine
+User-agent: *
+Allow: /
+Disallow: /archive/
+
+Sitemap: https://www.nextgenmed.university/sitemap.xml

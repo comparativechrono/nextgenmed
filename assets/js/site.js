@@ -67,5 +67,7 @@
       if (!a.textContent.trim()) a.textContent = LP.config.contactEmail;
     }
     for (const y of document.querySelectorAll('[data-year]')) y.textContent = new Date().getFullYear();
+    for (const c of document.querySelectorAll('[data-coordinator]')) c.textContent = LP.config.coordinator;
+    for (const n of document.querySelectorAll('[data-sitename]')) n.textContent = LP.config.siteName;
   });
 })();
