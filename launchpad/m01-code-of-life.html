@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The code of life: Launchpad module 1</title>
+<meta name="description" content="Launchpad module 1, with the medical student: from your body to a single base pair, the chemistry of the double helix, and how much data a genome holds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m01-code-of-life">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="zoom" data-time="8">
+  <h2>Your first day</h2>
+  <div class="guide" data-who="medical-student">
+    <p>Hi! I'm a medical student. On my first day at medical school we were told that every one of the 300 people in the lecture theatre was built from the same set of instructions, written in an alphabet of four letters. Ten years from now, doctors will read those instructions for many of their patients.</p>
+    <p>In this module we follow the instructions all the way down: from your body to a single pair of bases. Then we ask what the molecule is made of, how much information it holds, and who gets to read it.</p>
+  </div>
+  <div class="video" data-video="m01-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>describe how DNA is packed into chromosomes in the nucleus, and how big each level is, in standard form;</li>
+    <li>explain the structure of DNA in the language of chemistry: condensation reactions, phosphodiester bonds and hydrogen bonds;</li>
+    <li>work out how much computer memory a genome needs, and why the genetic code uses three bases for each amino acid;</li>
+    <li>use three ethical theories to argue about who should know what is in your genome.</li>
+  </ul>
+  <h3>What you know already</h3>
+  <p>From GCSE you know that DNA is a polymer made of two strands twisted into a double helix, that a gene is a section of DNA that codes for a protein, and that the <dfn data-def="All of the genetic material of an organism: in humans, the DNA in the 23 pairs of chromosomes in the nucleus, plus the small genome of the mitochondria.">genome</dfn> is all of an organism's genetic material. At A level you will add the chemistry of how the strands are held together and copied, and how a cell reads them.</p>
+  <div class="q" data-q="m1-where">
+    <p class="q-text">Where is most of the DNA in one of your cheek cells?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The 46 chromosomes are in the nucleus. Mitochondria have their own tiny genome too, of about 16,600 base pairs.">In the nucleus, as 46 chromosomes</li>
+      <li data-why="Ribosomes read copies of genes (messenger RNA) to make proteins, but they do not store DNA.">In the ribosomes</li>
+      <li data-why="Mitochondria do have a small circle of DNA, but it is tiny compared with the DNA in the nucleus.">In the mitochondria</li>
+      <li data-why="The membrane controls what enters and leaves the cell. It does not hold the genetic material.">In the cell membrane</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="zoom" data-lab="zoom" data-time="12">
+  <h2>From body to base pair</h2>
+  <p>Biology happens at every scale, from a whole person down to atoms. Scientists keep track of the scales with <dfn data-def="A way of writing very large or very small numbers as a number between 1 and 10 multiplied by a power of ten, such as 3.4 × 10⁻¹⁰.">standard form</dfn>. The zoom in the lab takes you down six levels.</p>
+  <button class="try" type="button" data-open-lab="zoom">Open the zoom</button>
+  <div class="activity">
+    <p class="act-t">Zoom all the way in</p>
+    <ol class="steps">
+      <li data-task="m1-zoom-cell" data-auto="zoom:level>=1">Zoom in from your body to a cheek cell.</li>
+      <li data-task="m1-zoom-chrom" data-auto="zoom:level>=3">Keep going until you reach a chromosome.</li>
+      <li data-task="m1-zoom-bp" data-auto="zoom:level>=5">Reach a single base pair, and read how many hydrogen bonds each pair has.</li>
+    </ol>
+  </div>
+  <h3>The words for each level</h3>
+  <p>Each <dfn data-def="One very long DNA molecule, wrapped around proteins called histones. Humans have 46 in most cells: 22 pairs of autosomes and one pair of sex chromosomes.">chromosome</dfn> is one very long DNA molecule, wound around proteins called <dfn data-def="Proteins that DNA wraps around, like thread round a reel, so that it fits in the nucleus. Chemical tags on histones also help control which genes are used.">histones</dfn>. You have 46: 22 pairs of autosomes and two sex chromosomes (XX or XY), one of each pair from each parent. A <dfn data-def="A section of DNA that codes for a polypeptide (a protein) or for a functional RNA.">gene</dfn> is a section of a chromosome that codes for a polypeptide, and different versions of the same gene are called <dfn data-def="Different versions of the same gene, which differ in their base sequence.">alleles</dfn>.</p>
+  <p>One set of human chromosomes holds about 3.1 billion base pairs and about 19,400 protein-coding genes. That surprised people when the genome was first read: only about 1.5% of your DNA actually codes for proteins. Much of the rest controls when genes are switched on, and scientists are still working out what the remainder does.</p>
+  <h3>How long is the DNA in one cell?</h3>
+  <p>Base pairs are stacked 0.34 nm apart, and 1 nm = 10<sup>−9</sup> m. A cell with a nucleus has two sets of chromosomes, about 6.2 × 10<sup>9</sup> base pairs.</p>
+  <div class="formula">length = number of base pairs × distance between them<span class="note-in">With standard form you multiply the numbers and add the powers of ten.</span></div>
+  <div class="q" data-q="m1-length" data-type="num" data-answer="2.108" data-tol="0.12" data-unit="metres">
+    <p class="q-text">Work out the length of the DNA in one cell, in metres, if it were stretched out straight. Give your answer to two significant figures.</p>
+    <p class="q-hint">6.2 × 10⁹ × 0.34 × 10⁻⁹. Multiply 6.2 by 0.34, then add the powers: 9 + (−9) = 0.</p>
+    <div class="q-model">6.2 × 10⁹ × 3.4 × 10⁻¹⁰ m = 21.08 × 10⁻¹ m ≈ 2.1 m. About two metres of DNA is packed into a nucleus about 6 µm across: like fitting 40 km of fine thread into a tennis ball.</div>
+  </div>
+  <div class="q" data-q="m1-estimate" data-type="mcq">
+    <p class="q-text">You have about 3 × 10<sup>13</sup> cells, but most of them are red blood cells, which have no nucleus. Which is the most sensible estimate of the total length of DNA in your body?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Even if only a fraction of your cells have a nucleus, that is still more than 10¹³ m: tens of times the distance from the Earth to the Sun (1.5 × 10¹¹ m). Estimating to the nearest power of ten is a useful skill in science.">Somewhere between 10¹³ and 10¹⁴ m</li>
+      <li data-why="That is about the length of the DNA in only a few thousand cells.">About 10⁴ m</li>
+      <li data-why="That is a bit less than the distance to the Moon. Count again: 2 m multiplied by more than 10¹² cells with nuclei is more than 10¹² m.">About 3 × 10⁸ m</li>
+      <li data-why="Too big: that would need about 10¹⁹ cells, a million times more than you have.">About 10¹⁹ m</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m1-sperm" data-accept="^23$" data-placeholder="A number">
+    <p class="q-text">How many chromosomes are in a human sperm cell?</p>
+    <div class="q-model">23: one of each pair. Sperm and egg cells are made by meiosis, which halves the chromosome number, so that when they join at fertilisation the baby has 46 again.</div>
+  </div>
+</section>
+
+<section class="chapter" id="helix" data-lab="builder" data-time="15">
+  <h2>The double helix</h2>
+  <div class="guide" data-who="medical-student"><p>This is the chemistry that clicked for me in my first term: once you see how the two strands hold together, copying DNA, reading it and even PCR in the lab make sense.</p></div>
+  <div class="video" data-video="m01-helix"></div>
+  <h3>Nucleotides and the backbone</h3>
+  <p>DNA is a polymer. Its monomers are <dfn data-def="The monomer of DNA and RNA: a pentose sugar, a phosphate group and a nitrogen-containing base.">nucleotides</dfn>, and each nucleotide has three parts: a phosphate group, a pentose sugar called deoxyribose, and one of four nitrogen-containing bases: adenine (A), cytosine (C), guanine (G) or thymine (T). A and G are purines, with two rings; C and T are pyrimidines, with one.</p>
+  <p>Nucleotides join by a <dfn data-def="A reaction that joins two molecules together and releases a molecule of water.">condensation reaction</dfn> between the phosphate of one nucleotide and the sugar of the next, releasing a molecule of water. The covalent bond formed is a <dfn data-def="The covalent bond between the phosphate group of one nucleotide and the sugar of the next, in DNA and RNA.">phosphodiester bond</dfn>. Repeat this and you get a sugar–phosphate–sugar–phosphate backbone with the bases sticking out to one side. The two ends of a strand are different: the 5′ end has a free phosphate and the 3′ end has a free –OH group on the sugar, so each strand has a direction.</p>
+  <h3>Hydrogen bonds hold the strands together</h3>
+  <p>Two strands run side by side in opposite directions (they are <dfn data-def="Running in opposite directions: one strand runs 5′ to 3′, the other 3′ to 5′.">antiparallel</dfn>), with their bases pointing inwards. The bases are held together by <dfn data-def="An attraction between a hydrogen atom bonded to a very electronegative atom (N or O) and a lone pair of electrons on another N or O atom.">hydrogen bonds</dfn>: a hydrogen atom bonded to an electronegative nitrogen or oxygen is attracted to a lone pair on a nitrogen or oxygen of the base opposite. The shapes only fit one way, so the pairing is <dfn data-def="Base pairing in which A always pairs with T, and C always pairs with G.">complementary</dfn>: A pairs with T through two hydrogen bonds, and C pairs with G through three.</p>
+  <p>Each hydrogen bond is weak, a small fraction of the strength of a covalent bond, but millions of them together make DNA stable. And because they are weak one at a time, enzymes can unzip the strands to copy or read them. Stable and easy to open: exactly what a store of information needs.</p>
+  <button class="try" type="button" data-open-lab="builder">Build the other strand</button>
+  <div class="activity">
+    <p class="act-t">Build and explore</p>
+    <ol class="steps">
+      <li data-task="m1-build" data-auto="dna:built">Build the complementary strand of the first 24 bases of the beta-globin gene.</li>
+      <li data-task="m1-3d" data-auto="mol:scene>=3">Open <button class="try" type="button" data-open-lab="dna3d" style="margin:0">DNA in 3D</button> and look at the first three views of a real DNA molecule.</li>
+    </ol>
+  </div>
+  <div class="note chem">
+    <p class="note-t">Chargaff's rules</p>
+    <p>Before anyone knew the structure, Erwin Chargaff measured the bases in DNA from many species. The amount of A always equalled the amount of T, and G always equalled C. Complementary pairing explains why.</p>
+  </div>
+  <div class="q" data-q="m1-chargaff" data-type="num" data-answer="30" data-tol="0" data-unit="%">
+    <p class="q-text">A sample of double-stranded DNA is 20% adenine. What percentage is guanine?</p>
+    <p class="q-hint">If A is 20%, so is T. What is left over is shared equally between G and C.</p>
+    <div class="q-model">A = T = 20%, so A + T = 40%. That leaves 60% for G and C, which are equal: G = 30%.</div>
+  </div>
+  <div class="q" data-q="m1-hbond">
+    <p class="q-text">What holds the two strands of DNA together?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: hydrogen bonds between the complementary bases, two between A and T and three between C and G.">Hydrogen bonds between complementary bases</li>
+      <li data-why="Phosphodiester bonds join nucleotides along one strand. They are covalent, and they do not cross between the strands.">Phosphodiester bonds</li>
+      <li data-why="The phosphates are negatively charged, so they repel each other rather than bond.">Ionic bonds between the phosphate groups</li>
+      <li data-why="Peptide bonds join amino acids in proteins, not bases in DNA.">Peptide bonds</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m1-gc">
+    <p class="q-text">A stretch of DNA rich in G and C needs more heat to separate its strands than a stretch rich in A and T. Why?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. G–C pairs have three hydrogen bonds and A–T pairs two, so more energy is needed to break them all. You will use this in PCR in module 2.">Each G–C pair is held by three hydrogen bonds rather than two</li>
+      <li data-why="G and C are not charged. The charges in DNA are on the phosphates.">G and C carry stronger charges</li>
+      <li data-why="The backbone is the same whatever the bases are.">Its sugar–phosphate backbone is stronger</li>
+      <li data-why="Both strands are covalently bonded within themselves whatever the sequence; the strands are held to each other by hydrogen bonds.">G and C form covalent bonds across the helix</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="data" data-lab="bytes" data-time="14">
+  <h2>A genome is data</h2>
+  <div class="guide" data-who="bioinformatician"><p>I'm the bioinformatician from module 4. Here is how I think about a genome: as a very long string of text, written in four letters, that a computer has to store, search and compare.</p></div>
+  <h3>Bits for bases</h3>
+  <p>A computer stores data as <dfn data-def="A binary digit: 0 or 1. Eight bits make a byte.">bits</dfn>. One bit has two values, two bits have 2 × 2 = 4, and in general n bits can represent 2<sup>n</sup> different values. DNA has four bases, so two bits are enough for each one: A = 00, C = 01, G = 10, T = 11. Four bases fit into one byte (8 bits).</p>
+  <button class="try" type="button" data-open-lab="bytes">Turn DNA into bits</button>
+  <div class="activity">
+    <p class="act-t">Try it</p>
+    <ol class="steps">
+      <li data-task="m1-enc" data-auto="bytes:encoded">Type a DNA sequence of your own and watch the bits and hexadecimal change.</li>
+      <li data-task="m1-genome" data-auto="bytes:genome">Work out the size of a whole genome of 3.1 × 10⁹ bases.</li>
+      <li data-task="m1-rle" data-auto="bytes:rle">Try run length encoding on a sequence with long runs, and on a normal one.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m1-bytes" data-type="num" data-answer="775000000" data-tolpct="2" data-unit="bytes">
+    <p class="q-text">How many bytes does it take to store one set of human chromosomes, 3.1 × 10<sup>9</sup> bases, at two bits a base? You can write 7.5e8 or 7.5×10^8.</p>
+    <div class="q-model">3.1 × 10⁹ × 2 = 6.2 × 10⁹ bits. Divide by 8 bits per byte: 7.75 × 10⁸ bytes, or 775 MB. Your genome would fit on a cheap USB stick. Stored as ordinary text (one byte per letter) it would take four times as much: 3.1 GB.</div>
+  </div>
+  <h3>Why the genetic code uses triplets</h3>
+  <p>The same counting explains a fact from biology. Proteins are made from 20 kinds of amino acid, and each one is coded by a group of bases called a codon. With four bases, a codon of n bases has 4<sup>n</sup> possible sequences.</p>
+  <div class="q" data-q="m1-triplet">
+    <p class="q-text">Why must a codon be at least three bases long?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. 4² = 16 is fewer than 20, but 4³ = 64 is plenty, with spare codons for stop signals and several codons for most amino acids. Biologists call that a degenerate code.">Two bases give only 4² = 16 combinations, too few for 20 amino acids; three give 4³ = 64</li>
+      <li data-why="Three is not a rule of chemistry. Count the combinations: how many are there with two bases?">Because ribosomes can only hold three bases at a time</li>
+      <li data-why="There are 20 amino acids. How many combinations do two bases give?">Two bases would give 8 combinations, and three give 12</li>
+      <li data-why="Codons are read from one strand only.">Because each codon must include one base from each strand</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m1-bitsaa" data-type="num" data-answer="5" data-tol="0" data-unit="bits">
+    <p class="q-text">A computer scientist wants to store protein sequences with a fixed number of bits for each of the 20 amino acids. What is the smallest number of bits that will do?</p>
+    <div class="q-model">5 bits: 2⁴ = 16 is too few, 2⁵ = 32 is enough. The same idea as the triplet code, in base 2 instead of base 4.</div>
+  </div>
+  <h3>Compression</h3>
+  <p>Data can be made smaller by <dfn data-def="Making a file smaller. Lossless compression keeps every detail; lossy compression throws some away.">compression</dfn>. Lossy compression, used for photos and music, throws away detail you will not notice. Lossless compression keeps every bit. <dfn data-def="A lossless compression method that replaces a run of identical values with a count and the value, so AAAAAAA becomes 7A.">Run length encoding</dfn> is a simple lossless method, but most DNA has few long runs, so it does not help much.</p>
+  <p>Genome scientists use a cleverer idea. Any two people's genomes are more than 99% the same. A typical genome differs from the reference human genome at only 4 to 5 million places, so you can store a person's genome as a list of the differences, which is much smaller than the genome itself.</p>
+  <div class="q" data-q="m1-lossy">
+    <p class="q-text">Why is lossy compression never used for DNA sequences in a hospital lab?</p>
+    <ul class="opts">
+      <li data-correct data-why="Exactly. One wrong letter in the wrong place could be the difference between a diagnosis and a missed one, so every base must be kept exactly.">Changing even a single base could change a diagnosis</li>
+      <li data-why="Lossy methods usually make files smaller, not larger. That is not the problem.">Lossy compression makes the files bigger</li>
+      <li data-why="Computers can store DNA as text perfectly well. The problem is with throwing information away.">Computers cannot store letters, only numbers</li>
+      <li data-why="Lossy compression is quick. The problem is with what it throws away.">It would take too long to decompress</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="14">
+  <h2>Ethics lab: whose genome is it?</h2>
+  <div class="guide" data-who="genetic-counsellor"><p>I'm the genetic counsellor from module 6. Your genome is not only about you: you share half of it with each parent, each brother or sister and each child. That makes genetic information unusual, and it raises questions that science alone cannot answer.</p></div>
+  <p>In every module you will meet an ethical question and look at it through the theories that you would study in A-level philosophy or religious studies. In this first one, there are three.</p>
+  <ul>
+    <li><strong>Utilitarianism</strong> (Bentham, Mill): the right action is the one that produces the most well-being overall, counting everyone affected equally.</li>
+    <li><strong>Kantian ethics</strong> (Kant): act only on a rule you could want everyone to follow, and treat people as ends in themselves, never merely as a means.</li>
+    <li><strong>Virtue ethics</strong> (Aristotle): ask what a good person, with virtues such as honesty, compassion and practical wisdom, would do.</li>
+  </ul>
+  <p>Doctors also use four principles: respect for autonomy, doing good, doing no harm, and justice. The <a href="toolkit.html">ethics toolkit</a> has all of these on one page, with the A-level specification points.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m1-eth1" data-auto="ethics:start">Read Maya's story and choose your first answer.</li>
+      <li data-task="m1-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m1-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m1-eth-why" data-type="text">
+    <p class="q-text">Should Maya tell her sister? Give your answer and the strongest reason for it, and say how someone who disagrees with you would reply.</p>
+    <div class="q-model">There is no single right answer. A strong answer takes a position, gives a reason based on one theory (for example, a utilitarian might say that her sister could have screening that saves her life, which outweighs the upset), and then answers an objection from another theory (a Kantian might reply that it treats the mother's wish as worthless; Maya could respect that by telling her mother first and giving her time). Genetic counsellors often help families find a way to share information that respects everyone involved.</div>
+  </div>
+  <div class="q" data-q="m1-eth-which">
+    <p class="q-text">"Maya should tell her sister, because honesty and compassion are what a good sister shows." Which theory is this argument using?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: it asks what a person of good character would do, and names virtues.">Virtue ethics</li>
+      <li data-why="A utilitarian argument would weigh up the consequences for everyone's well-being.">Utilitarianism</li>
+      <li data-why="A Kantian argument would talk about duties and universal rules, or treating people as ends.">Kantian ethics</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: medicine</h2>
+  <div class="guide" data-who="medical-student"><p>People think you need to come from a family of doctors to get into medicine. You don't. What you need is good grades in chemistry and biology, an understanding of what the job is really like, and the determination to keep going.</p></div>
+  <p>Medicine is a five-year degree (four on a graduate-entry course). The first years are mostly lectures, labs and anatomy; later years are spent on placements in hospitals and GP surgeries. After graduating, new doctors work for two years in the Foundation Programme, then train in a specialty: general practice, surgery, paediatrics, psychiatry, clinical genetics and many more.</p>
+  <p>Most medical schools ask for chemistry at A level, and usually biology too, and most ask you to sit an admissions test, the UCAT. Many have routes for students from schools and areas where few people go on to medicine, such as foundation or gateway years and lower offers, so it is worth reading each school's widening participation pages.</p>
+  <div class="note career">
+    <p class="note-t">Genomics in every specialty</p>
+    <p>The NHS Genomic Medicine Service now offers genomic tests for rare conditions and many cancers, so doctors in almost every specialty, not only geneticists, need to understand what a genome can and cannot tell them.</p>
+  </div>
+  <div class="video" data-video="m01-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m1-final-1">
+    <p class="q-text">A condensation reaction joins two nucleotides. What is released, and what bond is formed?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: one molecule of water, and a covalent phosphodiester bond between the phosphate of one nucleotide and the sugar of the next.">Water; a phosphodiester bond</li>
+      <li data-why="Hydrogen bonds form between bases on opposite strands. They are not made by condensation.">Water; a hydrogen bond</li>
+      <li data-why="Peptide bonds join amino acids, and condensation releases water, not oxygen.">Oxygen; a peptide bond</li>
+      <li data-why="Hydrolysis is the reverse reaction, which uses water to break the bond.">Nothing is released; hydrolysis forms the bond</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m1-final-2" data-type="num" data-answer="16" data-tol="0">
+    <p class="q-text">How many different two-base sequences (such as AC or TT) can be made from the four DNA bases?</p>
+    <div class="q-model">4 × 4 = 4² = 16.</div>
+  </div>
+  <div class="q" data-q="m1-final-3">
+    <p class="q-text">Which of these is about 10<sup>−9</sup> m across?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: the double helix is about 2 nm wide, so it is of the order of 10⁻⁹ m.">The DNA double helix</li>
+      <li data-why="A nucleus is a few micrometres across: about 10⁻⁶ m.">A nucleus</li>
+      <li data-why="A cheek cell is about 50 µm across: about 10⁻⁵ m.">A cheek cell</li>
+      <li data-why="Chromosomes during cell division are a few micrometres long: about 10⁻⁶ m.">A chromosome during cell division</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m1-final-4" data-type="text">
+    <p class="q-text">In one or two sentences, explain to a friend in Year 10 why a genome can be thought of as data.</p>
+    <div class="q-model">A genome is a very long sequence written in four symbols (A, C, G, T), so a computer can store it like text: two bits per base, about 775 MB for one set of human chromosomes. That means it can be searched, compressed and compared, just like any other data.</div>
+  </div>
+  <p>Next, in module 2, the laboratory technician shows you how cells copy DNA, and how a lab copies a gene a billion times in an afternoon.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="zoom" data-title="Zoom"></div>
+  <div class="lab" data-lab="builder" data-kind="dnabuilder" data-title="Build DNA"></div>
+  <div class="lab" data-lab="dna3d" data-kind="mol3d" data-title="DNA in 3D"><script type="application/json">
+  { "title": "A real DNA molecule in 3D",
+    "intro": "This is the Dickerson–Drew dodecamer, a famous piece of DNA whose structure was worked out atom by atom by X-ray crystallography in 1981: twelve base pairs, CGCGAATTCGCG. Drag to turn it.",
+    "credit": "Structure 1BNA from the Protein Data Bank (Drew and colleagues, 1981).",
+    "structures": [ { "key": "dna", "file": "pdb/1BNA.pdb.gz", "label": "DNA dodecamer (1BNA)", "turn": [1, 0, 0, 90] } ],
+    "scenes": [
+      { "label": "Two strands", "structure": "dna", "reps": [ { "type": "cartoon", "sele": "nucleic", "color": "chainname", "aspectRatio": 4 }, { "type": "base", "sele": "nucleic", "color": "bases" } ],
+        "text": "Each strand is a different colour. The bases form the rungs in the middle; follow one strand from end to end and it twists one full turn about every ten base pairs." },
+      { "label": "Base pairs", "structure": "dna", "reps": [ { "type": "licorice", "sele": "nucleic and not backbone", "color": "bases" }, { "type": "cartoon", "sele": "nucleic", "color": "#c7d3e0", "opacity": 0.5 } ],
+        "text": "Only the bases are drawn as sticks here, in the colours used across Launchpad: A green, C blue, G orange and T red. Look for the flat rings stacked on top of each other like a pile of plates: that stacking also helps hold the helix together." },
+      { "label": "Every atom", "structure": "dna", "reps": [ { "type": "spacefill", "sele": "nucleic", "color": "element" } ],
+        "text": "Every atom as a sphere: carbon grey, nitrogen blue, oxygen red and phosphorus orange. The phosphates line the outside, where they meet water; the two grooves running round the helix are where proteins read the bases." },
+      { "label": "One G–C pair", "structure": "dna", "reps": [ { "type": "ball+stick", "sele": "(1:A or 24:B)", "color": "element" }, { "type": "cartoon", "sele": "nucleic", "color": "#d3dfeb", "opacity": 0.35 }, { "type": "label", "sele": "(1:A or 24:B) and (.N1 or .N3 or .O6 or .N4 or .O2 or .N2)", "labelType": "atomname", "color": "#13223b", "zOffset": 2 } ],
+        "focus": "(1:A or 24:B)", "text": "The C at one end of strand A pairs with the G at the end of strand B. Three hydrogen bonds join them: from N4 of C to O6 of G, from N1 of G to N3 of C, and from N2 of G to O2 of C. Turn the pair to see them side by side." }
+    ] }
+  </script></div>
+  <div class="lab" data-lab="bytes" data-title="DNA as data"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "Whose genome is it?",
+    "scenario": "<p>Maya is 19. After her mother was treated for breast cancer, the family was offered genetic testing. Maya's test shows that she has inherited a variant in the <i>BRCA1</i> gene that greatly increases the risk of breast and ovarian cancer. Women who know they carry it can have extra screening and other ways to lower their risk.</p><p>Maya's younger sister, Ruby, is 17 and has not been tested. Their mother has asked Maya not to tell Ruby yet: she feels Ruby is too young and has her exams coming up.</p>",
+    "question": "Should Maya tell Ruby about the variant now?",
+    "choices": ["Yes, now", "No, not now", "It depends"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Count the consequences for everyone. Ruby would usually not be offered a test until she is 18, but knowing early lets her plan, and her future screening could save her life. Against that: worry during her exams, and a family argument. A utilitarian would probably say Ruby should be told, but might accept waiting a few months if that reduces the harm without losing any of the benefit." },
+      { "theory": "kant", "text": "Ask whether the rule 'hide important health information from people it affects, if someone else asks you to' could be a universal law. Kant would also say that Ruby is a person with her own future, so deciding for her treats her as less than an end in herself. But Maya also has a duty to respect her mother. A Kantian would not lie to Ruby if she asked directly." },
+      { "theory": "virtue", "text": "Ask what a good sister and daughter would do. Honesty and compassion point towards telling Ruby; loyalty and practical wisdom point towards choosing the right time and way, perhaps after talking to their mother, or with a genetic counsellor present. Virtue ethics is less about yes or no than about how to act well." }
+    ],
+    "after": "In real life, genetic counsellors help families like Maya's talk about results. In the UK, testing children for conditions that only start in adulthood is usually delayed until they can decide for themselves." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"medical-student"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/zoom.js"></script>
+<script src="../assets/js/labs/dnabuilder.js"></script>
+<script src="../assets/js/labs/mol3d.js"></script>
+<script src="../assets/js/labs/bytes.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms that read genomes. Launchpad module 4</title>
+<meta name="description" content="Launchpad module 4, with the bioinformatician: Python for DNA, searching a genome with hash tables, Big O, sequence alignment by dynamic programming, evolution from sequences, and fair algorithms.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m04-algorithms">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="search" data-time="8">
+  <h2>600 million reads</h2>
+  <div class="guide" data-who="bioinformatician">
+    <p>Hi, I'm a bioinformatician. Last night the sequencer finished a patient's genome: about 600 million reads, each 150 letters long, in random order. By tomorrow the clinical scientist needs a short list of the places where this patient's DNA differs from the reference genome.</p>
+    <p>No person could do that by hand, so we write programs. In this module you will write some of them yourself, and see why the choice of algorithm is the difference between a day and a century.</p>
+  </div>
+  <div class="video" data-video="m04-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>write Python functions that work with DNA sequences, using strings, loops and dictionaries;</li>
+    <li>compare a linear search with a search using a hash table, using Big O notation;</li>
+    <li>align two sequences with dynamic programming and read the alignment;</li>
+    <li>use sequence comparisons as evidence for evolutionary relationships;</li>
+    <li>explain how algorithms can be unfair, and what bioinformaticians can do about it.</li>
+  </ul>
+  <div class="q" data-q="m4-warm">
+    <p class="q-text">A program checks one read against every position of a 3.1 × 10<sup>9</sup>-base genome, one position at a time. Roughly how many positions does it check, for one read?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: about one check per position, about 3 × 10⁹ for a single read. With 6 × 10⁸ reads, that is around 2 × 10¹⁸ checks: far too many. Chapter 2 shows the way round it.">About 3 × 10⁹</li>
+      <li data-why="That is the length of one read. The program checks every position in the genome.">About 150</li>
+      <li data-why="That is the number of reads, not positions.">About 6 × 10⁸</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="python" data-lab="python" data-time="18">
+  <h2>Programming with DNA</h2>
+  <p>To a program, a DNA sequence is a <dfn data-def="A data type that holds a sequence of characters, such as 'ATGGTG'.">string</dfn>: a sequence of characters. Python makes strings easy to work with:</p>
+  <pre><code>seq = "ATGGTGCATCTG"
+len(seq)          # 12, the number of bases
+seq[0]            # 'A', the first base (Python counts from 0)
+seq[3:6]          # 'GTG', the bases at positions 3, 4 and 5
+seq.count("G")    # 4
+seq[::-1]         # 'GTCTACGTGGTA', the string reversed</code></pre>
+  <p>A <dfn data-def="A named block of code that takes inputs (parameters) and can return a value. Also called a subroutine.">function</dfn> (a subroutine) packages a job so you can reuse it. A <dfn data-def="A data structure that stores pairs of keys and values, such as {'A': 'T', 'C': 'G'}. Python's dictionaries are hash tables.">dictionary</dfn> stores pairs of keys and values, so it is ideal for a lookup such as which base pairs with which.</p>
+  <pre><code>pair = {"A": "T", "T": "A", "C": "G", "G": "C"}
+pair["C"]         # 'G'</code></pre>
+  <button class="try" type="button" data-open-lab="python">Open Python</button>
+  <div class="activity">
+    <p class="act-t">Write four tools that bioinformaticians use every day</p>
+    <ol class="steps">
+      <li data-task="m4-py-gc" data-auto="py:gc">Exercise 1: a function that works out the GC content of a sequence.</li>
+      <li data-task="m4-py-rc" data-auto="py:revcomp">Exercise 2: the reverse complement, the sequence of the other strand read 5′ to 3′.</li>
+      <li data-task="m4-py-kmer" data-auto="py:kmers">Exercise 3: count every k-mer with a dictionary.</li>
+      <li data-task="m4-py-find" data-auto="py:find" data-optional>If you have time: exercise 4, find every place a motif occurs.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m4-gc" data-type="num" data-answer="50" data-tol="0.01" data-unit="%">
+    <p class="q-text">What is the GC content of ATGGTGCATCTG, as a percentage?</p>
+    <div class="q-model">There are 4 Gs and 2 Cs: 6 out of 12 bases, so 50%.</div>
+  </div>
+  <div class="q" data-q="m4-rc" data-accept="^CAGATGCACCAT$" data-placeholder="The reverse complement">
+    <p class="q-text">Write the reverse complement of ATGGTGCATCTG.</p>
+    <p class="q-hint">Complement each base (A↔T, C↔G), then read the result backwards.</p>
+    <div class="q-model">The complement is TACCACGTAGAC; reversed, CAGATGCACCAT. This is the sequence of the other strand, read in its own 5′ to 3′ direction.</div>
+  </div>
+</section>
+
+<section class="chapter" id="search" data-lab="search" data-time="15">
+  <h2>Searching a genome</h2>
+  <h3>Linear search</h3>
+  <p>The simplest way to find a read is a <dfn data-def="Checking each item in turn, from the start, until the target is found.">linear search</dfn>: compare it with position 1, then position 2, and so on. The time it takes grows in proportion to the length of the genome, <i>n</i>. In <dfn data-def="A way of describing how the time (or memory) an algorithm needs grows as the size of its input grows.">Big O notation</dfn> that is O(<i>n</i>): double the genome, double the time.</p>
+  <h3>An index: hash tables</h3>
+  <p>A better idea is to do some work once, in advance. Cut the genome into every overlapping piece of length <i>k</i> (its <dfn data-def="Every substring of length k. The sequence ACGTA has the 3-mers ACG, CGT and GTA.">k-mers</dfn>) and store them in a <dfn data-def="A data structure that uses a hash function to turn a key into the position where its value is stored, so it can be found in about the same time however much is stored.">hash table</dfn>, with the positions where each one occurs. Finding a k-mer in a hash table takes about the same time however big the table is: O(1) on average. A read is found by looking up its first k bases, then checking the few candidate positions.</p>
+  <button class="try" type="button" data-open-lab="search">Search the gene both ways</button>
+  <div class="activity">
+    <p class="act-t">Compare the two searches</p>
+    <ol class="steps">
+      <li data-task="m4-lin" data-auto="search:linear">Run the linear search to the end. How many comparisons did it make?</li>
+      <li data-task="m4-idx" data-auto="search:index">Build the index and look the read up. Try k = 4 and k = 10: why does k = 4 give so many candidates?</li>
+    </ol>
+  </div>
+  <h3>How long should a k-mer be?</h3>
+  <p>If every base were random, the chance that a particular k-mer appears at a given position is (1/4)<sup><i>k</i></sup>, because each of the <i>k</i> positions must match and they are independent. So in a sequence of <i>n</i> bases, you expect about <i>n</i> ÷ 4<sup><i>k</i></sup> chance matches. Real aligners use cleverer indexes than a hash table (most use one built on the Burrows–Wheeler transform), but the idea is the same.</p>
+  <div class="q" data-q="m4-4k" data-type="num" data-answer="65536" data-tol="0">
+    <p class="q-text">How many different 8-mers are possible with four bases?</p>
+    <div class="q-model">4⁸ = 65,536.</div>
+  </div>
+  <div class="q" data-q="m4-chance" data-type="num" data-answer="2956" data-tolpct="5">
+    <p class="q-text">About how many times would a given 10-mer appear by chance in a random sequence of 3.1 × 10<sup>9</sup> bases?</p>
+    <div class="q-model">3.1 × 10⁹ ÷ 4¹⁰ = 3.1 × 10⁹ ÷ 1,048,576 ≈ 3,000. A 10-mer is far from unique in a genome; you need about 16 bases (4¹⁶ ≈ 4.3 × 10⁹) before a k-mer is likely to occur only once.</div>
+  </div>
+  <div class="q" data-q="m4-bigo">
+    <p class="q-text">A linear search through a genome of n bases is O(n). What does that tell you?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Big O describes how the time grows with the size of the input, not the exact time.">If the genome were twice as long, the search would take about twice as long</li>
+      <li data-why="Big O does not give the time in seconds; it describes how the time grows.">The search takes n seconds</li>
+      <li data-why="That would be O(1): constant time.">The search takes the same time whatever the length of the genome</li>
+      <li data-why="That would be O(n²).">Doubling the genome makes the search four times slower</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="align" data-lab="align" data-time="18">
+  <h2>Aligning two sequences</h2>
+  <p>Once we know roughly where a read came from, we line it up base by base with the reference: an <dfn data-def="Lining up two or more sequences, with gaps where needed, so that matching positions are in the same column.">alignment</dfn>. A substitution shows up as a mismatch, and an insertion or deletion as a gap.</p>
+  <pre><code>reference  CTGACTCCTGAGGAGAAG
+           |||||||||| |||||||
+patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
+  <h3>Dynamic programming</h3>
+  <p>There are astronomically many ways to align two sequences, so checking them all is hopeless. <dfn data-def="Solving a big problem by building it up from the solutions of smaller overlapping problems, storing each one so it is only worked out once.">Dynamic programming</dfn> solves it by building up the answer from smaller problems. In the <strong>Needleman–Wunsch</strong> algorithm (1970), a two-dimensional array holds, in each cell, the best score for aligning the start of one sequence with the start of the other. Each cell is filled from three neighbours:</p>
+  <ul>
+    <li>diagonal: line up the two letters, adding the match or mismatch score;</li>
+    <li>from above or from the left: put a gap in one sequence, adding the gap penalty.</li>
+  </ul>
+  <p>The bottom-right cell holds the score of the best alignment, and tracing back the route that produced it gives the alignment itself. For sequences of lengths <i>n</i> and <i>m</i> there are (<i>n</i>+1)(<i>m</i>+1) cells, so the algorithm is O(<i>nm</i>) in both time and memory.</p>
+  <button class="try" type="button" data-open-lab="align">Fill the grid</button>
+  <div class="activity">
+    <p class="act-t">Align GATTACA and GCATGCA</p>
+    <ol class="steps">
+      <li data-task="m4-fill" data-auto="align:filled">Fill the grid, one cell at a time for the first few, then all of it. Hover over a cell to see where its score came from.</li>
+      <li data-task="m4-trace" data-auto="align:traced">Trace back from the bottom-right corner and read the alignment.</li>
+      <li data-task="m4-real" data-auto="align:real">Check your alignment with the real Needleman–Wunsch program, compiled from C to run in your browser.</li>
+    </ol>
+  </div>
+  <div class="video" data-video="m04-dp"></div>
+  <div class="q" data-q="m4-cells" data-type="num" data-answer="64" data-tol="0">
+    <p class="q-text">How many cells are in the grid for two sequences of 7 letters each, including the first row and column?</p>
+    <div class="q-model">(7 + 1) × (7 + 1) = 64.</div>
+  </div>
+  <div class="q" data-q="m4-gap">
+    <p class="q-text">In an alignment of a patient's read with the reference, what does a gap in the patient's sequence show?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The reference has bases there that the patient does not: a deletion. (A gap in the reference would show an insertion.)">The patient has a deletion: bases present in the reference are missing</li>
+      <li data-why="A substitution appears as a mismatch, with letters in both sequences.">The patient has a substitution</li>
+      <li data-why="Gaps are part of the alignment, not an error in it.">The alignment program has failed</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m4-blast">
+    <p class="q-text">BLAST, the most used search tool in biology, looks only for short exact matches ("seeds") and extends them, instead of filling the whole grid. Why do computer scientists call it a heuristic?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. A heuristic is a rule of thumb that finds a good answer quickly, without guaranteeing the best one. BLAST can occasionally miss a distant match that full dynamic programming would find.">It is much faster, but it is not guaranteed to find the best alignment</li>
+      <li data-why="Heuristics trade guarantees for speed: BLAST is fast, not exhaustive.">It always finds the best possible alignment</li>
+      <li data-why="BLAST is a search algorithm, not a way of storing data.">It stores sequences in a hash table</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="species" data-lab="species" data-time="14">
+  <h2>What sequences tell us about evolution</h2>
+  <p>Genes that are found in different species, and inherited from a common ancestor, are called <dfn data-def="Genes (or proteins) in different species that are similar because they are inherited from a common ancestor.">homologous</dfn>. After two species split from their common ancestor, mutations build up independently in each. So the more recently two species shared an ancestor, the more similar their DNA and protein sequences should be. Comparing sequences gives evidence for evolutionary relationships that does not depend on how animals look.</p>
+  <button class="try" type="button" data-open-lab="species">Compare beta-globin in eleven animals</button>
+  <div class="activity">
+    <p class="act-t">Compare and build a tree</p>
+    <ol class="steps">
+      <li data-task="m4-sp-id" data-auto="species:pair">Look at the identities, and open the alignment of human with one other animal.</li>
+      <li data-task="m4-sp-tree" data-auto="species:tree">Align all eleven with Kalign and build a tree with FastTree.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m4-chimp">
+    <p class="q-text">Chimpanzee beta-globin is identical to ours, and gorilla differs at one position. What is the best explanation?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Humans, chimpanzees and gorillas shared a common ancestor only a few million years ago, so there has been little time for differences to build up, especially in an important protein where most changes would be harmful.">We shared a common ancestor with them very recently, so few mutations have built up</li>
+      <li data-why="Many genes do differ between humans and chimpanzees; this one happens to be identical in its protein sequence.">Humans and chimpanzees have identical genomes</li>
+      <li data-why="Identical proteins are evidence of recent common ancestry, not of copying between species.">The gene was transferred from chimpanzees to humans</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m4-tree" data-type="text">
+    <p class="q-text">Look at your tree. Which animals group together, and does it match what you know about how these animals are classified?</p>
+    <div class="q-model">The primates (human, chimpanzee, gorilla, macaque) cluster together, and the mammals group apart from the chicken, the frog and the zebrafish, which branch off earlier. That matches the classification of these animals into primates, mammals and other vertebrates. A single protein does not always give exactly the right tree, so real studies use many genes.</div>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="14">
+  <h2>Ethics lab: fair algorithms</h2>
+  <p>An algorithm is only as fair as its data. In 2016 a team in the United States found that several patients, all of African or unrecorded ancestry, had been told that variants in their genes caused hypertrophic cardiomyopathy, a heart condition. The variants were later reclassified as harmless. They were common in Black Americans, but the reference data used to judge them had included very few, so they looked rare and therefore suspicious. Including even small numbers of Black Americans in the comparison data would probably have prevented the mistakes.</p>
+  <p>The problem is wider. As of 2021, about 86% of the people in genome-wide studies were of European ancestry, and about 1% of African ancestry, although people of European ancestry are about 16% of the world's population. Tools trained on these data, such as scores that predict disease risk from your genome, work less well for everyone else.</p>
+  <div class="note cs">
+    <p class="note-t">Algorithms embed values</p>
+    <p>A-level computer science asks you to understand that software and algorithms embed moral and cultural values, and that the people who write them hold power. Choosing the training data, the threshold for a "high risk" result and who tests the program are all decisions with consequences.</p>
+  </div>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m4-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m4-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m4-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m4-eth-text" data-type="text">
+    <p class="q-text">Should the NHS start using a risk-prediction tool that works well for patients of European ancestry but less well for others? What would you want the developers to do?</p>
+    <div class="q-model">One view: using it now helps many patients, and holding it back helps no one (utilitarian). Another: it would widen health inequalities and treat some patients' needs as less important (justice, Kant). Many people argue for a middle way: use it only where it has been shown to work, publish how well it works for each group, and fund research that includes people of all ancestries, so the tool improves for everyone.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the bioinformatician</h2>
+  <div class="guide" data-who="bioinformatician"><p>Bioinformaticians come from biology, computer science, maths and physics. What we have in common is that we like puzzles, and we like to know that our code makes a difference to real patients.</p></div>
+  <p>In the NHS, clinical bioinformaticians build and look after the pipelines that turn a sequencer's output into a list of variants, and make sure every step is tested and recorded. The main route is the Scientist Training Programme in clinical bioinformatics (genomics): three years of paid training, including a master's degree, leading to registration as a clinical scientist. Others work at research institutes such as the European Bioinformatics Institute and the Wellcome Sanger Institute, both near Cambridge, or in companies.</p>
+  <div class="video" data-video="m04-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m4-final-1">
+    <p class="q-text">Which data structure lets you look up where a k-mer occurs in about the same time, however long the genome is?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: a hash table (a dictionary in Python) has O(1) look-ups on average.">A hash table</li>
+      <li data-why="Finding something in an unsorted list means a linear search: O(n).">An unsorted list</li>
+      <li data-why="A stack only gives you the item on top.">A stack</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m4-final-2" data-type="num" data-answer="1002001" data-tolpct="0.5">
+    <p class="q-text">How many cells does Needleman–Wunsch fill to align two sequences of 1,000 bases each?</p>
+    <div class="q-model">1001 × 1001 = 1,002,001: about a million. Aligning two whole genomes this way would need about 10¹⁹ cells, which is why aligners first use an index to find where each read belongs.</div>
+  </div>
+  <div class="q" data-q="m4-final-3">
+    <p class="q-text">What does a "·" (mismatch) in an alignment of a patient's read with the reference usually show?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right, a substitution, unless it is a sequencing error. That is why each base is read about 30 times: a real variant appears in many reads.">A substitution: a different base at that position (or a sequencing error)</li>
+      <li data-why="An insertion or deletion appears as a gap.">An insertion</li>
+      <li data-why="Two matching letters are shown with |.">A match</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m4-final-4" data-type="text">
+    <p class="q-text">Explain to a friend why choosing a good algorithm matters more than buying a faster computer when you analyse genomes.</p>
+    <div class="q-model">A faster computer might make every step a few times quicker, but a better algorithm can change how the time grows with the data. Searching a genome by linear search is O(n) for every read; with an index each look-up is about O(1). With hundreds of millions of reads, that is the difference between centuries and hours: no computer is fast enough to rescue a bad algorithm.</div>
+  </div>
+  <p>Next, in module 5, the clinical scientist shows what one changed letter can do to a protein, and how to decide whether it causes disease.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="python" data-title="Python"><script type="application/json">
+  { "title": "Python for DNA",
+    "intro": "Real Python, running in your browser. Write your code, press <b>Run</b> (or Ctrl and Enter) to try it, then <b>Check</b>.",
+    "exercises": [
+      { "id": "gc", "title": "GC content", "task": "<p>Write a function <code>gc_content(seq)</code> that returns the percentage of bases in <code>seq</code> that are G or C. <code>gc_content(\"ATGGTGCATCTG\")</code> should return 50.0.</p>",
+        "starter": "def gc_content(seq):\n    # count the Gs and Cs, divide by the length, multiply by 100\n    \n\nprint(gc_content(\"ATGGTGCATCTG\"))\n",
+        "check": "assert abs(gc_content('ATGGTGCATCTG') - 50) < 1e-9, 'gc_content(\"ATGGTGCATCTG\") should be 50'\nassert abs(gc_content('GGCC') - 100) < 1e-9, 'gc_content(\"GGCC\") should be 100'\nassert abs(gc_content('ATAT') - 0) < 1e-9, 'gc_content(\"ATAT\") should be 0'\nprint('PASS')",
+        "hint": "<code>seq.count(\"G\")</code> counts the Gs. Add the Cs, divide by <code>len(seq)</code>, and multiply by 100.",
+        "solution": "def gc_content(seq):\n    gc = seq.count(\"G\") + seq.count(\"C\")\n    return 100 * gc / len(seq)\n\nprint(gc_content(\"ATGGTGCATCTG\"))",
+        "well": "GC content matters: regions rich in G and C are harder to separate in PCR (three hydrogen bonds per pair)." },
+      { "id": "revcomp", "title": "Reverse complement", "task": "<p>Write <code>reverse_complement(seq)</code>: swap each base for its partner (A↔T, C↔G) and reverse the result. <code>reverse_complement(\"ATGGTG\")</code> should return <code>\"CACCAT\"</code>.</p>",
+        "starter": "pair = {\"A\": \"T\", \"T\": \"A\", \"C\": \"G\", \"G\": \"C\"}\n\ndef reverse_complement(seq):\n    result = \"\"\n    for base in seq:\n        # put the partner of this base at the FRONT of result\n        \n    return result\n\nprint(reverse_complement(\"ATGGTGCATCTG\"))\n",
+        "check": "assert reverse_complement('ATGGTG') == 'CACCAT', 'reverse_complement(\"ATGGTG\") should be \"CACCAT\"'\nassert reverse_complement('ATGGTGCATCTG') == 'CAGATGCACCAT', 'check a longer sequence'\nassert reverse_complement('') == '', 'an empty sequence should give an empty string'\nprint('PASS')",
+        "hint": "Inside the loop: <code>result = pair[base] + result</code>. Adding each new letter at the front reverses the order as you go.",
+        "solution": "pair = {\"A\": \"T\", \"T\": \"A\", \"C\": \"G\", \"G\": \"C\"}\n\ndef reverse_complement(seq):\n    result = \"\"\n    for base in seq:\n        result = pair[base] + result\n    return result\n\nprint(reverse_complement(\"ATGGTGCATCTG\"))",
+        "well": "Aligners check both a read and its reverse complement, because a read can come from either strand." },
+      { "id": "kmers", "title": "Count k-mers", "task": "<p>Write <code>count_kmers(seq, k)</code> that returns a dictionary of every k-mer in <code>seq</code> and how many times it occurs. For <code>count_kmers(\"ATATA\", 2)</code> the answer is <code>{\"AT\": 2, \"TA\": 2}</code>.</p>",
+        "starter": "def count_kmers(seq, k):\n    counts = {}\n    for i in range(len(seq) - k + 1):\n        kmer = seq[i:i + k]\n        # add one to the count for this kmer (it may not be in the dictionary yet)\n        \n    return counts\n\nprint(count_kmers(\"ATGGTGCATCTGACTCCTGAGGAG\", 3))\n",
+        "check": "assert count_kmers('ATATA', 2) == {'AT': 2, 'TA': 2}, 'count_kmers(\"ATATA\", 2) should be {\"AT\": 2, \"TA\": 2}'\nr = count_kmers('ATGGTGCATCTGACTCCTGAGGAG', 3)\nassert r.get('GAG') == 2 and sum(r.values()) == 22, 'check the counts for the longer sequence'\nprint('PASS')",
+        "hint": "<code>counts[kmer] = counts.get(kmer, 0) + 1</code> adds one, starting from 0 if the k-mer is new.",
+        "solution": "def count_kmers(seq, k):\n    counts = {}\n    for i in range(len(seq) - k + 1):\n        kmer = seq[i:i + k]\n        counts[kmer] = counts.get(kmer, 0) + 1\n    return counts\n\nprint(count_kmers(\"ATGGTGCATCTGACTCCTGAGGAG\", 3))",
+        "well": "This dictionary is a k-mer index: the same idea as the index in the search lab, and as the first step of many genome assemblers." },
+      { "id": "find", "title": "Find a motif", "task": "<p>Write <code>find_all(seq, motif)</code> that returns a list of every position (counting from 0) where <code>motif</code> starts in <code>seq</code>. Use a loop: this is a linear search.</p>",
+        "starter": "def find_all(seq, motif):\n    positions = []\n    # check every possible starting position\n    \n    return positions\n\nprint(find_all(\"ATGGTGCATCTGACTCCTGAGGAG\", \"GAG\"))\n",
+        "check": "assert find_all('ATGGTGCATCTGACTCCTGAGGAG', 'GAG') == [18, 21], 'GAG starts at positions 18 and 21'\nassert find_all('AAAA', 'AA') == [0, 1, 2], 'overlapping matches count: find_all(\"AAAA\", \"AA\") is [0, 1, 2]'\nassert find_all('ACGT', 'TTT') == [], 'no match gives an empty list'\nprint('PASS')",
+        "hint": "Loop <code>for i in range(len(seq) - len(motif) + 1):</code> and test <code>if seq[i:i + len(motif)] == motif:</code>.",
+        "solution": "def find_all(seq, motif):\n    positions = []\n    for i in range(len(seq) - len(motif) + 1):\n        if seq[i:i + len(motif)] == motif:\n            positions.append(i)\n    return positions\n\nprint(find_all(\"ATGGTGCATCTGACTCCTGAGGAG\", \"GAG\"))",
+        "well": "The two GAGs are codons 7 and 8 of beta-globin. The first one is where the sickle cell variant is: module 5." }
+    ] }
+  </script></div>
+  <div class="lab" data-lab="search" data-title="Searching"></div>
+  <div class="lab" data-lab="align" data-title="Alignment"></div>
+  <div class="lab" data-lab="species" data-title="Evolution"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "A risk score that works for some",
+    "scenario": "<p>A company has built a program that reads a person's genome and predicts their risk of heart disease. It was trained on data from half a million people, mostly of European ancestry. Tested on new patients, it identifies most high-risk people of European ancestry, but misses many more high-risk patients of African and South Asian ancestry.</p><p>The company offers it to the NHS now, promising to improve it later.</p>",
+    "question": "Should the NHS start using it now?",
+    "choices": ["Yes, now", "No, not until it works for everyone", "Only for the patients it has been shown to work for"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Count the outcomes. Using it now would prevent some heart attacks in the patients it works for, and it costs nothing to those it does not help, as long as they still get their usual care. But it might also mislead: a 'low risk' result might reassure a patient of South Asian ancestry who is really at high risk. A utilitarian would want the numbers on both sides." },
+      { "theory": "kant", "text": "Every patient is owed equal respect. A rule like 'adopt tools that serve the majority, even if they fail minorities' could not be willed as a universal law by someone who might be in the minority. A Kantian would at least insist that patients are told honestly how well the tool works for people like them." },
+      { "theory": "virtue", "text": "What would a just and honest health service do? Justice means not making existing inequalities worse. Practical wisdom might mean using the tool carefully where it is proven, while pushing the company to train it on diverse data, and being open about its limits." }
+    ],
+    "after": "The misclassification of heart-condition variants is from Manrai and colleagues, New England Journal of Medicine, 2016. The figures on diversity are from Fatumo and colleagues, Nature Medicine, 2022. The company and its program are made up." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"bioinformatician"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/biowasm.js"></script>
+<script src="../assets/js/labs/python.js"></script>
+<script src="../assets/js/labs/kmer.js"></script>
+<script src="../assets/js/labs/align.js"></script>
+<script src="../assets/js/labs/species.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

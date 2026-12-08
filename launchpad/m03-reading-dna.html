@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading DNA: sequencing. Launchpad module 3</title>
+<meta name="description" content="Launchpad module 3, with the laboratory manager: Sanger sequencing, short- and long-read sequencing, coverage, Phred quality scores, the falling cost of a genome, and who should be sequenced.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m03-reading-dna">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="cost" data-time="8">
+  <h2>Choosing a sequencer</h2>
+  <div class="guide" data-who="laboratory-manager">
+    <p>Hi, I'm the lab manager. I keep our genetics lab running: the machines, the people, the safety checks and the budget. This year I have to decide how to spend the money for new equipment, and the choice is between different ways of reading DNA.</p>
+    <p>Some tests need one gene read perfectly. Some need a whole genome read in a day. Some need very long stretches read in one go. By the end of this module you will know which machine does which job, and you can help me choose.</p>
+  </div>
+  <div class="video" data-video="m03-guide"></div>
+  <p><dfn data-def="Working out the order of the bases (A, C, G and T) in a piece of DNA.">DNA sequencing</dfn> means reading the order of the bases. The first human genome, read by the international Human Genome Project between 1990 and 2003, cost about 2.7 billion US dollars. A lab can now read a genome in a day or two for a few hundred pounds. That change is one of the fastest falls in cost of any technology in history.</p>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>explain how chain-termination (Sanger) sequencing works, using the chemistry of the phosphodiester bond;</li>
+    <li>describe how modern machines read millions of pieces of DNA at once, and why each base is read many times;</li>
+    <li>use logarithms to turn quality scores into probabilities;</li>
+    <li>read a graph with a logarithmic scale, and compare the fall in cost with Moore's law;</li>
+    <li>argue about how a health service should share out sequencing.</li>
+  </ul>
+  <div class="q" data-q="m3-warm">
+    <p class="q-text">Which of these would a sequencing machine tell you?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. That is what sequencing is: the order of the bases.">That a stretch of DNA reads CTGACTCCTGAGGAG</li>
+      <li data-why="A gel tells you the size of the pieces, not the order of the bases inside them.">That a piece of DNA is 500 base pairs long, and nothing more</li>
+      <li data-why="Sequencing reads DNA. Whether a variant causes disease needs interpretation, the job of the clinical scientist in module 5.">Whether a patient's variant causes disease</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="sanger" data-lab="sanger" data-time="15">
+  <h2>Sanger sequencing</h2>
+  <p>In 1977 Fred Sanger published a way to read DNA that was used to sequence the first human genome, and is still used today to check single genes. It uses a trick of chemistry.</p>
+  <h3>The chain terminators</h3>
+  <p>In module 1 you saw that nucleotides join by a condensation reaction between the phosphate of the new nucleotide and the –OH group on carbon 3 of the sugar at the end of the chain. Sanger used <dfn data-def="Dideoxynucleotides: nucleotides whose sugar has no –OH group on carbon 3, so nothing can be joined after them.">dideoxynucleotides (ddNTPs)</dfn>, which have no –OH group on carbon 3. DNA polymerase can add one to a growing chain, but nothing can be joined after it. The chain stops.</p>
+  <ol>
+    <li>Mix the DNA template, a primer, DNA polymerase and the four normal nucleotides, plus a small amount of the four ddNTPs, each labelled with a different fluorescent dye.</li>
+    <li>DNA polymerase copies the template. Every so often, by chance, it adds a ddNTP instead of the normal nucleotide, and that chain stops. Because there are millions of chains, every possible length is made, each ending in a coloured ddNTP that tells you its last base.</li>
+    <li>Sort the chains by length with electrophoresis in a thin capillary. As they pass a laser, a detector records the colour of each length, from shortest to longest: that is the sequence.</li>
+  </ol>
+  <button class="try" type="button" data-open-lab="sanger">Read a sequence</button>
+  <div class="activity">
+    <p class="act-t">Sequence the old way, then the new way</p>
+    <ol class="steps">
+      <li data-task="m3-gel" data-auto="sanger:gel">Run the four-tube sequencing gel.</li>
+      <li data-task="m3-read" data-auto="sanger:read">Read the sequence from the bottom of the gel up, and type it in.</li>
+      <li data-task="m3-het" data-auto="sanger:het">In "Reading a chromatogram", find the position where sample 2 has two different bases.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m3-dd">
+    <p class="q-text">Why does a chain stop growing when a dideoxynucleotide is added?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Without the 3′–OH group there is nothing for the next nucleotide's phosphate to react with, so no phosphodiester bond can form.">It has no –OH group on carbon 3, so the next phosphodiester bond cannot form</li>
+      <li data-why="ddNTPs pair normally with the template: that is why they are added in the right place.">It cannot form hydrogen bonds with the template</li>
+      <li data-why="The polymerase is not destroyed: it carries on copying other chains.">It denatures the DNA polymerase</li>
+      <li data-why="The fluorescent label does not stop the chain; the missing –OH group does.">Its fluorescent label blocks the active site of the polymerase</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m3-little">
+    <p class="q-text">Why is only a small amount of each ddNTP added, compared with the normal nucleotides?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. If there were lots of ddNTP, almost every chain would stop within a few bases, and you could never read further along the template.">So that chains stop at random positions and every length is made, including long ones</li>
+      <li data-why="Cost is not the reason. Think about what would happen to the lengths of the chains.">Because ddNTPs are expensive</li>
+      <li data-why="The polymerase adds ddNTPs whenever they are there; the amount controls how often.">Because polymerase cannot add ddNTPs very often</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m3-double">
+    <p class="q-text">In sample 2, one position shows two peaks of half the height. What does that mean?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Sanger sequencing reads both copies of a gene at once. Two different bases at one position means the person is heterozygous: one allele has A, the other T.">The person is heterozygous: their two alleles have different bases there</li>
+      <li data-why="A failed reaction gives messy peaks everywhere, not one clean double peak.">The sequencing reaction failed</li>
+      <li data-why="An extra base would shift every peak after it, not make one double peak.">The person has an extra base inserted there</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ngs" data-lab="coverage" data-time="15">
+  <h2>Sequencing at scale</h2>
+  <div class="guide" data-who="laboratory-manager"><p>Our Sanger machine reads up to 96 samples at a time, each about 800 bases long. Our short-read sequencer reads billions of pieces at once. That is why a whole genome takes a day, not a decade.</p></div>
+  <div class="video" data-video="m03-ngs"></div>
+  <h3>Short reads: billions at once</h3>
+  <p>In the most common method today, the DNA is broken into pieces a few hundred bases long. Millions of pieces are stuck to a glass slide (a flow cell), and each one is copied into a cluster of identical molecules. Then the machine adds fluorescent nucleotides one base at a time. Each is a reversible terminator: it stops the chain for a moment, a camera photographs the colour of every cluster, the block is removed, and the next base is added. After 150 cycles the machine has read 150 bases of every cluster at the same time. The technology was invented in Cambridge, by the chemists Shankar Balasubramanian and David Klenerman, and their company Solexa became part of Illumina.</p>
+  <div class="note cs">
+    <p class="note-t">Thinking concurrently</p>
+    <p>A Sanger machine reads a few dozen molecules at a time; a short-read machine reads billions at once. Doing many parts of a task at the same time is called concurrent or parallel processing, and computer scientists use the same idea to split big jobs across many processors. The trade-off: each read is short, so a computer has to work out where in the genome each one came from (module 4).</p>
+  </div>
+  <h3>Long reads</h3>
+  <p>Other machines read single molecules tens of thousands of bases long. In nanopore sequencing, made by Oxford Nanopore Technologies, a strand of DNA is pulled through a tiny pore in a membrane, and each group of bases changes the electric current through the pore in its own way. Long reads are good for big rearrangements and repetitive DNA that short reads cannot place.</p>
+  <h3>Depth of coverage</h3>
+  <p>Reads come from random places, so some bases are read many times and others not at all. The <dfn data-def="The average number of reads that cover each base of the genome.">depth of coverage</dfn> is how many times, on average, each base is read. A clinical genome is usually sequenced to about 30×. More depth means fewer gaps, and enough reads at each place to see both alleles and to outvote the occasional error.</p>
+  <button class="try" type="button" data-open-lab="coverage">Sequence a small genome</button>
+  <div class="activity">
+    <p class="act-t">Fill the gaps</p>
+    <ol class="steps">
+      <li data-task="m3-cov1" data-auto="cov:reads>=100">Add 100 reads. What is the mean depth? How many bases are still not covered?</li>
+      <li data-task="m3-cov10" data-auto="cov:depth>=10">Keep adding reads until the mean depth is at least 10×. Compare the bases missed with the prediction e<sup>−depth</sup>.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m3-depth" data-type="num" data-answer="29" data-tol="1" data-unit="×">
+    <p class="q-text">A run produces 600 million reads of 150 bases from one person's genome of 3.1 × 10<sup>9</sup> bases. What is the mean depth, to the nearest whole number?</p>
+    <div class="q-model">600 × 10⁶ × 150 ÷ 3.1 × 10⁹ = 9 × 10¹⁰ ÷ 3.1 × 10⁹ ≈ 29×.</div>
+  </div>
+  <div class="q" data-q="m3-why30">
+    <p class="q-text">Why do labs read each base about 30 times, rather than once?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes, all of these. Random reads leave gaps unless there are many; a heterozygous site needs enough reads of each allele; and if one read has an error, the other 29 outvote it.">To leave few gaps, to see both alleles at heterozygous sites, and so that errors in single reads are outvoted</li>
+      <li data-why="The machine reads all clusters at once, so this is not about speed.">Because each read is too slow to trust</li>
+      <li data-why="Each read is a random piece of the genome; reading more does not change the genome.">Because the genome changes slightly between reads</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="quality" data-lab="coverage" data-time="12">
+  <h2>How sure are we?</h2>
+  <p>Every base comes with a <dfn data-def="A measure of how likely a base call is to be wrong: Q = −10 log₁₀ P.">Phred quality score</dfn>, Q, named after an early program called Phred. It is defined with a logarithm:</p>
+  <div class="formula">Q = −10 log<sub>10</sub>(P)<span class="note-in">P is the probability that the base is wrong. Rearranged: P = 10<sup>−Q/10</sup>. Each 10 points on Q means the base is ten times less likely to be wrong.</span></div>
+  <div class="q" data-q="m3-q30" data-type="num" data-answer="30" data-tol="0">
+    <p class="q-text">A base has a 1 in 1000 chance of being wrong (P = 0.001). What is its quality score?</p>
+    <div class="q-model">log₁₀(0.001) = −3, so Q = −10 × −3 = 30. "Q30" is the standard most labs aim for.</div>
+  </div>
+  <div class="q" data-q="m3-p20" data-type="num" data-answer="0.01" data-tol="0.0001">
+    <p class="q-text">What is the probability that a base with Q = 20 is wrong? Give a decimal.</p>
+    <div class="q-model">P = 10^(−20/10) = 10⁻² = 0.01, or 1 in 100.</div>
+  </div>
+  <h3>Qualities are stored as text</h3>
+  <p>Sequencers write reads in <dfn data-def="A text file format with four lines for each read: a name, the bases, a + sign and a quality character for each base.">FASTQ</dfn> files. To save space, each quality score is stored as one character: the character whose ASCII code is Q + 33. That links straight to the character sets you study in A-level computer science.</p>
+  <button class="try" type="button" data-open-lab="coverage">Decode a FASTQ record</button>
+  <div class="activity">
+    <p class="act-t">Try it</p>
+    <ol class="steps">
+      <li data-task="m3-phred" data-auto="phred:used">In "Quality scores", move the Q slider and watch the probability change.</li>
+      <li data-task="m3-decode" data-auto="phred:decode">Decode a few quality characters, including the lowest one.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m3-ascii" data-type="num" data-answer="40" data-tol="0">
+    <p class="q-text">The character "I" has ASCII code 73. What quality score does it stand for?</p>
+    <div class="q-model">73 − 33 = 40, so the chance of an error is 10⁻⁴, 1 in 10,000.</div>
+  </div>
+  <div class="q" data-q="m3-expect" data-type="num" data-answer="0.15" data-tol="0.001">
+    <p class="q-text">A read has 150 bases, all with Q30. How many errors would you expect it to contain, on average?</p>
+    <div class="q-model">150 × 0.001 = 0.15 errors. Most reads have none, but across 600 million reads that is 90 million errors: one reason each base is read about 30 times.</div>
+  </div>
+</section>
+
+<section class="chapter" id="cost" data-lab="cost" data-time="12">
+  <h2>The falling cost of a genome</h2>
+  <p>The chart in the lab shows the cost of sequencing one human genome each year from 2001 to 2022, from the US National Human Genome Research Institute. The dashed line is <dfn data-def="The observation that the number of transistors on a computer chip doubled about every two years, so the cost of computing halved.">Moore's law</dfn>: the cost halving every two years, the pace at which computers got cheaper.</p>
+  <button class="try" type="button" data-open-lab="cost">Open the chart</button>
+  <div class="activity">
+    <p class="act-t">Read the chart</p>
+    <ol class="steps">
+      <li data-task="m3-costlog" data-auto="cost:log">Switch to the log scale. What does the Moore's law line look like now, and why?</li>
+    </ol>
+  </div>
+  <p>On a log scale, a quantity that halves at a steady rate (exponential decay) is a straight line. From 2008 the real costs fall much faster than the line: that is when short-read machines arrived.</p>
+  <div class="q" data-q="m3-moore">
+    <p class="q-text">Between 2008 and 2011, the cost fell from about $342,000 to about $10,500. How does that compare with Moore's law?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right: a fall of about 33 times in three years. Moore's law would predict a fall of 2^1.5, about 2.8 times. Sequencing got cheaper more than ten times faster than computing.">Much faster: about 33 times cheaper in 3 years, where Moore's law predicts less than 3 times</li>
+      <li data-why="Work out 342,000 ÷ 10,500, and compare with halving every two years.">About the same as Moore's law</li>
+      <li data-why="The cost fell, and steeply.">Slower than Moore's law</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m3-log" data-type="num" data-answer="5" data-tol="0.3">
+    <p class="q-text">On the log scale, how many powers of ten did the cost fall from 2001 ($95 million) to 2022 ($525)? Give your answer to the nearest whole number.</p>
+    <div class="q-model">log₁₀(95,000,000) ≈ 7.98 and log₁₀(525) ≈ 2.72, a difference of about 5.3: the cost fell by a factor of about 180,000.</div>
+  </div>
+  <h3>Big data</h3>
+  <p>A 30× genome is about 93 billion bases of reads. In a FASTQ file each base needs a letter and a quality character, so that is roughly 190 gigabytes before compression, for one person. The NHS now sequences thousands of genomes every year. Computer scientists describe data like this by its <strong>volume</strong> (too big for one computer), <strong>velocity</strong> (arriving fast) and <strong>variety</strong> (in many forms: sequences, images, health records).</p>
+  <div class="q" data-q="m3-bigdata">
+    <p class="q-text">Hospitals sequence thousands of genomes, each producing hundreds of gigabytes, and must keep them for years. Which feature of big data is this mainly about?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: the sheer amount of data, too big for a single computer or server.">Volume</li>
+      <li data-why="Velocity is about how fast new data arrives and must be handled.">Velocity</li>
+      <li data-why="Variety is about how many kinds of data there are.">Variety</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="14">
+  <h2>Ethics lab: who should be sequenced?</h2>
+  <p>Sequencing is cheap compared with twenty years ago, but a clinical genome also needs scientists to interpret it, counsellors to explain it and doctors to act on it. A health service with a fixed budget has to choose. Choosing how to share out limited resources is a question of justice.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m3-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m3-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m3-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m3-eth-text" data-type="text">
+    <p class="q-text">The lab can afford 1,000 genomes. Which group should get them, and why? Say what information you would want before you decided.</p>
+    <div class="q-model">A good answer weighs both groups. A utilitarian might want numbers: how many children would get a diagnosis, how many of those would change their treatment, and how many cancers screening would prevent in the healthy adults. A Kantian or anyone focused on need might say the sick children come first, because they need help now. Wise answers ask for evidence before deciding, and some suggest splitting the genomes or finding cheaper tests for one of the groups.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the lab manager</h2>
+  <div class="guide" data-who="laboratory-manager"><p>Running a lab is about people as much as machines. I plan the work, train new staff, make sure everyone is safe, and make sure every result we send out meets the standards that medical labs are inspected against.</p></div>
+  <p>Lab managers are experienced scientists. In NHS genetics labs they are usually registered biomedical or clinical scientists who have worked their way up; in university labs many have a PhD and have run research projects of their own. The job mixes science with planning, budgets, quality checks and leadership.</p>
+  <div class="video" data-video="m03-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m3-final-1">
+    <p class="q-text">Which sequencing method would you choose to check one known variant in one gene, quickly and cheaply?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. For a single short region, Sanger sequencing is quick, cheap and very accurate.">Sanger sequencing of that region</li>
+      <li data-why="That would work, but it reads 3 billion bases to answer a question about one.">Whole-genome short-read sequencing</li>
+      <li data-why="Long reads are for big rearrangements and repeats; they are not needed for one known base.">Long-read nanopore sequencing of the whole genome</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m3-final-2" data-type="num" data-answer="0.0001" data-tol="0.000001">
+    <p class="q-text">What is the probability that a Q40 base is wrong? Give a decimal.</p>
+    <div class="q-model">10^(−40/10) = 10⁻⁴ = 0.0001.</div>
+  </div>
+  <div class="q" data-q="m3-final-3">
+    <p class="q-text">What is the main advantage of long reads over short reads?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. A long read can span a repeat or a rearrangement in one piece, so you know how it fits together.">They can span long repeats and large rearrangements in one read</li>
+      <li data-why="Short reads are generally cheaper per base.">They are always cheaper</li>
+      <li data-why="Short reads have historically been more accurate per base.">They are more accurate base by base</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m3-final-4" data-type="text">
+    <p class="q-text">The lab can buy one new machine. Using what you have learned, which would you recommend for a hospital that tests children with rare conditions, and why?</p>
+    <div class="q-model">A short-read sequencer would let the lab sequence whole genomes of many children at 30× depth quickly and at low cost per genome, which suits searching for an unknown variant. The lab would keep Sanger sequencing to confirm single variants and test relatives. Long reads could be added later, or sent to another lab, for cases where short reads cannot resolve a rearrangement.</div>
+  </div>
+  <p>Next, in module 4, the bioinformatician shows you how computers make sense of all those reads.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="sanger" data-title="Sanger sequencing"></div>
+  <div class="lab" data-lab="coverage" data-title="Coverage and quality"></div>
+  <div class="lab" data-lab="cost" data-kind="costchart" data-title="Cost chart"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "1,000 genomes: who gets them?",
+    "scenario": "<p>A regional genetics service has money to sequence 1,000 whole genomes this year. Two teams have asked for them.</p><p><b>Team A</b> looks after seriously ill babies and children whose doctors think they have a genetic condition. Whole-genome sequencing finds a diagnosis for roughly a quarter to a third of them, and for some, the diagnosis changes their treatment.</p><p><b>Team B</b> wants to sequence 1,000 healthy adults to find the few who carry high-risk variants for cancers and heart conditions, so they can have screening and preventive treatment before they become ill.</p>",
+    "question": "Who should get the 1,000 genomes?",
+    "choices": ["Team A: the sick children", "Team B: healthy adults", "Split them"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Count the total benefit. How many years of good-quality life would each option add? Bentham's utility calculus asks about intensity, duration, certainty and how many people are affected. You might need data: perhaps 250 children diagnosed, some with treatments that change their lives, against perhaps 20 adults found with high-risk variants whose cancers could be prevented." },
+      { "theory": "kant", "text": "Every person has equal dignity, so the decision must be one you could will as a universal rule. A rule like 'help those in greatest need first' is easy to universalise. A Kantian would also insist that no one is treated merely as a means: for example, the healthy adults must give truly informed consent to learning about risks they did not know they had." },
+      { "theory": "virtue", "text": "What would a just and compassionate health service do? Justice is a virtue for Aristotle: giving each their due. Compassion pulls towards the sick children now; practical wisdom asks about the long term, and whether prevention would help more people later." }
+    ],
+    "after": "The NHS Genomic Medicine Service offers whole-genome sequencing for seriously ill children with likely genetic conditions and for some cancers. Sequencing healthy adults is mostly done in research studies at the moment." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"laboratory-manager"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/sanger.js"></script>
+<script src="../assets/js/labs/coverage.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

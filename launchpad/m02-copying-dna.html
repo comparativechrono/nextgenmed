@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copying DNA: PCR and gels. Launchpad module 2</title>
+<meta name="description" content="Launchpad module 2, with the laboratory technician: semi-conservative replication, PCR, the maths of doubling, gel electrophoresis, and the National DNA Database.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m02-copying-dna">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="gel" data-time="8">
+  <h2>A sample has arrived</h2>
+  <div class="guide" data-who="laboratory-technician">
+    <p>Hi, I'm a laboratory technician in a hospital genetics lab. This morning a set of blood samples arrived from one family. Their son Leo has a rare inherited condition, caused by a 200-base-pair deletion in one gene. Leo has two copies of the deleted version, and both his parents carry one copy each.</p>
+    <p>The family has a new baby, and they want to know: has the baby inherited the condition? By the end of this module you will run the test yourself.</p>
+  </div>
+  <div class="video" data-video="m02-guide"></div>
+  <p>There is far too little DNA in a few drops of blood to see. So the first job is to make billions of copies of the piece of the gene that matters, using the <dfn data-def="Polymerase chain reaction: a method that copies a chosen piece of DNA many millions of times in a test tube.">polymerase chain reaction (PCR)</dfn>. Then the copies are sorted by size in a <dfn data-def="A slab of jelly-like agarose through which DNA is pulled by an electric current, separating pieces by size.">gel</dfn>. The normal version of the gene gives a piece 500 base pairs long; the version with the deletion gives a piece of 300.</p>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>explain semi-conservative replication and how Meselson and Stahl proved it;</li>
+    <li>describe the three steps of PCR and explain each one using the chemistry of DNA and enzymes;</li>
+    <li>use geometric sequences and logarithms to predict how fast PCR copies DNA, and write a program that does the same;</li>
+    <li>run a gel, draw a standard curve and interpret a family's result;</li>
+    <li>argue about who should be on the National DNA Database.</li>
+  </ul>
+  <div class="q" data-q="m2-predict">
+    <p class="q-text">Before you start: the normal allele gives a 500 bp piece and the deletion allele a 300 bp piece. Which bands would you expect to see for one of Leo's parents, who carries one copy of each?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Each parent has one normal allele and one with the deletion, so PCR copies both: two bands.">Two bands, at 500 and 300 base pairs</li>
+      <li data-why="That is what someone with two normal alleles would show.">One band, at 500 base pairs</li>
+      <li data-why="That is what Leo, with two copies of the deletion, shows.">One band, at 300 base pairs</li>
+      <li data-why="The 200 base pairs that are deleted are missing from the DNA, not copied separately.">Three bands, at 500, 300 and 200 base pairs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="replication" data-lab="replication" data-time="14">
+  <h2>How cells copy DNA</h2>
+  <p>Every time one of your cells divides, it copies all 6.2 billion base pairs of its DNA, making about one mistake in a billion. PCR borrows the cell's own method, so we start there.</p>
+  <h3>Semi-conservative replication</h3>
+  <ol>
+    <li><strong>DNA helicase</strong> unwinds the double helix and breaks the hydrogen bonds between complementary bases, separating the two strands.</li>
+    <li>Each strand acts as a <dfn data-def="A strand of DNA whose base sequence is copied when a complementary strand is made.">template</dfn>. Free DNA nucleotides are attracted to the exposed bases and pair with them by complementary base pairing: A with T, C with G.</li>
+    <li><strong>DNA polymerase</strong> joins the new nucleotides together by condensation reactions, forming phosphodiester bonds in the new sugar–phosphate backbone.</li>
+  </ol>
+  <p>The result is two DNA molecules, each made of one original strand and one new strand. Because each new molecule keeps half of the old one, this is called <dfn data-def="Replication in which each new DNA molecule contains one strand from the original molecule and one newly made strand.">semi-conservative replication</dfn>. DNA polymerase can only add nucleotides to the 3′ end of a strand, so new DNA is always built in the 5′ to 3′ direction: remember this for PCR.</p>
+  <button class="try" type="button" data-open-lab="replication">Watch replication</button>
+  <h3>How do we know? Meselson and Stahl</h3>
+  <p>In 1958 Matthew Meselson and Franklin Stahl tested three ideas: semi-conservative replication, conservative replication (the original molecule stays whole and a completely new copy is made) and dispersive replication (old and new DNA are mixed in pieces along both strands). They grew bacteria on a heavy isotope of nitrogen, <sup>15</sup>N, until all their DNA was heavy, then moved them to normal <sup>14</sup>N. After each generation they spun the DNA in a tube of caesium chloride solution, where DNA settles at a height that depends on its density.</p>
+  <div class="activity">
+    <p class="act-t">Copy and test</p>
+    <ol class="steps">
+      <li data-task="m2-rep" data-auto="rep:done">Play the replication animation to the end.</li>
+      <li data-task="m2-ms-gen" data-auto="ms:gen>=2">In the Meselson–Stahl experiment, move the slider to two generations and compare the three hypotheses.</li>
+      <li data-task="m2-ms-real" data-auto="ms:real">Show the real result. Which hypotheses does it rule out, and after how many generations?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m2-ms1">
+    <p class="q-text">After one generation in <sup>14</sup>N, all the DNA formed a single band halfway between heavy and light. Which hypothesis did this rule out?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. Conservative replication predicts two bands after one generation: one heavy and one light. One hybrid band rules it out, but it fits both semi-conservative and dispersive replication.">Conservative replication</li>
+      <li data-why="Semi-conservative replication predicts exactly this: every molecule is half heavy, half light.">Semi-conservative replication</li>
+      <li data-why="Dispersive replication also predicts a single band halfway after one generation, so this result cannot rule it out. That needed the second generation.">Dispersive replication</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-ms2">
+    <p class="q-text">After two generations there were two bands: one hybrid and one light. Why does this rule out dispersive replication?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. In dispersive replication every molecule would contain the same mixture of old and new DNA, so there would always be one band, getting lighter each generation.">Dispersive replication predicts one band, a little lighter than hybrid, not two separate bands</li>
+      <li data-why="Dispersive replication predicts no heavy DNA after two generations either. The difference is the number of bands.">Dispersive replication predicts a heavy band</li>
+      <li data-why="The amount of DNA doubles in every hypothesis.">Dispersive replication predicts that the amount of DNA would halve</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-ms3" data-type="num" data-answer="12.5" data-tol="0.01" data-unit="%">
+    <p class="q-text">If replication were conservative, what percentage of the DNA would be fully heavy after three generations in <sup>14</sup>N?</p>
+    <div class="q-model">Conservative replication keeps the original heavy molecule intact, while the total number of molecules doubles each generation: 1 heavy out of 2, then 4, then 8. 1/8 = 12.5%.</div>
+  </div>
+</section>
+
+<section class="chapter" id="pcr" data-lab="pcr" data-time="15">
+  <h2>PCR: a copying machine in a tube</h2>
+  <div class="guide" data-who="laboratory-technician"><p>I set up PCRs most days. The tube contains the patient's DNA, two primers, the four DNA nucleotides, a heat-proof DNA polymerase and a buffer. Then a machine called a thermal cycler heats and cools it, about 30 times.</p></div>
+  <div class="video" data-video="m02-pcr"></div>
+  <h3>One cycle, three temperatures</h3>
+  <div class="table"><table>
+    <thead><tr><th>Step</th><th>Temperature</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Denature</td><td>95 °C</td><td>The hydrogen bonds between the strands break and the double helix separates into single strands.</td></tr>
+      <tr><td>Anneal</td><td>50 to 65 °C</td><td>The two <dfn data-def="Short single strands of DNA, about 20 bases long, complementary to the two ends of the piece of DNA you want to copy.">primers</dfn> bind by complementary base pairing to the ends of the target sequence, one on each strand.</td></tr>
+      <tr><td>Extend</td><td>72 °C</td><td>DNA polymerase adds nucleotides to the 3′ end of each primer, making a new complementary strand.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every cycle doubles the number of copies of the piece between the two primers. The primers decide which piece is copied: they are designed to match the sequences on either side of it, so out of three billion base pairs, only that piece is amplified.</p>
+  <h3>The enzyme from a hot spring</h3>
+  <p>Most enzymes would be destroyed at 95 °C: the heat breaks the hydrogen bonds and other interactions that hold their tertiary structure together, so the active site changes shape. That is <dfn data-def="A permanent change in the shape of a protein, including the active site of an enzyme, so that it no longer works.">denaturation</dfn>. PCR became practical when scientists used <em>Taq</em> polymerase, from <em>Thermus aquaticus</em>, a bacterium that lives in hot springs in Yellowstone National Park. Its enzymes are stable at high temperatures, and its DNA polymerase works fast at about 72 °C. Kary Mullis invented PCR in 1983, and won a share of the Nobel Prize in Chemistry for it ten years later.</p>
+  <button class="try" type="button" data-open-lab="pcr">Open the thermal cycler</button>
+  <div class="activity">
+    <p class="act-t">Run a PCR</p>
+    <ol class="steps">
+      <li data-task="m2-pcr1" data-auto="pcr:cycles>=1">Run one cycle slowly, and read what happens at each temperature.</li>
+      <li data-task="m2-pcr30" data-auto="pcr:cycles>=30">Run the reaction to 30 cycles. How many copies are there?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m2-taq">
+    <p class="q-text">Why is <em>Taq</em> polymerase used in PCR rather than DNA polymerase from human cells?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The tube is heated to 95 °C every cycle. Taq keeps its shape and its active site, so it does not have to be added again after every cycle.">It is not denatured at 95 °C, so it keeps working through every cycle</li>
+      <li data-why="Taq copies DNA with about the same accuracy as many other polymerases, and less accurately than some. That is not why it is used.">It copies DNA more accurately than any other enzyme</li>
+      <li data-why="Both enzymes use the same four nucleotides.">It can use nucleotides that human polymerase cannot</li>
+      <li data-why="Primers are still needed: Taq can only add to the end of an existing strand.">It does not need primers</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-anneal">
+    <p class="q-text">Why must the tube be cooled to about 58 °C after it has been heated to 95 °C?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. At 95 °C nothing can pair. At a lower temperature the hydrogen bonds between the primers and their complementary sequences can form.">So that the primers can form hydrogen bonds with their complementary sequences</li>
+      <li data-why="Taq is not damaged at 95 °C. Cooling is about the primers.">To stop the Taq polymerase from denaturing</li>
+      <li data-why="Separating the strands happens at the highest temperature.">So that the two strands of DNA can separate</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-primers" data-type="text">
+    <p class="q-text">Why does a PCR need two different primers?</p>
+    <div class="q-model">The two strands of DNA are antiparallel and DNA polymerase can only add nucleotides to the 3′ end of a primer. So one primer binds to one end of the target on one strand, and the other primer binds to the other end on the complementary strand. Each copies towards the other, so the piece between them is copied from both strands.</div>
+  </div>
+</section>
+
+<section class="chapter" id="doubling" data-lab="pcr" data-time="15">
+  <h2>The maths of doubling</h2>
+  <p>If one copy becomes two, then four, then eight, the number of copies after <i>n</i> cycles is a <dfn data-def="A sequence in which each term is the previous term multiplied by the same number, the common ratio.">geometric sequence</dfn> with common ratio 2:</p>
+  <div class="formula"><i>N</i> = <i>N</i><sub>0</sub> × 2<sup><i>n</i></sup><span class="note-in"><i>N</i><sub>0</sub> is the number of copies you start with. If the reaction is not perfect, replace 2 by (1 + <i>E</i>), where <i>E</i> is the efficiency as a decimal.</span></div>
+  <div class="q" data-q="m2-ten" data-type="num" data-answer="1024" data-tol="0">
+    <p class="q-text">How many copies are there after 10 perfect cycles, starting from one copy?</p>
+    <div class="q-model">2¹⁰ = 1024.</div>
+  </div>
+  <h3>Solving with logarithms</h3>
+  <p>How many cycles until there are a billion (10<sup>9</sup>) copies? Take the logarithm of both sides of 2<sup><i>n</i></sup> = 10<sup>9</sup>:</p>
+  <div class="formula"><i>n</i> log 2 = 9 log 10 = 9, so <i>n</i> = 9 ÷ log 2 = 9 ÷ 0.301 ≈ 29.9<span class="note-in">This uses the law of logarithms log(a<sup>n</sup>) = n log a. So about 30 cycles turn one molecule into a billion.</span></div>
+  <p>Because the numbers grow so fast, scientists plot them on a <dfn data-def="A scale on which each step is a power of ten, so that exponential growth appears as a straight line.">logarithmic scale</dfn>. Exponential growth then becomes a straight line, and the gradient tells you the efficiency.</p>
+  <button class="try" type="button" data-open-lab="pcr">Switch the chart to a log scale</button>
+  <div class="activity">
+    <p class="act-t">See the shape</p>
+    <ol class="steps">
+      <li data-task="m2-log" data-auto="pcr:log">Run 30 cycles, then switch the chart to a log scale. What shape is the line now? What happens at the end, and why?</li>
+      <li data-task="m2-qpcr" data-auto="qpcr:changed">In the thermal cycler lab, open "Real-time PCR" and change how much DNA sample B starts with.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m2-eff" data-type="num" data-answer="376159" data-tolpct="1.5">
+    <p class="q-text">A reaction is 90% efficient (each cycle multiplies the copies by 1.9). Starting from one copy, about how many copies are there after 20 cycles?</p>
+    <p class="q-hint">Work out 1.9²⁰ on your calculator.</p>
+    <div class="q-model">1.9²⁰ ≈ 376,000, compared with 2²⁰ ≈ 1,050,000 for a perfect reaction. A small drop in efficiency makes a big difference after many cycles.</div>
+  </div>
+  <div class="note maths">
+    <p class="note-t">Real-time PCR and the COVID-19 test</p>
+    <p>In real-time PCR (qPCR) a dye glows as product builds up, and the cycle at which the glow crosses a threshold is called the Ct value. Each cycle earlier means about twice as much starting DNA, so a difference of 3 cycles means 2³ = 8 times as much. The PCR tests for COVID-19 reported Ct values like these: a low Ct meant a lot of virus.</p>
+  </div>
+  <div class="q" data-q="m2-ct" data-type="num" data-answer="16" data-tol="0">
+    <p class="q-text">Sample X has a Ct of 22 and sample Y a Ct of 26. How many times more target DNA did X start with than Y, assuming a perfect reaction?</p>
+    <div class="q-model">The difference is 4 cycles, and each cycle doubles the DNA, so 2⁴ = 16 times as much.</div>
+  </div>
+  <h3>Program it</h3>
+  <p>A computer can simulate PCR with a loop, one cycle at a time. In the Python lab, write programs that do the maths for you.</p>
+  <button class="try" type="button" data-open-lab="python">Open Python</button>
+  <div class="activity">
+    <p class="act-t">Python</p>
+    <ol class="steps">
+      <li data-task="m2-py1" data-auto="py:pcr-loop">Exercise 1: a <code>for</code> loop that doubles the copies ten times.</li>
+      <li data-task="m2-py2" data-auto="py:pcr-billion">Exercise 2: a <code>while</code> loop that finds the cycles needed for a billion copies.</li>
+      <li data-task="m2-py3" data-auto="py:pcr-eff" data-optional>If you have time: exercise 3, a function for any efficiency.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter" id="gel" data-lab="gel" data-time="15">
+  <h2>Reading a gel</h2>
+  <p>PCR gives billions of copies, but you cannot see whether they are 500 or 300 base pairs long. <dfn data-def="Separating molecules, such as pieces of DNA, by size, by pulling them through a gel with an electric current.">Gel electrophoresis</dfn> sorts them by size.</p>
+  <ul>
+    <li>Each nucleotide has a phosphate group with a negative charge, so DNA is attracted to the <strong>positive</strong> electrode.</li>
+    <li>The agarose gel is a mesh of long sugar polymers. Small pieces of DNA slip through it easily and travel further; long pieces get tangled and travel less far.</li>
+    <li>A <dfn data-def="A mixture of DNA pieces of known sizes, run alongside the samples so their sizes can be compared.">DNA ladder</dfn> of known sizes is run in the first lane, and a dye that binds DNA makes the bands glow under ultraviolet or blue light.</li>
+  </ul>
+  <p>Distance travelled is not proportional to size. Instead, the <em>logarithm</em> of the size falls in a straight line as distance increases. So a graph of log(size) against distance for the ladder, a <dfn data-def="A graph made from samples of known values, used to read off the value of an unknown sample.">standard curve</dfn>, lets you read off the size of any unknown band.</p>
+  <button class="try" type="button" data-open-lab="gel">Run the family's gel</button>
+  <div class="activity">
+    <p class="act-t">Run the test</p>
+    <ol class="steps">
+      <li data-task="m2-gel-run" data-auto="gel:run">Run the gel until the bands have separated well, then switch off the current.</li>
+      <li data-task="m2-gel-measure" data-auto="gel:measure>=5">Click on at least three ladder bands, and on the bands of the baby, to measure them.</li>
+      <li data-task="m2-gel-curve" data-auto="gel:curve">Draw the standard curve and read off the sizes of the baby's bands.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m2-charge">
+    <p class="q-text">Why does DNA move towards the positive electrode?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: every nucleotide has a phosphate group with a negative charge, so the whole molecule is negatively charged.">Its phosphate groups are negatively charged</li>
+      <li data-why="The bases are not charged at the pH of the gel. The charge is on the phosphates.">Its bases are negatively charged</li>
+      <li data-why="DNA is negatively charged, and opposite charges attract.">It is positively charged</li>
+      <li data-why="Gravity has nothing to do with it: the gel is flat.">Gravity pulls it through the gel</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-baby">
+    <p class="q-text">The new baby's lane has two bands, at 500 and 300 base pairs. What does this mean?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. One normal allele (500) and one deletion allele (300): the baby is a carrier like the parents. A carrier of a recessive condition does not usually have it.">The baby is a carrier, with one normal allele and one with the deletion</li>
+      <li data-why="Leo has the condition, and he has only the 300 bp band: two copies of the deletion.">The baby has the condition</li>
+      <li data-why="A baby with two normal alleles would have only the 500 bp band.">The baby has two normal alleles</li>
+      <li data-why="The result is clear, and it matches what we expect from carrier parents.">The test has failed</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-water">
+    <p class="q-text">The last lane was loaded with a PCR that had water instead of DNA. Why?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. If a band appears in the water lane, something has contaminated the reagents with DNA, and none of the results can be trusted. That is a negative control.">It is a negative control: a band there would show contamination</li>
+      <li data-why="The ladder is in the first lane.">It is the DNA ladder</li>
+      <li data-why="Water is not needed to make the gel conduct: the gel is made with a buffer.">It helps the current flow</li>
+    </ul>
+  </div>
+  <div class="note bio">
+    <p class="note-t">Genetic fingerprinting</p>
+    <p>The same tools identify people. Some regions of the genome contain short sequences repeated many times, called variable number tandem repeats (VNTRs) or short tandem repeats. The number of repeats varies from person to person, so PCR of several of these regions gives a pattern of band sizes that is almost unique to each person. Forensic scientists, and courts, use these DNA profiles.</p>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="14">
+  <h2>Ethics lab: the DNA database</h2>
+  <p>The UK's National DNA Database was set up in 1995, the first in the world. It stores DNA profiles (a list of repeat numbers at several regions, not the whole genome) of people arrested by the police, and profiles from crime scenes. In March 2024 it held profiles of about six million people.</p>
+  <p>For years, police in England and Wales kept the profiles of everyone arrested, even people who were never charged. In 2008, in the case of <em>S and Marper v United Kingdom</em>, the European Court of Human Rights ruled that keeping the DNA of innocent people indefinitely breached their right to a private life. The law changed in 2012, and most profiles of people who are not convicted are now deleted.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m2-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m2-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m2-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m2-eth-text" data-type="text">
+    <p class="q-text">Should everyone in the UK have their DNA profile on the National DNA Database? Give your view, your strongest reason, and the best objection to it.</p>
+    <div class="q-model">A strong answer might argue, as a utilitarian, that a complete database would solve more crimes and also stop people from being wrongly suspected, so it would increase well-being overall. The best objection is about rights and trust: a database of everyone could be misused, hacked or used for purposes people never agreed to, and treating every citizen as a suspect fails to respect them (a Kantian point). Some people argue for a middle way: a database only of convicted offenders, with strict rules on who can search it.</div>
+  </div>
+  <div class="q" data-q="m2-eth-cs">
+    <p class="q-text">A-level computer science asks you to think about the power of people who build systems that "amass and analyse personal information". Which risk of a national DNA database is mainly a computing problem?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Securing a database, controlling who can search it and logging every search are jobs for computer scientists, and failures can affect millions of people at once.">That the database could be hacked, or searched by people who should not have access</li>
+      <li data-why="Whether DNA profiles identify people is a question of biology and statistics, and they do so very reliably.">That DNA profiles do not identify people</li>
+      <li data-why="That is a question about the law, not about computing.">That the courts might not accept DNA evidence</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the lab technician</h2>
+  <div class="guide" data-who="laboratory-technician"><p>Some of the people in our lab came straight from university with a science degree. Others started as healthcare science assistants after their A levels, on an apprenticeship, learning on the job and studying at the same time. You don't have to go to university first to work in a genetics lab.</p></div>
+  <p>Hospital genetics labs employ healthcare science assistants and associates, genetic technologists, biomedical scientists and clinical scientists. There are apprenticeships at Level 2 (assistant), Level 4 (associate) and Level 6 (a degree apprenticeship), so you can earn while you train. With an accredited degree in biomedical science and a training portfolio, you can register with the Health and Care Professions Council as a biomedical scientist.</p>
+  <div class="video" data-video="m02-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m2-final-1">
+    <p class="q-text">Which enzyme breaks the hydrogen bonds between the two strands during replication in a cell?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: DNA helicase unwinds the helix and separates the strands. In PCR, heat does this job instead.">DNA helicase</li>
+      <li data-why="DNA polymerase joins new nucleotides together. It does not separate the strands.">DNA polymerase</li>
+      <li data-why="Ligase joins pieces of DNA together.">DNA ligase</li>
+      <li data-why="Restriction enzymes cut DNA at particular sequences.">A restriction enzyme</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-final-2" data-type="num" data-answer="25" data-tol="0" data-unit="cycles">
+    <p class="q-text">Starting from 1,000 copies, how many perfect cycles does it take to reach 1000 × 2<sup>25</sup> copies?</p>
+    <div class="q-model">25: each cycle doubles the number of copies, so after n cycles there are 1000 × 2ⁿ.</div>
+  </div>
+  <div class="q" data-q="m2-final-3">
+    <p class="q-text">On a gel, a 300 bp piece of DNA travels further than a 500 bp piece. Why?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. Both have the same charge for their length; the smaller one moves through the mesh of the gel more easily.">Smaller pieces move more easily through the mesh of the agarose</li>
+      <li data-why="Charge goes up with length, so charge per base pair is about the same. The difference is in how easily they move through the gel.">The smaller piece has a larger negative charge</li>
+      <li data-why="All the pieces are pulled by the same electric field.">The smaller piece is attracted more strongly by the electrode</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m2-final-4" data-type="text">
+    <p class="q-text">Explain, using the word "template", why both new DNA molecules after replication have exactly the same base sequence.</p>
+    <div class="q-model">Each original strand is used as a template, and complementary base pairing means only one base can pair with each base on the template (A with T, C with G). So each new strand is complementary to its template, and each new double helix is identical to the original one.</div>
+  </div>
+  <p>Next, in module 3, the laboratory manager shows you how the lab reads the order of the bases: DNA sequencing.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="replication" data-title="Replication"></div>
+  <div class="lab" data-lab="pcr" data-title="Thermal cycler"></div>
+  <div class="lab" data-lab="gel" data-title="Gel"></div>
+  <div class="lab" data-lab="python" data-title="Python"><script type="application/json">
+  { "title": "Simulate PCR in Python",
+    "intro": "Real Python, running in your browser. Write your code, press <b>Run</b> (or Ctrl and Enter) to try it, then <b>Check</b>.",
+    "exercises": [
+      { "id": "pcr-loop", "title": "Double it", "task": "<p>Start with one copy. Use a <code>for</code> loop to run 10 cycles, doubling <code>copies</code> each time, and print the cycle number and the number of copies each time.</p>",
+        "starter": "copies = 1\nfor cycle in range(1, 11):\n    # double the number of copies on the next line\n    \n    print(cycle, copies)\n",
+        "check": "assert copies == 1024, 'after 10 cycles, copies should be 1024 but it is ' + str(copies)\nprint('PASS')",
+        "hint": "Inside the loop, before the print, write <code>copies = copies * 2</code>.",
+        "solution": "copies = 1\nfor cycle in range(1, 11):\n    copies = copies * 2\n    print(cycle, copies)",
+        "well": "1024 copies after 10 cycles: 2 to the power 10." },
+      { "id": "pcr-billion", "title": "A billion copies", "task": "<p>Starting from one copy, use a <code>while</code> loop to find how many perfect cycles it takes to reach at least 1,000,000,000 copies. Store the answer in a variable called <code>cycles</code> and print it.</p>",
+        "starter": "copies = 1\ncycles = 0\nwhile copies < 1_000_000_000:\n    # one more cycle: update copies and cycles\n    \nprint(cycles, copies)\n",
+        "check": "assert cycles == 30, 'cycles should be 30, but it is ' + str(cycles)\nprint('PASS')",
+        "hint": "Inside the loop you need two lines: <code>copies = copies * 2</code> and <code>cycles = cycles + 1</code>.",
+        "solution": "copies = 1\ncycles = 0\nwhile copies < 1_000_000_000:\n    copies = copies * 2\n    cycles = cycles + 1\nprint(cycles, copies)",
+        "well": "30 cycles, matching the answer from logarithms: n = 9 ÷ log 2 ≈ 29.9, rounded up." },
+      { "id": "pcr-eff", "title": "Any efficiency", "task": "<p>Write a function <code>copies_after(start, efficiency, n)</code> that returns the number of copies after <code>n</code> cycles, where <code>efficiency</code> is a decimal (1.0 means perfect). Use it to print the copies after 20 cycles at 90% efficiency, starting with 100 copies.</p>",
+        "starter": "def copies_after(start, efficiency, n):\n    # return the number of copies\n    \n\nprint(copies_after(100, 0.9, 20))\n",
+        "check": "assert copies_after(1, 1.0, 10) == 1024, 'copies_after(1, 1.0, 10) should be 1024'\nassert abs(copies_after(100, 0.9, 20) - 100 * 1.9 ** 20) < 1e-6, 'check the 90% case'\nprint('PASS')",
+        "hint": "Each cycle multiplies the copies by (1 + efficiency), so after n cycles: <code>start * (1 + efficiency) ** n</code>.",
+        "solution": "def copies_after(start, efficiency, n):\n    return start * (1 + efficiency) ** n\n\nprint(copies_after(100, 0.9, 20))",
+        "well": "About 37.6 million copies, rather than 105 million for a perfect reaction." }
+    ] }
+  </script></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "Everyone on the database?",
+    "scenario": "<p>A politician proposes that every baby born in the UK should have a DNA profile taken, using the heel-prick blood spot that is already collected, and added to the National DNA Database. Police could search it to solve crimes. Supporters say crimes would be solved faster, innocent suspects cleared sooner, and no group would be singled out, because everyone would be on it.</p>",
+    "question": "Should every person's DNA profile be on the National DNA Database?",
+    "choices": ["Yes", "No", "Only for people convicted of a crime"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Weigh up the well-being of everyone. More crimes solved, fewer wrongful convictions and perhaps fewer crimes committed, against the cost, the fear of being watched and the harm if the data were leaked or misused. Mill also warned about the 'tyranny of the majority': the risk that what most people want overrides the liberty of individuals." },
+      { "theory": "kant", "text": "Would you be willing for 'the state keeps every citizen's DNA in case they commit a crime' to be a universal law? A Kantian might object that it treats every person as a suspect, a means to the end of solving crimes, without their consent: babies cannot consent at all." },
+      { "theory": "virtue", "text": "What would a good and wise society, and good police, do? Justice matters, but so do trust and respect between citizens and the state. Practical wisdom might look for a middle course, such as strict limits on who can search the database and why." }
+    ],
+    "after": "S and Marper v United Kingdom (2008) is a real case; the proposal is made up, but similar ideas have been suggested in the UK and elsewhere." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"laboratory-technician"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/replication.js"></script>
+<script src="../assets/js/labs/pcr.js"></script>
+<script src="../assets/js/labs/gel.js"></script>
+<script src="../assets/js/labs/python.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>
