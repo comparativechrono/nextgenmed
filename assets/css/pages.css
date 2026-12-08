@@ -56,3 +56,6 @@
 .faq[open] summary { margin-bottom: .5rem; }
 
 @media (max-width: 560px) { .quiz-res li { grid-template-columns: 1fr; } .quiz-res li a:first-child { grid-row: auto; } }
+.host-card { margin: 1.5rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper); }
+.host-card img { display: block; width: 330px; max-width: 100%; height: auto; margin-bottom: .7rem; }
+.host-card figcaption { font-size: .95rem; color: var(--ink-2); }

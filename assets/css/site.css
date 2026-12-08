@@ -175,3 +175,9 @@ label { font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
 @media print { .site-head, .site-foot, .no-print { display: none !important; } body { background: #fff; } }
+
+/* The host department, in the footer. */
+.site-foot .host { grid-column: 1 / -1; border-top: 1px solid #2c3d5c; padding-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 2rem; }
+.site-foot .host p { margin: 0; font-size: .95rem; color: #b9c6d8; max-width: 38ch; }
+.site-foot .host-logo { display: block; width: 300px; max-width: 70vw; height: auto; }
+.site-foot .fine { border-top: 0; padding-top: .5rem; }

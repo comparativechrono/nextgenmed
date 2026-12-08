@@ -85,3 +85,5 @@
 .spec-sample dt { font-weight: 700; margin-top: .5rem; }
 .spec-sample dd { margin: 0 0 0 0; color: var(--ink-2); }
 @media (max-width: 900px) { .teachers-band .in { grid-template-columns: 1fr; } }
+.host-mark { display: block; margin-top: 1.5rem; }
+.host-mark img { display: block; width: 300px; max-width: 100%; height: auto; }
