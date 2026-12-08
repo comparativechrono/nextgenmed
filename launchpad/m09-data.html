@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, databases and genes. Launchpad module 9</title>
+<meta name="description" content="Launchpad module 9, with the biocurator: biology's databases, clean data, relational databases and SQL, ontologies as graphs, and who should see your genetic data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m09-data">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="excel" data-time="8">
+  <h2>A gene that turned into a date</h2>
+  <div class="guide" data-who="biocurator">
+    <p>Hello, I'm a biocurator. I read scientific papers and turn what they report into structured data in public databases, so that scientists and doctors everywhere can find it, trust it and use it.</p>
+    <p>Here's a cautionary tale. In 2016, researchers in Melbourne checked the gene lists published alongside 3,597 scientific papers. In about one paper in five, a spreadsheet had quietly changed some of the genes' names: SEPT2 had become the date 2 September, and MARCH1 had become 1 March. In 2020, the committee that names human genes gave up waiting for spreadsheets to change, and renamed the genes instead: SEPT2 is now SEPTIN2. Good data does not happen by accident.</p>
+  </div>
+  <div class="video" data-video="m09-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>describe the main public databases of genomics, and why data must be checked and cleaned;</li>
+    <li>design a relational database with primary keys, foreign keys and normalised tables;</li>
+    <li>write SQL queries that select, filter, join, count and update data;</li>
+    <li>explain how an ontology is a graph, and how a search traverses it;</li>
+    <li>apply data protection law and ethics to genetic data.</li>
+  </ul>
+  <div class="q" data-q="m9-warm">
+    <p class="q-text">Why did spreadsheets change SEPT2 into 2-Sep?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. By default, many spreadsheets guess the data type of what you type or import, and SEPT2 looks like a date.">The spreadsheet guessed that the text was a date and converted it</li>
+      <li data-why="The file was not damaged: the spreadsheet did exactly what it was designed to do.">The file was corrupted when it was downloaded</li>
+      <li data-why="The scientists typed the gene name correctly.">The scientists typed the date by mistake</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="databases" data-lab="excel" data-time="15">
+  <h2>Biology's databases</h2>
+  <p>Genomic medicine runs on shared data. Some of the most important collections are:</p>
+  <ul>
+    <li><strong>GenBank</strong> and the <strong>European Nucleotide Archive</strong>: DNA sequences from every kind of living thing, submitted by scientists all over the world.</li>
+    <li>The <strong>Protein Data Bank</strong>: 3D structures of proteins and nucleic acids, like the ones in modules 1, 5, 7 and 8. It started in 1971 with seven structures and now holds more than 200,000.</li>
+    <li><strong>UniProt</strong> (proteins) and <strong>Ensembl</strong> (genomes and genes, from the European Bioinformatics Institute and the Sanger Institute near Cambridge).</li>
+    <li><strong>ClinVar</strong>: how laboratories around the world have classified variants. <strong>gnomAD</strong>: how common each variant is in hundreds of thousands of people.</li>
+    <li><strong>PanelApp</strong>: Genomics England's knowledge base of which genes to test for each condition, used by NHS laboratories.</li>
+  </ul>
+  <p>Databases are only as good as the data in them. Before analysing data, scientists <strong>clean</strong> it: they look for missing values, mistakes such as converted gene names, and <strong>outliers</strong>, values far from the rest, which may be errors or may be real and important. Every gene also has a stable identifier that never changes, such as HGNC:1884 for CFTR, which is safer to store than a name.</p>
+  <button class="try" type="button" data-open-lab="excel">Open a gene list</button>
+  <div class="activity">
+    <p class="act-t">Break and fix a gene list</p>
+    <ol class="steps">
+      <li data-task="m9-xl1" data-auto="excel:convert">Open the list the way a spreadsheet does by default. How many entries change?</li>
+      <li data-task="m9-xl2" data-auto="excel:fixed">Now import it as text.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m9-outlier">
+    <p class="q-text">A column of patients' ages contains 34, 41, 380 and 29. What should you do about 380?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. It is almost certainly an error (perhaps 38 or 30), but the right value can only come from the original record. Silently deleting or guessing changes the data without anyone knowing.">Check the original record, correct it if it is an error, and note what you changed</li>
+      <li data-why="Deleting data without a record hides the problem, and the value might be correctable.">Delete it without saying anything</li>
+      <li data-why="Guessing a value invents data.">Change it to 38, because that is probably right</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m9-id">
+    <p class="q-text">Why do databases link records using identifiers like HGNC:1884 rather than gene names like CFTR?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. Names change (SEPT2 became SEPTIN2) and can be ambiguous or corrupted; a stable identifier always refers to the same gene.">Identifiers never change and cannot be mistaken for anything else</li>
+      <li data-why="Storage space is not the reason: the problem is ambiguity and change.">Identifiers take up less storage space</li>
+      <li data-why="Gene names are not secret.">Gene names are confidential</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="relational" data-lab="sql" data-time="16">
+  <h2>Tables, keys and relationships</h2>
+  <p>A laboratory needs to record patients, samples, the variants found in them, and the genes those variants are in. These are <strong>entities</strong>, each with <strong>attributes</strong>. A <strong>relational database</strong> stores each entity in its own table, one row per record:</p>
+  <ul>
+    <li>A <dfn data-def="An attribute (or combination) whose value is unique for every record in a table, so it identifies the record.">primary key</dfn> identifies each row uniquely, such as a sample ID.</li>
+    <li>A <dfn data-def="An attribute in one table that refers to the primary key of another table, linking the two.">foreign key</dfn> links a row to a row in another table: each sample records the ID of its patient.</li>
+    <li>One patient can give many samples: a <strong>one-to-many</strong> relationship. One sample can contain many variants, and one variant can be found in many samples: <strong>many-to-many</strong>, which needs a link table (here, <code>findings</code>).</li>
+  </ul>
+  <p>Why not put everything in one big spreadsheet? Because the same facts would be repeated in many rows, and if one copy is updated and another is not, the data contradict each other. <strong>Normalisation</strong> removes this redundancy: in <strong>third normal form</strong>, every attribute in a table depends on the key, the whole key, and nothing but the key.</p>
+  <button class="try" type="button" data-open-lab="sql">Look at the database</button>
+  <div class="q" data-q="m9-pk">
+    <p class="q-text">In the <code>findings</code> table, why is the primary key the combination of <code>sample_id</code> and <code>variant_id</code>?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: a composite key. Each sample can have many variants and each variant many samples, but each pair appears only once.">Neither is unique on its own, but each pair of sample and variant appears only once</li>
+      <li data-why="A primary key must be unique; sample_id alone repeats when a sample has two variants.">Because sample_id alone is unique</li>
+      <li data-why="Keys are about identifying rows, not about how many columns a table has.">Because the table has three columns</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m9-norm">
+    <p class="q-text">A spreadsheet has one row per variant found, and repeats the gene's full name and chromosome in every row. What problem does this cause?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right: an update anomaly. Storing each gene's details once, in a genes table, and linking to it by symbol, avoids it.">If a gene's details are corrected in one row but not the others, the data contradict each other</li>
+      <li data-why="Repeated data are wasteful, but the serious problem is inconsistency.">The spreadsheet cannot be sorted</li>
+      <li data-why="Any number of rows can be searched; the problem is keeping repeated copies consistent.">It cannot be searched</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="sql" data-lab="sql" data-time="20">
+  <h2>Asking questions in SQL</h2>
+  <p><dfn data-def="Structured Query Language: the standard language for defining, querying and changing relational databases.">SQL</dfn> is the language for asking a relational database questions. The most important statements are:</p>
+  <pre><code>SELECT symbol, name FROM genes WHERE chromosome = 'X' ORDER BY symbol;
+
+SELECT gene, COUNT(*) FROM variants GROUP BY gene;
+
+SELECT samples.patient_id, variants.hgvs_p
+FROM samples
+JOIN findings ON findings.sample_id = samples.sample_id
+JOIN variants ON variants.variant_id = findings.variant_id;
+
+UPDATE variants SET classification = 'Benign' WHERE variant_id = 'V6';
+INSERT INTO genes VALUES ('HFE', 'homeostatic iron regulator', '6', 'recessive');
+DELETE FROM samples WHERE sample_id = 'S999';</code></pre>
+  <p>A <code>JOIN</code> follows the foreign keys to combine tables: this is how a laboratory finds every patient with a variant in a particular gene, or every sample that needs re-reporting when a variant is reclassified.</p>
+  <button class="try" type="button" data-open-lab="sql">Write some SQL</button>
+  <div class="activity">
+    <p class="act-t">Five queries</p>
+    <ol class="steps">
+      <li data-task="m9-q1" data-auto="sql:x">Genes on the X chromosome.</li>
+      <li data-task="m9-q2" data-auto="sql:order">Dominant genes, in order.</li>
+      <li data-task="m9-q3" data-auto="sql:count">Pathogenic variants, counted by gene.</li>
+      <li data-task="m9-q4" data-auto="sql:join">Patients with a pathogenic variant (a join).</li>
+      <li data-task="m9-q5" data-auto="sql:update">Record a reclassification.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m9-where">
+    <p class="q-text">What does this return? <code>SELECT COUNT(*) FROM genes WHERE inheritance = 'recessive';</code></p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: one row containing the number of genes whose inheritance is recessive.">A single number: how many genes have recessive inheritance</li>
+      <li data-why="COUNT(*) counts rows; it does not list them.">A list of the recessive genes</li>
+      <li data-why="The WHERE clause filters the rows before they are counted.">The number of genes in the table</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m9-danger">
+    <p class="q-text">Someone runs <code>UPDATE variants SET classification = 'Benign';</code>. What happens?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Without a WHERE clause, an UPDATE changes every row. Laboratories protect against this with backups, permissions and audit logs.">Every variant in the table is now classified as benign</li>
+      <li data-why="Without WHERE, the update applies to every row, not just one.">Only the first variant changes</li>
+      <li data-why="It is valid SQL, and it runs.">Nothing: the statement is invalid without WHERE</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ontology" data-lab="ontology" data-time="14">
+  <h2>Describing patients as data</h2>
+  <p>Doctors describe patients in words, and the same feature can be written in many ways: "fits", "seizures", "epilepsy". To search across thousands of patients, a computer needs a fixed vocabulary in which every term has an identifier and a definition. The <strong>Human Phenotype Ontology</strong> (HPO), started in 2008, is such a vocabulary for the features of rare diseases. NHS genomic testing and the 100,000 Genomes Project used it to describe patients.</p>
+  <p>An ontology is a <strong>graph</strong>: each term is a <strong>node</strong>, and each "is a kind of" link is a directed <strong>edge</strong> to a more general term. "Focal-onset seizure" is a kind of "Seizure", which is a kind of "Abnormality of the nervous system". A <strong>tree</strong> is a graph in which every node except the root has exactly one parent; in the real HPO many terms have two or more parents, so it is not a tree.</p>
+  <p>If a child is described as having focal-onset seizures, a search for "Seizure" must find them too. So the search visits the term and everything below it: a <strong>graph traversal</strong>, depth-first or breadth-first.</p>
+  <button class="try" type="button" data-open-lab="ontology">Search the ontology</button>
+  <div class="activity">
+    <p class="act-t">Traverse the graph</p>
+    <ol class="steps">
+      <li data-task="m9-h1" data-auto="hpo:query">Search for "Seizure". Which terms are visited?</li>
+      <li data-task="m9-h2" data-auto="hpo:nervous">Search for "Abnormality of the nervous system". Which children are found?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m9-hpo" data-type="multi">
+    <p class="q-text">In the lab, which children does a search for "Abnormality of the nervous system" find? Choose all that apply.</p>
+    <ul class="opts" data-keep-order>
+      <li data-correct data-why="Child A has focal-onset seizures and global developmental delay.">Child A</li>
+      <li data-correct data-why="Child B has intellectual disability (and microcephaly).">Child B</li>
+      <li data-why="Child C has a ventricular septal defect: a heart feature.">Child C</li>
+      <li data-correct data-why="Child D has bilateral tonic-clonic seizures (and visual impairment).">Child D</li>
+      <li data-correct data-why="Child E has global developmental delay (and an atrial septal defect).">Child E</li>
+      <li data-why="Child F has macrocephaly: a feature of the head.">Child F</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m9-dfs">
+    <p class="q-text">A depth-first traversal starting at "Abnormality of the nervous system" visits "Neurodevelopmental abnormality" next. Which does it visit after that?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: depth-first goes as deep as possible down one branch before backtracking.">Neurodevelopmental delay, a child of Neurodevelopmental abnormality</li>
+      <li data-why="That is a sibling of Neurodevelopmental abnormality: breadth-first would visit it next, depth-first goes deeper first.">Seizure</li>
+      <li data-why="The traversal only goes down from the starting term.">Phenotypic abnormality</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="15">
+  <h2>Ethics lab: your genetic data</h2>
+  <p>Under UK data protection law (the UK GDPR and the Data Protection Act 2018), genetic data are <strong>special category data</strong>: organisations may only use them under strict conditions, and must keep them secure. Your genome cannot be changed like a password: once it has leaked, it has leaked for good, and it reveals information about your relatives too.</p>
+  <p>In 2023, attackers broke into thousands of accounts at the genetic testing company 23andMe by trying usernames and passwords leaked from other websites. Through a feature that shows customers their genetic relatives, they reached information about 6.9 million people. In 2025 the UK's Information Commissioner fined the company £2.31 million. That same year, 23andMe went bankrupt, and its customers' data were sold, with the company, to a non-profit organisation led by its co-founder.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m9-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m9-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m9-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m9-eth-text" data-type="text">
+    <p class="q-text">When you send your DNA to a company, who should decide what happens to the data in 20 years' time? Give reasons.</p>
+    <div class="q-model">One view: you should, because it is your genome and it reveals intimate information about you and your relatives; consent given once, for one purpose, should not cover new uses or new owners (a Kantian emphasis on treating people as ends). Another: data held for research can do great good, and asking millions of people again is impractical, so strong laws and independent oversight should decide (a more utilitarian view). Many people would want the right to withdraw and delete their data at any time, and clear rules about what happens if a company is sold.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the biocurator</h2>
+  <div class="guide" data-who="biocurator"><p>I like knowing that the information I check will be used by thousands of people I'll never meet, in labs and clinics all over the world. It needs a scientist's understanding, a detective's eye for detail, and a programmer's love of order.</p></div>
+  <p>Biocurators work at data resources such as the European Bioinformatics Institute and the Sanger Institute near Cambridge, at Genomics England, and in universities and companies. Most have a degree in biology or biochemistry, many a PhD, and increasingly some programming. The skills transfer to data science, scientific publishing and software for healthcare.</p>
+  <div class="video" data-video="m09-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m9-final-1">
+    <p class="q-text">What is a foreign key?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: it links two tables.">An attribute that refers to the primary key of another table</li>
+      <li data-why="That is a primary key.">An attribute that uniquely identifies each row in its own table</li>
+      <li data-why="Keys are about structure, not security.">A password needed to open the database</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m9-final-2" data-accept="^SELECT\s+\*\s+FROM\s+variants\s+WHERE\s+gene\s*=\s*'CFTR'\s*;?$" data-placeholder="Your SQL">
+    <p class="q-text">Write a query that returns every column of every row in <code>variants</code> where the gene is CFTR.</p>
+    <p class="q-hint">SELECT * FROM … WHERE …</p>
+    <div class="q-model">SELECT * FROM variants WHERE gene = 'CFTR';</div>
+  </div>
+  <div class="q" data-q="m9-final-3">
+    <p class="q-text">Why is the Human Phenotype Ontology a graph but not a tree?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. In a tree every node except the root has exactly one parent.">Some terms have more than one parent</li>
+      <li data-why="Trees can be very large.">It has too many terms to be a tree</li>
+      <li data-why="A tree has a root too: that is not the difference.">It has a root term</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m9-final-4" data-type="text">
+    <p class="q-text">A variant is reclassified from uncertain to pathogenic. Explain how a well-designed database helps the laboratory make sure every affected patient's doctor is told.</p>
+    <div class="q-model">Because the variant is stored once, with a key, and linked by foreign keys to every sample (and through the samples to every patient) it was found in, a single query joining variants, findings, samples and patients lists every patient who carries it. Updating the one row for the variant updates its classification everywhere, with no inconsistent copies, and the list of patients can be used to contact their doctors.</div>
+  </div>
+  <p>Next, in module 10, the consultant geneticist uses everything so far to find the one variant that explains a child's rare disease.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="excel" data-title="Spreadsheet"></div>
+  <div class="lab" data-lab="sql" data-title="SQL"></div>
+  <div class="lab" data-lab="ontology" data-title="Ontology"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "Who owns your genome?",
+    "scenario": "<p>A company has the DNA results of 15 million customers, who sent in saliva samples to learn about their ancestry and health. The company is going bankrupt. Its most valuable asset is the database, and several buyers want it: a medical charity, a drug company and an insurance group.</p><p>When they signed up, customers agreed to terms that said their data could be transferred if the company was sold.</p>",
+    "question": "What should happen to the data?",
+    "choices": ["Sell it with the company, as the terms allowed", "Ask every customer again, and transfer only the data of those who agree", "Delete it all"],
+    "lenses": [
+      { "theory": "kant", "text": "Kant would ask whether customers are being treated merely as a means: their most personal information sold as an asset. Real consent must be informed and freely given. Did ticking a box years ago, for a different purpose, really consent to sale to an insurer? A Kantian would likely insist on asking again." },
+      { "theory": "utilitarian", "text": "The database could power medical research that helps millions, so deleting it destroys a great deal of possible good. But a leak or misuse could harm customers and their relatives, and if people stop trusting genetic research, everyone loses. A utilitarian would weigh these outcomes, and might support a transfer only with strong safeguards." },
+      { "theory": "virtue", "text": "What would a trustworthy organisation do? Honesty and respect suggest telling customers plainly what is happening and making it easy for them to delete their data. Practical wisdom suggests looking for a buyer whose purpose fits why customers joined." }
+    ],
+    "after": "The company in this scenario is made up, but the dilemma is real: in 2025, 23andMe's customers faced it when the company was sold." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"biocurator"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/excel.js"></script>
+<script src="../assets/js/labs/sqllab.js"></script>
+<script src="../assets/js/labs/hpo.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

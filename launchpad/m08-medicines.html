@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicines by design. Launchpad module 8</title>
+<meta name="description" content="Launchpad module 8, with the drug discovery scientist: a cancer caused by a fused gene, enzyme inhibitors in 3D, rates as gradients, chirality, pharmacogenomics, and the ethics of patents, prices and animal research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m08-medicines">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="kinase3d" data-time="8">
+  <h2>A cancer caused by a fused gene</h2>
+  <div class="guide" data-who="drug-discovery-scientist">
+    <p>Hi, I'm a drug discovery scientist. I design molecules that could become medicines, test them, and improve them, over and over, for years.</p>
+    <p>My favourite story in medicine starts with a strange chromosome. In 1960, two scientists in Philadelphia noticed that people with chronic myeloid leukaemia (CML), a cancer of white blood cells, had an unusually small chromosome, later identified as chromosome 22. In 1973 Janet Rowley showed why: a piece of chromosome 9 and a piece of chromosome 22 had swapped places. The join creates a fused gene, BCR-ABL1, which makes an enzyme that is switched on all the time and drives the cells to divide. A medicine designed to block that one enzyme turned CML from a fatal disease into one most people live with. Let's see how.</p>
+  </div>
+  <div class="video" data-video="m08-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>explain how competitive and non-competitive inhibitors work, and how a medicine can block an enzyme;</li>
+    <li>find a rate from the gradient of a tangent, and interpret rate graphs with inhibitors;</li>
+    <li>identify chiral centres and explain why enantiomers can act differently in the body;</li>
+    <li>explain how variants in our genes change how we respond to medicines;</li>
+    <li>discuss the ethics of medicine prices, patents and animal research.</li>
+  </ul>
+  <div class="q" data-q="m8-warm">
+    <p class="q-text">The Philadelphia chromosome forms when parts of chromosomes 9 and 22 swap places. What kind of mutation is this?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: a translocation moves a section of one chromosome to another.">A translocation</li>
+      <li data-why="A substitution changes one base.">A substitution</li>
+      <li data-why="An inversion reverses a section within one chromosome.">An inversion</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="enzymes" data-lab="kinase3d" data-time="18">
+  <h2>Stopping an enzyme</h2>
+  <p>Enzymes are biological catalysts: they lower the activation energy of a reaction. The substrate binds to the <dfn data-def="The region of an enzyme where the substrate binds and the reaction happens. Its shape is complementary to the substrate.">active site</dfn>, whose shape is complementary to it, forming an enzyme–substrate complex. In the <strong>induced-fit</strong> model, the active site changes shape slightly as the substrate binds.</p>
+  <p>Many medicines are <strong>enzyme inhibitors</strong>:</p>
+  <ul>
+    <li>A <strong>competitive inhibitor</strong> has a shape similar to the substrate and binds to the active site, so the substrate cannot. Adding more substrate outcompetes it.</li>
+    <li>A <strong>non-competitive inhibitor</strong> binds somewhere else, changing the shape of the active site. Adding more substrate does not help.</li>
+  </ul>
+  <p>ABL is a <strong>kinase</strong>: an enzyme that takes a phosphate group from ATP and attaches it to other proteins, switching them on. Normally ABL is switched on only when needed. The BCR-ABL protein is stuck "on", so the signals telling the cell to divide never stop: BCR-ABL1 is an <dfn data-def="A mutated gene that promotes cancer, usually by making a protein that drives cell division when it should not.">oncogene</dfn>.</p>
+  <p>Imatinib was designed to fit the pocket where ATP binds in ABL. With imatinib there, no ATP can bind and no phosphate can be passed on: imatinib competes with ATP. It was approved in 2001, and in the first big trial, about 9 in 10 people with CML who took it were alive five years later. Today, medicine designers use computers to test how well millions of molecules fit a protein's pocket before anyone makes them: computer-aided drug design.</p>
+  <button class="try" type="button" data-open-lab="kinase3d">See imatinib in its pocket</button>
+  <div class="activity">
+    <p class="act-t">Explore the real structure</p>
+    <ol class="steps">
+      <li data-task="m8-k1" data-auto="kin3d:whole">Look at the shape of the kinase.</li>
+      <li data-task="m8-k2" data-auto="kin3d:drug">Find imatinib in its pocket. Which kinds of R group surround it?</li>
+      <li data-task="m8-k3" data-auto="kin3d:gate">Find threonine 315, the "gatekeeper".</li>
+    </ol>
+  </div>
+  <p>Cancers evolve. Some patients' leukaemia stops responding because of a new mutation in BCR-ABL1. The commonest is T315I: threonine 315, which forms a hydrogen bond with imatinib, becomes the bulkier isoleucine, which cannot form that bond and gets in the way. Newer medicines, such as ponatinib, were designed to fit even with isoleucine there.</p>
+  <div class="q" data-q="m8-comp">
+    <p class="q-text">Imatinib binds in the pocket where ATP normally binds. What kind of inhibitor is it, with respect to ATP?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: it competes with ATP for the same site.">Competitive</li>
+      <li data-why="A non-competitive inhibitor binds away from the active site; imatinib binds in it.">Non-competitive</li>
+      <li data-why="Imatinib is not a substrate: it is not changed by the enzyme.">It is a substrate</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-t315i">
+    <p class="q-text">Why does the T315I mutation make leukaemia resistant to imatinib?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. The change in the shape and bonding of the pocket stops imatinib binding, but ATP can still bind, so the kinase keeps working.">Isoleucine cannot hydrogen-bond to imatinib and its bulkier side chain blocks the pocket, so imatinib no longer fits</li>
+      <li data-why="The mutation changes the enzyme, not the medicine.">It breaks down the imatinib molecule</li>
+      <li data-why="If the kinase stopped working, the cancer would stop growing: resistance means the kinase still works.">It stops the kinase working at all</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="rates" data-lab="kinetics" data-time="16">
+  <h2>Rates and gradients</h2>
+  <p>To compare inhibitors, scientists measure reaction rates. If you plot the concentration of product against time, the rate at any moment is the <strong>gradient of the tangent</strong> to the curve at that moment: in calculus, the derivative d[P]/dt. The rate is highest at the start, the <strong>initial rate</strong>, and falls as the substrate is used up.</p>
+  <p>Plot the initial rate against the substrate concentration and the curve rises, then levels off at a maximum rate, V<sub>max</sub>, when every active site is busy all the time. The substrate concentration that gives half of V<sub>max</sub> is called K<sub>m</sub>: a low K<sub>m</sub> means the enzyme binds its substrate easily.</p>
+  <button class="try" type="button" data-open-lab="kinetics">Open the rates lab</button>
+  <div class="activity">
+    <p class="act-t">Measure like a scientist</p>
+    <ol class="steps">
+      <li data-task="m8-tan" data-auto="kin:tangent">Move the tangent along the progress curve. When is the rate highest?</li>
+      <li data-task="m8-none" data-auto="kin:none>=5">Measure initial rates at five or more substrate concentrations with no inhibitor.</li>
+      <li data-task="m8-comp" data-auto="kin:comp>=5">Repeat with the competitive inhibitor.</li>
+      <li data-task="m8-non" data-auto="kin:non>=5">And with the non-competitive inhibitor. How do the two curves differ at high substrate concentration?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m8-grad" data-type="num" data-answer="0.4" data-tol="0.01" data-unit="mmol dm⁻³ s⁻¹">
+    <p class="q-text">A tangent to a progress curve passes through (0 s, 0 mmol dm⁻³) and (25 s, 10 mmol dm⁻³). What is the rate at that point?</p>
+    <div class="q-model">Gradient = change in concentration ÷ change in time = 10 ÷ 25 = 0.4 mmol dm⁻³ s⁻¹.</div>
+  </div>
+  <div class="q" data-q="m8-vmax">
+    <p class="q-text">At very high substrate concentration, which inhibitor still lowers the rate?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. The non-competitive inhibitor changes the active site whatever the substrate concentration, so V<sub>max</sub> is lower. A competitive inhibitor is outcompeted by lots of substrate.">The non-competitive inhibitor</li>
+      <li data-why="With enough substrate, substrate molecules win the competition for the active sites.">The competitive inhibitor</li>
+      <li data-why="One of them still lowers the rate: think about where each one binds.">Neither</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-levels">
+    <p class="q-text">Why does the initial rate level off at high substrate concentrations?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: the enzyme concentration becomes the limiting factor.">All the active sites are occupied, so the enzyme cannot work any faster</li>
+      <li data-why="Enzymes are not used up in the reaction.">The enzyme is used up</li>
+      <li data-why="The substrate is in excess at high concentrations: it is not limiting.">The substrate runs out</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="shape" data-lab="chiral" data-time="15">
+  <h2>Shape and handedness</h2>
+  <p>A carbon atom with four different groups attached is a <dfn data-def="A carbon atom bonded to four different atoms or groups. A molecule with one has two non-superimposable mirror-image forms.">chiral centre</dfn>. The molecule then exists as two <strong>enantiomers</strong>: mirror images that cannot be superimposed, like your left and right hands. Enantiomers have the same physical properties, except that they rotate plane-polarised light in opposite directions. A 50 : 50 mixture of the two is a <strong>racemic mixture</strong>, and has no overall effect on polarised light.</p>
+  <p>Every amino acid except glycine has a chiral centre, and our proteins use only the L forms. Because enzymes and receptors are built from chiral amino acids, they can tell enantiomers apart, as a glove can tell a left hand from a right. So two enantiomers of a medicine can act very differently.</p>
+  <p>Thalidomide, given to pregnant women for morning sickness in the late 1950s, was a racemic mixture. One enantiomer is a sedative; the other is linked to the severe birth defects that affected more than 10,000 babies worldwide. Giving only the "safe" enantiomer would not have helped: in the body, each turns into the other. Today, medicines are tested for exactly these effects, and many are made as a single enantiomer.</p>
+  <button class="try" type="button" data-open-lab="chiral">Try to match mirror images</button>
+  <div class="activity">
+    <p class="act-t">Left hand, right hand</p>
+    <ol class="steps">
+      <li data-task="m8-ch1" data-auto="chiral:rotate">Turn the molecules. Can you make D-alanine look exactly like L-alanine?</li>
+      <li data-task="m8-ch2" data-auto="chiral:align">Line them up. Which groups end up in the wrong places?</li>
+      <li data-task="m8-ch3" data-auto="chiral:same">Swap two groups, then line them up again.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m8-chiral-q">
+    <p class="q-text">Which of these molecules has a chiral centre?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The second carbon has four different groups: H, OH, CH₃ and CH₂CH₃.">Butan-2-ol, CH₃CH(OH)CH₂CH₃</li>
+      <li data-why="The middle carbon has two identical CH₃ groups.">Propan-2-ol, CH₃CH(OH)CH₃</li>
+      <li data-why="Glycine's central carbon has two hydrogen atoms.">Glycine, H₂NCH₂COOH</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-racemic">
+    <p class="q-text">A racemic mixture of a medicine does not rotate plane-polarised light. Why?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right: the two enantiomers rotate the light equally in opposite directions, so the effects cancel.">It contains equal amounts of two enantiomers, whose rotations cancel out</li>
+      <li data-why="A racemic mixture does contain chiral molecules: two kinds in equal amounts.">It contains no chiral molecules</li>
+      <li data-why="Enantiomers are not destroyed by light.">The light destroys the molecules</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="pgx" data-lab="pgx" data-time="15">
+  <h2>Your genes and your medicines</h2>
+  <p>The same dose of the same medicine can help one person, do nothing for another and harm a third. Part of the reason is in our genes: <dfn data-def="The study of how a person's genes affect their response to medicines.">pharmacogenomics</dfn>.</p>
+  <p>Many medicines are broken down, or activated, by liver enzymes such as CYP2D6. Codeine does nothing itself: CYP2D6 turns some of it into morphine. People with two copies of non-working CYP2D6 get almost no pain relief. People with extra copies of a working gene turn codeine into morphine fast, and some children given normal doses have died. Since 2013, UK guidance says that codeine should not be used for pain in children under 12.</p>
+  <p>Pharmacogenomics is now part of NHS care in England:</p>
+  <ul>
+    <li>Before chemotherapy with fluorouracil or capecitabine, patients are tested for variants in the DPYD gene. People with low DPD enzyme activity cannot clear these medicines, so they are given a lower dose, avoiding severe and sometimes fatal side effects.</li>
+    <li>A variant in a mitochondrial gene, MT-RNR1, makes some babies permanently deaf if they are given the antibiotic gentamicin. A rapid test in some neonatal units now checks for it before the first dose.</li>
+  </ul>
+  <button class="try" type="button" data-open-lab="pgx">Give codeine to four patients</button>
+  <div class="activity">
+    <p class="act-t">Same dose, different people</p>
+    <ol class="steps">
+      <li data-task="m8-pg1" data-auto="pgx:poor">Try a poor metaboliser.</li>
+      <li data-task="m8-pg2" data-auto="pgx:ultra">Try an ultrarapid metaboliser. What would you change?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m8-pgx-q">
+    <p class="q-text">A child is an ultrarapid metaboliser of codeine. What is the best choice for their pain relief?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Guidelines advise avoiding codeine altogether for ultrarapid (and poor) metabolisers, and choosing a painkiller that does not depend on CYP2D6.">A different painkiller that does not depend on CYP2D6</li>
+      <li data-why="More codeine would make the danger worse: their bodies already make too much morphine.">A higher dose of codeine</li>
+      <li data-why="Halving the dose still leaves a risk, and there are better options.">Half the usual dose of codeine</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-half" data-type="num" data-answer="12.5" data-tolpct="1" data-unit="%">
+    <p class="q-text">A medicine has a half-life of 2 hours. What percentage of it is left in the blood after 6 hours, with no more doses?</p>
+    <div class="q-model">6 hours is three half-lives: (1/2)³ = 1/8 = 12.5%. Elimination like this is exponential decay: the amount left is A₀ × (1/2)^(t / half-life).</div>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="15">
+  <h2>Ethics lab: patents, prices and animals</h2>
+  <p>Developing a new medicine takes many years and most candidates fail, so companies patent their discoveries. A patent gives them the sole right to sell the medicine, usually for 20 years from when the patent was filed (sometimes a little longer), which lets them charge high prices. When it ends, other companies can make cheaper generic versions: imatinib became much cheaper in the UK when generics arrived.</p>
+  <p>Before a new medicine is first given to people, the law requires safety tests, and some of these still use animals. In the UK, animal research is licensed under the Animals (Scientific Procedures) Act 1986 and must follow the <strong>3Rs</strong>: <strong>replace</strong> animals with other methods where possible, <strong>reduce</strong> the number used, and <strong>refine</strong> procedures to cause the least suffering. Alternatives, such as human cells grown as miniature organs and computer models, are replacing more animal tests every year.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m8-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m8-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m8-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m8-eth-text" data-type="text">
+    <p class="q-text">Bentham asked of animals: "The question is not, Can they reason? nor, Can they talk? but, Can they suffer?" How would a utilitarian and a Kantian each respond to animal testing of a new cancer medicine?</p>
+    <div class="q-model">A utilitarian counts the suffering of the animals along with the benefit to future patients: testing might be justified if it prevents much more suffering than it causes, and if the 3Rs keep the suffering as small as possible (Peter Singer argues that giving animals' suffering less weight just because they are not human is "speciesism"). Kant thought we have no direct duties to animals, because they are not rational beings, but that cruelty to animals is wrong because it damages our character and makes us cruel to people; so a Kantian might accept testing, but only without needless cruelty.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the drug discovery scientist</h2>
+  <div class="guide" data-who="drug-discovery-scientist"><p>Most molecules I make will never become medicines. But every one teaches us something, and when one does work, it can help millions of people. Patience and teamwork matter as much as clever chemistry.</p></div>
+  <p>Drug discovery needs medicinal chemists who design and make molecules, biologists and pharmacologists who test them, computational scientists who model them, and many more. The UK has a large pharmaceutical and biotechnology industry, with many companies around Cambridge, London and Oxford. Most scientists join with a degree in chemistry, pharmacology or biochemistry, often followed by a PhD; companies also offer laboratory science apprenticeships, including degree apprenticeships, where you earn while you study.</p>
+  <div class="video" data-video="m08-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m8-final-1">
+    <p class="q-text">BCR-ABL1 makes a kinase that is always active. Which describes it best?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: a mutated gene that drives cell division.">An oncogene</li>
+      <li data-why="Tumour suppressor genes slow cell division; cancers arise when they stop working.">A tumour suppressor gene</li>
+      <li data-why="It is a fusion of two genes, and is far from harmless.">A silent mutation</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-final-2">
+    <p class="q-text">On a graph of initial rate against substrate concentration, a competitive inhibitor…</p>
+    <ul class="opts">
+      <li data-correct data-why="Right: more substrate is needed to reach the same rate, but at high substrate concentration the rate approaches the same Vmax.">lowers the rate at low substrate concentrations, but the same Vmax is reached eventually</li>
+      <li data-why="That describes a non-competitive inhibitor.">lowers Vmax, however much substrate is added</li>
+      <li data-why="An inhibitor does affect the rate.">has no effect on the rate</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-final-3" data-type="num" data-answer="2" data-tol="0">
+    <p class="q-text">How many chiral centres does this molecule have: CH₃CH(OH)CH(NH₂)CH₃?</p>
+    <div class="q-model">2. The second carbon has H, OH, CH₃ and CH(NH₂)CH₃ attached; the third has H, NH₂, CH₃ and CH(OH)CH₃. Each has four different groups.</div>
+  </div>
+  <div class="q" data-q="m8-final-4" data-type="text">
+    <p class="q-text">Explain how knowing a patient's DPYD genotype can make chemotherapy safer.</p>
+    <div class="q-model">The DPYD gene codes for DPD, the enzyme that breaks down fluorouracil and capecitabine. Patients with variants that reduce DPD activity break the medicine down more slowly, so ordinary doses build up to toxic levels. Testing before treatment lets doctors start them on a lower dose, which still treats the cancer but avoids severe side effects.</div>
+  </div>
+  <p>Next, in module 9, the biocurator shows how medicine depends on databases, and what happened when a spreadsheet turned genes into dates.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="kinase3d" data-kind="mol3d" data-title="Imatinib in 3D"><script type="application/json">
+  { "title": "The ABL kinase with imatinib",
+    "intro": "A real structure from X-ray crystallography: the kinase part of the ABL protein, with the medicine imatinib bound in its ATP pocket. Drag to turn, scroll or pinch to zoom.",
+    "credit": "Structure 1IEP (Nagar and colleagues, 2002) from the Protein Data Bank.",
+    "structures": [ { "key": "abl", "file": "pdb/1IEP.pdb.gz", "label": "ABL kinase with imatinib (1IEP)" } ],
+    "scenes": [
+      { "label": "The kinase", "structure": "abl", "event": "kin3d:whole",
+        "reps": [ { "type": "cartoon", "sele": ":A", "color": "sstruc" }, { "type": "ball+stick", "sele": "STI and :A", "color": "element" } ],
+        "text": "The kinase domain of ABL: β-sheets (yellow) in the smaller lobe, mostly α-helices (pink) in the larger one. The ATP pocket lies in the cleft between the two lobes, and imatinib (sticks) sits in it." },
+      { "label": "Imatinib in its pocket", "structure": "abl", "event": "kin3d:drug", "focus": "STI and :A",
+        "reps": [ { "type": "cartoon", "sele": ":A", "color": "#c7d3e0", "opacity": 0.5 }, { "type": "spacefill", "sele": "STI and :A", "color": "element" }, { "type": "licorice", "sele": ":A and (248 or 253 or 256 or 269 or 271 or 286 or 290 or 315 or 317 or 318 or 360 or 381 or 382) and sidechainAttached", "color": "aaclass" } ],
+        "text": "Imatinib (spheres: carbon grey, nitrogen blue, oxygen red) and the amino acids that line its pocket, coloured by R group: mostly nonpolar (orange), which fit against the flat rings of imatinib. Imatinib fills the space where ATP would bind." },
+      { "label": "The gatekeeper", "structure": "abl", "event": "kin3d:gate", "focus": "315:A or (STI and :A)",
+        "reps": [ { "type": "cartoon", "sele": ":A", "color": "#c7d3e0", "opacity": 0.5 }, { "type": "ball+stick", "sele": "STI and :A", "color": "element" }, { "type": "spacefill", "sele": "315:A and sidechainAttached", "color": "#c8102e" }, { "type": "label", "sele": "315:A and .CA", "labelType": "res", "color": "#13223b", "zOffset": 4, "labelSize": 3 } ],
+        "text": "Threonine 315 (red, T315) at the back of the pocket. Its OH group forms a hydrogen bond with imatinib. In resistant leukaemia it is often replaced by isoleucine, which has no OH group and is bulkier, so imatinib no longer fits." }
+    ] }
+  </script></div>
+  <div class="lab" data-lab="kinetics" data-title="Rates"></div>
+  <div class="lab" data-lab="chiral" data-title="Mirror images"></div>
+  <div class="lab" data-lab="pgx" data-title="Codeine"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "Testing on animals",
+    "scenario": "<p>A team has designed a new kinase inhibitor for a childhood cancer. It works well on cancer cells in a dish and in computer models. Before it can be given to children, regulators require evidence that it is safe, and some of that evidence must come from studies in animals: for this medicine, in rats and in one other species.</p>",
+    "question": "Should the team go ahead with the animal studies?",
+    "choices": ["Yes, following the 3Rs", "No, not even for this", "Only once every alternative has been tried"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Bentham said that what matters is whether a being can suffer. A utilitarian weighs the suffering of perhaps a few hundred animals against the possibility of saving many children, and the harm of giving children an untested medicine. Peter Singer argues that we must count animal suffering fairly, not less just because the animals are not human; the 3Rs are one way to keep that suffering as small as possible." },
+      { "theory": "kant", "text": "For Kant, only rational beings are ends in themselves, so we have no direct duties to animals. But he argued that cruelty to animals is still wrong, because someone who is cruel to animals becomes hard in their dealings with people. On this view, testing could be allowed, but never needless suffering." },
+      { "theory": "virtue", "text": "What would a compassionate, honest and wise scientist do? Perhaps go ahead, but with real care for the animals, using no more than needed, and working to make such tests unnecessary in future. A virtuous person would not become indifferent to the suffering they cause." }
+    ],
+    "after": "This medicine and team are made up. In the UK, every animal study needs a Home Office licence, and the 3Rs are part of the law." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"drug-discovery-scientist"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/mol3d.js"></script>
+<script src="../assets/js/labs/kinetics.js"></script>
+<script src="../assets/js/labs/chiral.js"></script>
+<script src="../assets/js/labs/pgx.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

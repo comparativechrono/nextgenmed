@@ -65,5 +65,17 @@ window.LP.videos = {
     brief: 'A day split between a hospital ward and a university lab: what a clinical lecturer does, and how questions from patients become research projects.' },
   'm07-career': { who: 'clinical-lecturer', minutes: 3, youtube: '', file: '',
     title: 'Doctor and scientist',
-    brief: 'The academic route through medicine: medical school, foundation years, an academic clinical fellowship, a PhD and a clinical lectureship, with advice for students who like both people and puzzles.' }
+    brief: 'The academic route through medicine: medical school, foundation years, an academic clinical fellowship, a PhD and a clinical lectureship, with advice for students who like both people and puzzles.' },
+  'm08-guide': { who: 'drug-discovery-scientist', minutes: 2, youtube: '', file: '',
+    title: 'Meet the drug discovery scientist',
+    brief: 'A medicinal chemist in the lab and at the computer: how an idea for a molecule is designed on screen, made, tested and improved.' },
+  'm08-career': { who: 'drug-discovery-scientist', minutes: 3, youtube: '', file: '',
+    title: 'Routes into drug discovery',
+    brief: 'Scientists from a pharmaceutical or biotech company (ideally one with an apprenticeship and one with a PhD) describe the different jobs in a drug discovery team and how they got there.' },
+  'm09-guide': { who: 'biocurator', minutes: 2, youtube: '', file: '',
+    title: 'Meet the biocurator',
+    brief: 'A biocurator shows how a finding in a published paper becomes a structured entry in a public database, and why checking every detail matters.' },
+  'm09-career': { who: 'biocurator', minutes: 3, youtube: '', file: '',
+    title: 'Careers in biological data',
+    brief: 'Biocurators and data scientists describe their routes in, the mix of biology and computing in their work, and the databases that doctors and scientists rely on.' }
 };
