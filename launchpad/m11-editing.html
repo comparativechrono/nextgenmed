@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing the genome. Launchpad module 11</title>
+<meta name="description" content="Launchpad module 11, with the PhD student: how CRISPR-Cas9 works, how a target is chosen, the maths of cutting the wrong place, gene therapy in the NHS, and the ethics of editing embryos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m11-editing">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="crispr" data-time="7">
+  <h2>A research question</h2>
+  <div class="guide" data-who="phd-student">
+    <p>Hi, I'm a PhD student. Three years, one question, and a lot of failed experiments: that's a PhD.</p>
+    <p>Mine is about a gene we think protects nerve cells. We can see that it is switched on when cells are stressed, but seeing is not proving. The way to find out what a gene does is to switch it off in cells growing in a dish and watch what changes. Ten years ago that was slow and unreliable. Now I can do it in a fortnight, with CRISPR.</p>
+  </div>
+  <div class="video" data-video="m11-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>explain how CRISPR-Cas9 finds a place in a genome and cuts it, and how the cell repairs the break;</li>
+    <li>explain what makes a target suitable, and why every target must be checked;</li>
+    <li>use powers and combinations to work out how often a near-match turns up by chance;</li>
+    <li>describe how gene therapy reaches patients, using Casgevy as an example;</li>
+    <li>discuss the ethics of editing embryos, and why the law treats it differently.</li>
+  </ul>
+  <div class="q" data-q="m11-warm">
+    <p class="q-text">CRISPR was not invented: it was found. Where?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. CRISPR is part of a defence system that bacteria use against viruses: they keep pieces of viral DNA and use them to recognise the virus if it comes back. Scientists realised it could be turned into a tool, work for which Emmanuelle Charpentier and Jennifer Doudna shared the 2020 Nobel Prize in Chemistry.">In bacteria, as a defence against viruses</li>
+      <li data-why="Human cells have DNA repair systems, but not CRISPR.">In human cells, as a repair system</li>
+      <li data-why="CRISPR comes from bacteria, not plants.">In plants, as a way of storing genes</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="crispr" data-lab="crispr" data-time="18">
+  <h2>How CRISPR works</h2>
+  <p>Bacteria are attacked by viruses. Some keep short pieces of the DNA of viruses they have met before, filed in their own genome in a region of <strong>c</strong>lustered <strong>r</strong>egularly <strong>i</strong>nterspaced <strong>s</strong>hort <strong>p</strong>alindromic <strong>r</strong>epeats: CRISPR. They copy these pieces into short RNAs, which guide a cutting enzyme to any DNA that matches. It is a bacterial immune system with a memory.</p>
+  <p>In 2012, Emmanuelle Charpentier and Jennifer Doudna showed that the system from one bacterium could be simplified and programmed: give the enzyme <strong>Cas9</strong> a single <strong>guide RNA</strong> of about 20 bases, and it will cut DNA that matches it. They shared the Nobel Prize in Chemistry in 2020.</p>
+  <p>Two things have to be true before Cas9 cuts:</p>
+  <ul>
+    <li>Next to the target there must be a short signal called the <dfn data-def="Protospacer adjacent motif: a short sequence next to the target that the enzyme must recognise before it can unwind the DNA. For the usual Cas9 it is NGG: any base followed by two Gs.">PAM</dfn>. Without it, Cas9 cannot open the DNA at all.</li>
+    <li>The guide RNA must pair with one of the strands, base by base. A few mismatches, especially near the PAM, and Cas9 lets go.</li>
+  </ul>
+  <p>Then Cas9 cuts both strands, and the cell has to repair the break. <strong>Non-homologous end joining</strong> glues the ends back together but often loses or gains a few bases, which shifts the reading frame and switches the gene off. <strong>Homology-directed repair</strong> copies from a matching template, which is how a precise change can be written in, but it happens in far fewer cells.</p>
+  <div class="note bio">
+    <p class="note-t">What came before</p>
+    <p>Genetic engineering did not start with CRISPR. Restriction enzymes, found in bacteria in the 1970s, cut DNA at particular short sequences; they were used to make human insulin in bacteria from 1978, replacing insulin from pigs and cattle. The difference with CRISPR is that the target can be changed by changing a short piece of RNA, so it is quick, cheap and can be aimed almost anywhere.</p>
+  </div>
+  <button class="try" type="button" data-open-lab="crispr">Step through the mechanism</button>
+  <div class="activity">
+    <p class="act-t">Follow Cas9</p>
+    <ol class="steps">
+      <li data-task="m11-c1" data-auto="crispr:step>=4">Step through to the cut. Where does Cas9 cut, relative to the PAM?</li>
+      <li data-task="m11-c2" data-auto="crispr:step>=6">Compare the two kinds of repair.</li>
+      <li data-task="m11-c3" data-auto="crispr:mismatch">Put three mismatches in the guide. What happens?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m11-pam">
+    <p class="q-text">Why can't Cas9 cut a target that has no PAM next to it?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Recognising the PAM is what lets Cas9 unwind the DNA so the guide can try to pair. It also stops the bacterium cutting its own stored copies, which have no PAM.">Cas9 needs the PAM before it can unwind the DNA for the guide to pair with</li>
+      <li data-why="The guide pairs with the target, not with the PAM.">The guide RNA pairs with the PAM</li>
+      <li data-why="The PAM is DNA in the target, not part of the enzyme.">The PAM is part of the Cas9 protein</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m11-nhej">
+    <p class="q-text">A researcher wants to switch a gene off in cells to find out what it does. Which repair pathway suits them?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. The small insertions and deletions from NHEJ usually shift the reading frame, so no working protein is made.">Non-homologous end joining, because the small insertions and deletions it leaves shift the reading frame</li>
+      <li data-why="HDR makes a precise change, which is what you want when correcting a gene, not switching one off.">Homology-directed repair, because it copies from a template</li>
+      <li data-why="A double-strand break is always repaired somehow; the question is how.">Neither: the cell ignores the break</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="design" data-lab="address" data-time="15">
+  <h2>Designing a guide</h2>
+  <p>Choosing where to aim is a computing problem, and it is the part of my work that happens at a keyboard. The rules are simple to state:</p>
+  <ul>
+    <li>There must be a PAM in the right place, so the choice of targets is limited by where the PAMs are.</li>
+    <li>The target should sit where a small insertion or deletion will do what you want: for switching a gene off, early in the coding sequence, so a frameshift wrecks the whole protein.</li>
+    <li>The 20-letter address should appear once in the whole genome, and nowhere else should come close to matching it.</li>
+  </ul>
+  <p>The last rule is the hard one, and it is why guides are designed by software, not by eye: a program searches the whole reference genome for near-matches, using an index like the one you built in module 4, and scores them. Then the lab checks: sequence the edited cells, and look at the places the program flagged, to make sure nothing else was cut. A guide that looks perfect on screen is still a prediction until it has been tested.</p>
+  <div class="note cs">
+    <p class="note-t">Computer science: patterns</p>
+    <p>Searching for "any base, then GG" is exactly what a regular expression does: <code>[ACGT]GG</code>. Searching for near-matches is harder, because the number of patterns to look for grows very fast, as the next chapter shows. Real tools build an index of the genome, then look up each candidate.</p>
+  </div>
+  <div class="q" data-q="m11-where">
+    <p class="q-text">To switch a gene off with a frameshift, where in the gene is it usually best to cut?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. A frameshift early on means almost the whole protein is wrong, and an early stop codon usually follows. Cutting near the end might leave an almost complete, working protein.">Early in the coding sequence</li>
+      <li data-why="A frameshift in the last few codons may hardly change the protein.">Near the end of the last exon</li>
+      <li data-why="A change in an intron is usually spliced out and has no effect, unless it hits a splice site.">In the middle of a long intron</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m11-regex" data-accept="^\[?(ACGT|ACTG|AGCT|ATCG|TGCA|GATC)\]?GG$|^\.GG$|^N GG$|^NGG$" data-placeholder="A pattern">
+    <p class="q-text">Write a pattern that matches a PAM: any one base, followed by two Gs. (Either the regular expression or the biologists' shorthand will do.)</p>
+    <p class="q-hint">In a regular expression, a set of allowed characters goes in square brackets; biologists write N for any base.</p>
+    <div class="q-model">[ACGT]GG as a regular expression (a full stop, ".GG", also matches any character), or NGG in the shorthand biologists use.</div>
+  </div>
+</section>
+
+<section class="chapter" id="odds" data-lab="address" data-time="16">
+  <h2>The odds of cutting the wrong place</h2>
+  <p>Why does a 20-letter address work at all? Because there are 4<sup>20</sup> of them: about 1.1 × 10<sup>12</sup>, a thousand times more than there are places in the human genome. So a particular 20-letter address is expected to appear by chance about 3.1 × 10<sup>9</sup> ÷ 4<sup>20</sup> ≈ 0.003 times: almost certainly nowhere except the place you meant.</p>
+  <p>The trouble is that enzymes are not perfect proof-readers. If a near-match can also be cut, the question changes: how many places in the genome differ from my address in only a few letters? For <i>m</i> mismatches in a 20-letter address, the number of patterns is</p>
+  <p class="formula">C(20, <i>m</i>) × 3<sup><i>m</i></sup><span class="note-in">choose which <i>m</i> letters differ, then 3 other letters each one could be</span></p>
+  <p>and each pattern is expected about 3.1 × 10<sup>9</sup> ÷ 4<sup>20</sup> times. Allowing one mismatch gives about 0.2 places; allowing three gives about 87. That is the arithmetic behind <dfn data-def="A cut, or an edit, at a place in the genome other than the one that was aimed at.">off-target</dfn> effects, and the reason that checking matters.</p>
+  <button class="try" type="button" data-open-lab="address">Work out the numbers</button>
+  <div class="activity">
+    <p class="act-t">How long does an address have to be?</p>
+    <ol class="steps">
+      <li data-task="m11-a1" data-auto="address:offtarget">With 20 letters, compare the exact matches with the near-matches.</li>
+      <li data-task="m11-a2" data-auto="address:k<=16">Shorten the address to 16 letters or fewer. What goes wrong?</li>
+      <li data-task="m11-a3" data-auto="address:k==24" data-optional>If you have time: try 24 letters, and try a bacterial genome.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m11-420" data-type="num" data-answer="1.1e12" data-tolpct="5">
+    <p class="q-text">How many different sequences of 20 bases are there? (4<sup>20</sup>)</p>
+    <div class="q-model">4²⁰ = (2²)²⁰ = 2⁴⁰ ≈ 1.1 × 10¹².</div>
+  </div>
+  <div class="q" data-q="m11-comb" data-type="num" data-answer="180" data-tol="0">
+    <p class="q-text">How many 20-letter sequences differ from a given one in exactly two positions? C(20, 2) × 3².</p>
+    <p class="q-hint">C(20, 2) = 20 × 19 ÷ 2.</p>
+    <div class="q-model">C(20, 2) = 190, and 3² = 9, so 190 × 9 = 1,710 sequences. (If you answered 180 you used 20 × 9: remember to choose which two positions differ.)</div>
+  </div>
+  <div class="q" data-q="m11-why-check">
+    <p class="q-text">A program finds no exact match for a guide anywhere else in the genome. Why is that not enough?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. Near-matches are far more numerous than exact ones, and an enzyme may tolerate a mismatch or two, so the places that nearly match have to be checked as well.">Because the enzyme may also cut places that differ by one or two letters, and there are many more of those</li>
+      <li data-why="Reference genomes are good enough for this; the issue is mismatches.">Because the reference genome is wrong</li>
+      <li data-why="A program can search the whole genome: that is not the limitation.">Because programs cannot search the whole genome</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="therapy" data-lab="ethics" data-time="16">
+  <h2>From the lab to a patient</h2>
+  <p>Editing cells in a dish is one thing. Treating a person is another. Two routes are used:</p>
+  <ul>
+    <li><strong>Outside the body</strong> (ex vivo): take the patient's cells, edit them in the laboratory, check them, and put them back. Safer, because the cells can be checked before they go back, but it only works for cells that can be taken out, such as blood stem cells.</li>
+    <li><strong>Inside the body</strong> (in vivo): deliver the editing machinery into the patient, usually inside a harmless virus or a tiny fat bubble (a lipid nanoparticle). Harder to control, but it can reach organs such as the liver.</li>
+  </ul>
+  <h3>Casgevy</h3>
+  <p>The first CRISPR medicine licensed anywhere in the world was approved by the UK's medicines regulator, the MHRA, in November 2023. Casgevy treats sickle cell disease and transfusion-dependent beta-thalassaemia, the two conditions you met in module 5.</p>
+  <p>It does not repair the faulty beta-globin gene. Instead it switches a different gene back on. Before we are born we make <strong>fetal haemoglobin</strong>, which uses gamma-globin instead of beta-globin; soon after birth a protein called BCL11A switches it off. Casgevy edits the patient's own blood stem cells so that they no longer make BCL11A in red blood cells, so fetal haemoglobin keeps being made, and it does not sickle. The cells are edited outside the body and given back after chemotherapy has cleared space in the bone marrow.</p>
+  <p>NICE recommended it for severe beta-thalassaemia in August 2024 and for severe sickle cell disease in January 2025, in both cases for people aged 12 and over for whom a stem cell transplant would be suitable but no matching donor can be found. It is given under a managed access scheme, which collects evidence as patients are treated, with a confidential discount on its list price of about £1.65 million.</p>
+  <p>All of this edits <dfn data-def="The ordinary cells of the body. Changes to them are not passed on to children.">somatic</dfn> cells: the change stays with that patient. Editing eggs, sperm or embryos would change the <dfn data-def="The cells that become eggs and sperm. Changes to them would be inherited by the person's children and all later generations.">germ line</dfn>, and every later generation. That is the subject of the ethics lab.</p>
+  <div class="video" data-video="m11-therapy"></div>
+  <div class="q" data-q="m11-casgevy">
+    <p class="q-text">Casgevy does not correct the beta-globin gene. What does it do?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Editing the cells so they no longer make BCL11A in red blood cells lets fetal haemoglobin keep being made, and fetal haemoglobin does not sickle.">It stops a gene that normally switches off fetal haemoglobin after birth, so the patient keeps making it</li>
+      <li data-why="That would be homology-directed repair of HBB, which is a different approach being researched.">It copies a healthy HBB gene in from a template</li>
+      <li data-why="Casgevy edits the patient's own cells; it is not a transplant from a donor.">It replaces the patient's bone marrow with a donor's</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m11-exvivo">
+    <p class="q-text">Why is editing cells outside the body safer than editing them inside it?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. The edited cells can be sequenced and tested before they are given back, and anything unexpected can be thrown away.">The edited cells can be checked before they are put back</li>
+      <li data-why="The same enzyme is used; the difference is the chance to check.">The enzyme works better in a dish</li>
+      <li data-why="The patient's own edited cells are used, so rejection is not the issue here.">There is no risk of rejection either way</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m11-somatic" data-type="text">
+    <p class="q-text">Explain the difference between somatic and germ line editing, and why the law treats them differently.</p>
+    <div class="q-model">Somatic editing changes ordinary body cells, such as blood stem cells, so the change affects only that patient and is not passed on. Germ line editing changes eggs, sperm or embryos, so the change would be in every cell of the resulting person and inherited by their children and all later generations. The people affected cannot consent, the risks (including off-target changes) would be passed on too, and mistakes could not be undone, so in the UK it is illegal to put an edited embryo into a womb.</div>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="15">
+  <h2>Ethics lab: editing embryos</h2>
+  <p>In November 2018, a scientist in China, He Jiankui, announced that twin girls had been born from embryos he had edited, aiming to make them resistant to HIV. Scientists around the world condemned the work: it was secretive, the medical need was doubtful, the editing was imprecise and the risks to the children unknown. In 2019 a Chinese court sentenced him to three years in prison.</p>
+  <p>In the UK, research on embryos is allowed under licence from the Human Fertilisation and Embryology Authority, up to 14 days of development, and such embryos can never be placed in a womb. So editing an embryo for research is lawful; starting a pregnancy with one is not.</p>
+  <p>Where should the line be? Some argue that preventing a devastating inherited disease is a duty if we can. Others point out that embryo testing (PGT) already lets most families at risk have an unaffected child without editing anything, that "treating" an embryo is not like treating a patient, and that once editing is allowed for disease it will be hard to refuse for other traits.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m11-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m11-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m11-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m11-eth-text" data-type="text">
+    <p class="q-text">"If we can prevent a child being born with a terrible disease, we should." Give the strongest argument for this claim, and the strongest against.</p>
+    <div class="q-model">For: preventing great suffering is good, and a child born healthy is better off; if the technology is safe, refusing to use it condemns real children to real harm (a consequentialist argument; situation ethics would ask what love requires here). Against: we cannot know the risks to the child, who cannot consent, and the harms would be inherited by all their descendants; embryo testing can already prevent most such births without editing; and the same argument, once accepted, is hard to limit to disease, which worries disabled people's organisations in particular (natural law and Kantian arguments both resist treating a future person as something to be designed).</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the PhD student</h2>
+  <div class="guide" data-who="phd-student"><p>Nobody tells you that research is mostly failure. My experiment worked on the eleventh attempt. But on that day I knew something about the world that nobody else knew, and that feeling is why I do this.</p></div>
+  <p>A PhD is three or four years of original research, leading to a thesis and a doctorate. In the UK, science PhDs are normally funded: students receive a stipend to live on and their fees are paid, often by a research council or a charity such as the Wellcome Trust or Cancer Research UK. Most students have a degree, often a master's, and some have worked as research technicians first. A PhD is the usual route to a career in research, in universities or in industry, and its skills, such as planning, analysing data, programming and writing, are wanted far beyond the laboratory.</p>
+  <div class="video" data-video="m11-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m11-final-1">
+    <p class="q-text">Which two things must be present for Cas9 to cut?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: no PAM, no cut; and the guide must pair closely with the target.">A PAM next to the target, and a guide RNA that matches the target</li>
+      <li data-why="A template is needed only for homology-directed repair, after the cut.">A PAM and a repair template</li>
+      <li data-why="Restriction enzymes are a different tool.">A restriction enzyme and a plasmid</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m11-final-2" data-type="num" data-answer="0.003" data-tolpct="20">
+    <p class="q-text">In a genome of 3.1 × 10<sup>9</sup> bases, about how many times would one particular 20-base sequence appear by chance? Give a decimal.</p>
+    <div class="q-model">3.1 × 10⁹ ÷ 4²⁰ = 3.1 × 10⁹ ÷ 1.1 × 10¹² ≈ 0.0028: less than once, so it is almost certainly unique.</div>
+  </div>
+  <div class="q" data-q="m11-final-3">
+    <p class="q-text">Which of these is germ line editing?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: the change would be in every cell of the person who developed from the embryo, and in their children.">Editing an embryo that is then used to start a pregnancy</li>
+      <li data-why="Blood stem cells are somatic cells: the change is not inherited.">Editing a patient's blood stem cells and giving them back</li>
+      <li data-why="Cells in a dish are not passed to the next generation.">Editing cells growing in a dish in a laboratory</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m11-final-4" data-type="text">
+    <p class="q-text">A newspaper headline says "CRISPR will cure all genetic disease". Using this module, give two reasons to be more careful.</p>
+    <div class="q-model">Reaching the right cells is hard: Casgevy works because blood stem cells can be taken out, edited and checked, which is not possible for most organs. Editing is not perfect: near-matches elsewhere in the genome can be cut, and precise repair (HDR) works in only a minority of cells. Many conditions involve many genes, or damage that has already happened and cannot be undone. And cost and access matter: Casgevy's list price is about £1.65 million, and it is available only to some patients, under a scheme that collects evidence as it goes.</div>
+  </div>
+  <p>Next, in module 12, the science communicator faces a new virus, and has to explain the maths of an epidemic to a frightened public.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="crispr" data-title="CRISPR"></div>
+  <div class="lab" data-lab="address" data-title="Addresses"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "Should we edit an embryo?",
+    "scenario": "<p>Two parents both have the same recessive condition, which causes severe disability and a short life. Because they both have two variant copies of the gene, every child they conceive together will inherit the condition: embryo testing cannot find an unaffected embryo, because there will not be one.</p><p>A clinic could, in principle, edit an embryo to correct the gene. The technique has worked in laboratory embryos that were never used for pregnancy, but it has never been tried in a baby, and some embryos were found afterwards to have unintended changes.</p>",
+    "question": "Should the law allow this couple to have an edited embryo?",
+    "choices": ["Yes, for a condition this severe", "No: the risks to the child are unknown", "Only after years more research, and only for cases like this"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Weigh the outcomes: a healthy child instead of one who will suffer and die young, against the risk of unknown harm to that child and to their descendants, and the wider effects of allowing the practice. A utilitarian might support it once the evidence shows the risk is small, and oppose it until then." },
+      { "theory": "naturallaw", "text": "Natural law asks whether an act fits the purposes built into human nature, including preserving life and reproducing. Correcting a fault that prevents a child living a full life might be seen as serving those ends. But the doctrine of double effect also asks whether we may risk serious harm to the child as a side effect of trying to help them, and some hold that creating and discarding embryos is wrong in itself." },
+      { "theory": "situation", "text": "Fletcher would set the rules aside and ask what love requires for the people in front of us: this couple, who want a child who can live. That might support editing. But love for the future child also means not gambling with their health, and situation ethics is often criticised for being too easily bent to what we already want." }
+    ],
+    "after": "This couple is made up. In the UK it is illegal to place an edited embryo in a womb; editing embryos for research, which are never used for pregnancy, is allowed under licence." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"phd-student"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/crispr.js"></script>
+<script src="../assets/js/labs/address.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

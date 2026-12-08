@@ -83,5 +83,14 @@ window.LP.videos = {
     brief: 'A clinical geneticist describes a clinic appointment: taking a family history, examining a child, and deciding whether to offer whole genome sequencing.' },
   'm10-career': { who: 'consultant-geneticist', minutes: 3, youtube: '', file: '',
     title: 'Becoming a clinical geneticist',
-    brief: 'The route through medicine into clinical genetics, what the work involves, and a family whose diagnosis made a difference (with their permission, or as an anonymised story).' }
+    brief: 'The route through medicine into clinical genetics, what the work involves, and a family whose diagnosis made a difference (with their permission, or as an anonymised story).' },
+  'm11-guide': { who: 'phd-student', minutes: 2, youtube: '', file: '',
+    title: 'Meet the PhD student',
+    brief: 'A day in a research lab: cells in an incubator, a microscope, a failed experiment and a successful one, and what a PhD actually involves.' },
+  'm11-therapy': { who: 'phd-student', minutes: 4, youtube: '', file: '',
+    title: 'Gene therapy, from lab to patient',
+    brief: 'An animation of the Casgevy route: blood stem cells collected, edited outside the body, checked, then given back after chemotherapy; followed by what this means for someone with sickle cell disease. If possible, a short interview with a haematology nurse or a patient.' },
+  'm11-career': { who: 'phd-student', minutes: 3, youtube: '', file: '',
+    title: 'Should I do a PhD?',
+    brief: 'PhD students and recent graduates talk about funding and stipends, what supervisors do, what they found hard, and where a PhD leads inside and outside research.' }
 };
