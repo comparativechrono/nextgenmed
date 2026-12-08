@@ -32,9 +32,9 @@ person with dignity. The last thirty seconds matter as much as the science.
 
 | Time | Visual | On-screen text | Narration |
 |---|---|---|---|
-| 0:00 | Cold open: a single red blood cell, a smooth disc, drifting through a capillary. It changes, slowly, into a stiff crescent, and stops. | — | "This takes about two seconds to happen, and it starts with one letter." |
+| 0:00 | Cold open: a single red blood cell, a smooth disc, drifting through a capillary. It changes, slowly, into a stiff crescent, and stops. | — | "It happens in seconds, and it starts with one letter." |
 | 0:12 | Title card. | **Sickle cell disease: from one letter to a whole life** / Module 5 · With the clinical scientist | — |
-| 0:15 | The beta-globin coding sequence as a line of letters. Position 20 highlights. A becomes T. | c.20A>T | "In the gene for beta-globin, position twenty. An A becomes a T." |
+| 0:15 | The beta-globin coding sequence as a line of letters. Position 20 highlights. A becomes T. | c.20A>T | "In the coding sequence of the beta-globin gene, position twenty. An A becomes a T." |
 | 0:25 | The reading frame snaps on: the letters group into codons. Codon 7 is GAG; it becomes GTG. | GAG → GTG | "The letters are read three at a time, so that changes codon seven from G-A-G to G-T-G." |
 | 0:36 | The codon table from the course appears; GAG lights up as glutamic acid, GTG as valine. | glutamic acid → valine | "G-A-G means glutamic acid. G-T-G means valine. One amino acid, out of a hundred and forty-seven." |
 | 0:48 | The two amino acids, drawn as molecules side by side. Glutamic acid's side chain carries a minus charge and water molecules cluster round it; valine's is a plain hydrocarbon branch and the water backs away. | –COO⁻ · charged, likes water / nonpolar, repelled by water | "And these two are not alike. Glutamic acid has a second acid group on its side chain, which is charged, so water loves it. Valine's side chain is a small hydrocarbon branch. Nonpolar. Water pushes it away." |

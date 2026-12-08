@@ -5,7 +5,7 @@
 | **Film id** | `m11-therapy` |
 | **Module** | 11 · Editing the genome |
 | **Avatar** | PhD student — `avatars/phd-student.png` |
-| **Length** | 4:00 |
+| **Length** | 4:20 |
 | **Narration** | 482 words, about 3:19 spoken at 145 words a minute |
 | **Where it sits** | Chapter 5, "From the lab to a patient" |
 | **Special note** | This film follows a patient with sickle cell disease. Read the tone note in `m05-sickle.md` first: the same rules apply. |
