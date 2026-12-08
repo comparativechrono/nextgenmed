@@ -92,5 +92,11 @@ window.LP.videos = {
     brief: 'An animation of the Casgevy route: blood stem cells collected, edited outside the body, checked, then given back after chemotherapy; followed by what this means for someone with sickle cell disease. If possible, a short interview with a haematology nurse or a patient.' },
   'm11-career': { who: 'phd-student', minutes: 3, youtube: '', file: '',
     title: 'Should I do a PhD?',
-    brief: 'PhD students and recent graduates talk about funding and stipends, what supervisors do, what they found hard, and where a PhD leads inside and outside research.' }
+    brief: 'PhD students and recent graduates talk about funding and stipends, what supervisors do, what they found hard, and where a PhD leads inside and outside research.' },
+  'm12-guide': { who: 'science-communicator', minutes: 2, youtube: '', file: '',
+    title: 'Meet the science communicator',
+    brief: 'A science communicator at work: a studio or a school hall, preparing to explain a complicated piece of science in ninety seconds, and what makes an explanation good.' },
+  'm12-career': { who: 'science-communicator', minutes: 3, youtube: '', file: '',
+    title: 'Careers in science communication',
+    brief: 'People working in museums, broadcasting, press offices and charities describe how they got there, and what a beginner can start doing now (school outreach, writing, podcasts).' }
 };

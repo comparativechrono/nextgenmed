@@ -206,3 +206,11 @@ table.xl td, table.xl th { text-align: left; }
 .hpo-kids { display: grid; gap: .4rem; }
 .hpo-kid { border: 2px solid var(--line); border-radius: 8px; padding: .4rem .6rem; background: #fff; font-size: .85rem; display: flex; flex-direction: column; }
 .hpo-kid.hit { border-color: var(--ethics); background: var(--ethics-soft); }
+
+/* Module 12: epidemics, outbreak genomes and resistance */
+.case-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .4rem; margin: .5rem 0; }
+.case { border: 1px solid var(--line); border-left: 5px solid var(--c, var(--line)); border-radius: 7px; padding: .35rem .6rem; background: #fff; font-size: .85rem; }
+.case b { display: inline-block; min-width: 4.5rem; }
+.case span { color: var(--c); font-weight: 600; }
+.case em, .case i { display: block; color: var(--ink-2); font-style: normal; font-size: .8rem; }
+.case i { font-weight: 600; color: var(--ink); }
