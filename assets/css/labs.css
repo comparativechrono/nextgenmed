@@ -178,3 +178,10 @@ table.chi-table input { width: 5.5rem; font: inherit; padding: .2rem .3rem; bord
 table.chi-table tr.total td, table.chi-table tr.total th { font-weight: 800; background: var(--panel); }
 table.punnett td:empty { border: 0; box-shadow: none; background: transparent; min-width: 0; }
 table.punnett th[scope="row"] { width: 2.6rem; text-align: center; }
+
+/* Module 7: membranes and screening */
+.stage-card { border: 1px solid var(--line); border-radius: var(--r-m); padding: .5rem .75rem .7rem; margin: 0; background: #fff; }
+.stage-card legend { font-weight: 800; padding: 0 .3rem; }
+.stage-card.off { opacity: .6; }
+.stage-card .slider { display: block; font-size: .88rem; margin-top: .45rem; }
+.stage-card .slider input { display: block; width: 100%; accent-color: var(--ink); }

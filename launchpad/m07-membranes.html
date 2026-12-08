@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cells, membranes and cystic fibrosis. Launchpad module 7</title>
+<meta name="description" content="Launchpad module 7, with the clinical lecturer: transport across cell membranes, the CFTR channel in 3D, newborn screening, medicines that repair a protein, and who should pay for them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m07-membranes">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="membrane" data-time="7">
+  <h2>A ward round</h2>
+  <div class="guide" data-who="clinical-lecturer">
+    <p>Hello, I'm a clinical lecturer: a doctor who spends part of the week looking after patients and part doing research and teaching at a university.</p>
+    <p>On this morning's ward round, my medical students and I are seeing Leo, who is 16 and has cystic fibrosis. He has come in with a chest infection. Most people with cystic fibrosis can now take medicines that repair the faulty protein, but Leo's variants are rare, and those medicines cannot help him yet. That is exactly why I do research. To understand Leo's illness, we need to start with a cell membrane.</p>
+  </div>
+  <div class="video" data-video="m07-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>explain diffusion, facilitated diffusion, osmosis and active transport across membranes;</li>
+    <li>explain how a failing chloride channel causes the symptoms of cystic fibrosis;</li>
+    <li>explain how newborn screening works, and why a positive screen is not a diagnosis;</li>
+    <li>describe how modulator medicines repair the CFTR protein;</li>
+    <li>discuss how a health service decides which expensive medicines to pay for.</li>
+  </ul>
+  <div class="q" data-q="m7-warm" data-type="multi">
+    <p class="q-text">Cystic fibrosis affects several parts of the body. Which of these? Choose all that apply.</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: thick, sticky mucus blocks the airways and traps bacteria, causing repeated infections.">The lungs</li>
+      <li data-correct data-why="Yes: mucus blocks the ducts of the pancreas, so digestive enzymes cannot reach the gut. Many people with cystic fibrosis take enzyme capsules with their food.">The pancreas and digestion</li>
+      <li data-correct data-why="Yes: sweat is unusually salty. A sweat test is used to confirm the diagnosis.">Sweat glands</li>
+      <li data-why="Cystic fibrosis does not directly affect the bones of the skull.">The skull</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="membrane" data-lab="membrane" data-time="18">
+  <h2>Across the membrane</h2>
+  <p>A cell membrane is a <strong>phospholipid bilayer</strong>, with proteins floating in it and cholesterol between the phospholipids: the <dfn data-def="The model of the membrane as a bilayer of phospholipids in which proteins move about, like tiles in a mosaic that is fluid.">fluid mosaic model</dfn>. The hydrophobic tails of the phospholipids form the middle of the membrane, so substances cross it in different ways:</p>
+  <ul>
+    <li><strong>Simple diffusion</strong>: small or nonpolar molecules, such as oxygen and carbon dioxide, pass straight through the bilayer, from a higher to a lower concentration.</li>
+    <li><strong>Facilitated diffusion</strong>: ions and polar molecules cannot cross the hydrophobic middle, so they diffuse through <strong>channel proteins</strong> or are carried by <strong>carrier proteins</strong>. This is still passive: no energy from ATP is needed.</li>
+    <li><strong>Osmosis</strong>: water moves from a higher (less negative) <dfn data-def="A measure of the tendency of water to move. Pure water has a water potential of 0 kPa; dissolving solutes makes it negative.">water potential</dfn> to a lower one, across a partially permeable membrane.</li>
+    <li><strong>Active transport</strong>: carrier proteins use energy from ATP to move substances against their concentration gradient.</li>
+  </ul>
+  <p>The CFTR protein is a <strong>chloride channel</strong>. In the cells lining the airways, chloride ions leave through CFTR into the thin layer of liquid on the airway surface. Water follows by osmosis, keeping the liquid deep enough for the cilia to beat and sweep mucus up and out of the lungs.</p>
+  <button class="try" type="button" data-open-lab="membrane">Open the membrane model</button>
+  <div class="activity">
+    <p class="act-t">Break the channel</p>
+    <ol class="steps">
+      <li data-task="m7-normal" data-auto="membrane:watched">Watch the working channels for a while. Where do the oxygen molecules cross?</li>
+      <li data-task="m7-f508" data-auto="membrane:f508">Switch to F508del. What happens to the watery layer and the cilia?</li>
+      <li data-task="m7-gating" data-auto="membrane:gating">Try G551D, a variant that keeps the channel shut.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m7-o2">
+    <p class="q-text">How does oxygen cross the membrane into a cell?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Oxygen is small and nonpolar, so it passes straight through the phospholipid bilayer.">Simple diffusion through the phospholipid bilayer</li>
+      <li data-why="Oxygen does not need a channel: it dissolves in the hydrophobic middle of the membrane.">Facilitated diffusion through a channel protein</li>
+      <li data-why="Oxygen moves down its concentration gradient, so no ATP is needed.">Active transport</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-cftr-type">
+    <p class="q-text">CFTR uses ATP, but only to open its gate. Once it is open, chloride ions flow through it down their gradient. What kind of transport is this?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. The ions move down their gradient through a channel protein: facilitated diffusion. The ATP opens the gate but does not push the ions.">Facilitated diffusion</li>
+      <li data-why="In active transport, ATP is used to move a substance against its gradient. Here the ions flow down their gradient.">Active transport</li>
+      <li data-why="Osmosis is the movement of water, not ions.">Osmosis</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-osmosis">
+    <p class="q-text">When chloride (and sodium) ions leave the cell into the airway liquid, what happens to water, and why?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The extra ions lower the water potential of the airway liquid, so water moves out of the cell, from a higher to a lower water potential.">Water leaves the cell by osmosis, because the airway liquid now has a lower water potential</li>
+      <li data-why="Water moves towards the lower (more negative) water potential: the side with more dissolved ions.">Water enters the cell, because the cell now has fewer ions</li>
+      <li data-why="Water moves by osmosis whenever there is a difference in water potential.">Nothing: water does not follow ions</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-fick" data-type="num" data-answer="0.5" data-tol="0.01">
+    <p class="q-text">Fick's law says that the rate of diffusion is proportional to (surface area × difference in concentration) ÷ thickness of the barrier. If the barrier becomes twice as thick, by what factor does the rate change?</p>
+    <div class="q-model">0.5: the rate halves. That is why the walls of the alveoli are only one cell thick, and why anything that thickens the barrier, such as fluid or scarring, slows gas exchange.</div>
+  </div>
+</section>
+
+<section class="chapter" id="cftr" data-lab="cftr3d" data-time="15">
+  <h2>When a channel fails</h2>
+  <p>The CFTR gene, on chromosome 7, codes for a protein of 1,480 amino acids. More than 2,000 different variants of it have been found. The commonest, F508del, deletes three bases: one codon, so the reading frame is kept, but the protein loses phenylalanine 508. About 9 in 10 people with cystic fibrosis in England have at least one copy of it.</p>
+  <p>Without phenylalanine 508, most CFTR protein folds wrongly. The cell's quality control destroys it before it reaches the cell membrane. With few channels, too little chloride leaves the airway cells, too little water follows, and the mucus becomes thick and sticky. It blocks the airways, traps bacteria and causes infections that, over years, damage the lungs. In the pancreas, mucus blocks the ducts. In sweat glands, CFTR normally takes chloride back out of the sweat, so without it the sweat is salty.</p>
+  <p>Other variants cause different problems: some stop the gene being read properly so that no protein is made at all, and some, like G551D, make a channel that reaches the membrane but will not open.</p>
+  <button class="try" type="button" data-open-lab="cftr3d">See CFTR in 3D</button>
+  <div class="activity">
+    <p class="act-t">Explore the real structure</p>
+    <ol class="steps">
+      <li data-task="m7-3d1" data-auto="cftr:whole">Find the part of CFTR that sits in the membrane, and the parts inside the cell.</li>
+      <li data-task="m7-3d2" data-auto="cftr:atp">Find where ATP binds.</li>
+      <li data-task="m7-3d3" data-auto="cftr:gap">Find the gap where phenylalanine 508 should be.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m7-inframe">
+    <p class="q-text">F508del deletes three bases. Why does it not cause a frameshift?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Three bases are exactly one codon, so every codon after the deletion is still read in the right frame. The protein lacks just one amino acid.">Three bases are exactly one codon, so the reading frame is kept</li>
+      <li data-why="Deletions in the middle of a gene are read like any other part.">The deleted bases are in an intron</li>
+      <li data-why="The protein does change: it lacks phenylalanine 508.">The deletion does not change the protein</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-sweat">
+    <p class="q-text">Why is the sweat of people with cystic fibrosis salty?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. In the sweat glands, CFTR takes chloride back into the cells as sweat flows out; without working CFTR, chloride (and sodium) stays in the sweat.">Without working CFTR, chloride is not taken back out of the sweat</li>
+      <li data-why="People with cystic fibrosis do not eat more salt; the difference is in the sweat gland.">They eat more salt</li>
+      <li data-why="CFTR does not pump salt into sweat; it removes chloride from it.">CFTR pumps extra salt into the sweat</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-mucus" data-type="text">
+    <p class="q-text">Explain how a deletion of three bases in the CFTR gene leads to repeated chest infections.</p>
+    <div class="q-model">The deletion removes phenylalanine 508, so the CFTR protein misfolds and is destroyed before it reaches the membrane. With few chloride channels, less chloride leaves the airway cells, the airway liquid has a higher water potential, and less water follows by osmosis. The liquid layer becomes too thin for the cilia to beat, so the mucus becomes thick and sticky and is not cleared. Bacteria are trapped in it and grow, causing infections.</div>
+  </div>
+</section>
+
+<section class="chapter" id="screening" data-lab="funnel" data-time="15">
+  <h2>Screening every baby</h2>
+  <p>In the UK, when a baby is about five days old, a midwife pricks its heel and collects four spots of blood on a card. The newborn blood spot test checks for several rare but serious conditions, including cystic fibrosis. Finding them early means treatment can start before the baby becomes ill.</p>
+  <p>For cystic fibrosis, the laboratory first measures a protein called IRT, which is raised in the blood of most babies with the condition. Babies with a high IRT have a DNA test for the commonest CFTR variants, and if the result suggests cystic fibrosis, the baby has a sweat test to confirm it. A screening test does not diagnose: it finds the babies who need a diagnostic test.</p>
+  <button class="try" type="button" data-open-lab="funnel">Screen 100,000 babies</button>
+  <div class="activity">
+    <p class="act-t">Run the screening programme</p>
+    <ol class="steps">
+      <li data-task="m7-s1" data-auto="funnel:calc">With only the blood test, how many of the babies with a positive result really have cystic fibrosis?</li>
+      <li data-task="m7-s2" data-auto="funnel:two">Add the DNA test. What happens to the false positives, and to the babies who are missed?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m7-screen-why">
+    <p class="q-text">With the blood test alone, most babies with a positive result do not have cystic fibrosis. Why?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Even a small false-positive rate, applied to the 99,960 babies without the condition, gives far more false positives than there are babies with cystic fibrosis.">The condition is rare, so false positives from the many unaffected babies outnumber the true positives</li>
+      <li data-why="The test finds most babies who have the condition; the problem is the many babies who do not.">The test misses most babies with cystic fibrosis</li>
+      <li data-why="The number of positives depends on the false-positive rate and on how rare the condition is.">Because the test is done too early</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-screen-dx">
+    <p class="q-text">A baby has a positive screening result. What should the parents be told?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. A screening result picks out babies for further tests; only the diagnostic test (here, the sweat test) can confirm it.">That the baby needs a diagnostic test, and the screening result alone does not mean the baby has cystic fibrosis</li>
+      <li data-why="A screening test is not a diagnosis.">That the baby has cystic fibrosis</li>
+      <li data-why="A positive result must always be followed up.">That nothing needs to be done</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="modulators" data-lab="cftr3d" data-time="15">
+  <h2>Medicines that repair a protein</h2>
+  <p>For most of its history, cystic fibrosis could only be treated by managing its symptoms: physiotherapy to clear the mucus, antibiotics, and enzyme capsules. Then came medicines that act on the CFTR protein itself, called <strong>CFTR modulators</strong>:</p>
+  <ul>
+    <li><strong>Potentiators</strong> help channels that are already in the membrane to open. The first, ivacaftor, was approved in 2012 for people with gating variants such as G551D.</li>
+    <li><strong>Correctors</strong> help misfolded protein, such as F508del CFTR, to fold properly and reach the membrane. Lumacaftor, tezacaftor and elexacaftor are correctors.</li>
+  </ul>
+  <p>Kaftrio combines two correctors with a potentiator: elexacaftor, tezacaftor and ivacaftor. It can be used by people with at least one F508del variant, and for many it has transformed their health: better lung function, fewer infections and fewer admissions to hospital.</p>
+  <div class="note chem">
+    <p class="note-t">Chemistry: how a medicine binds</p>
+    <p>A modulator binds to the protein in a pocket whose shape matches it, held by intermolecular forces: hydrogen bonds, and induced dipole–dipole (London) forces between nonpolar groups. Changing one group on the molecule can make it bind more strongly, or stop it binding at all. In 2022, a team used cryo-electron microscopy to work out the structure of F508del CFTR with all three Kaftrio medicines bound: the structure in the 3D lab.</p>
+  </div>
+  <button class="try" type="button" data-open-lab="cftr3d">Find the medicines</button>
+  <div class="activity">
+    <p class="act-t">Where do the medicines bind?</p>
+    <ol class="steps">
+      <li data-task="m7-meds" data-auto="cftr:drugs">Show the three medicines in the structure. Are they in the membrane or inside the cell?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m7-pot">
+    <p class="q-text">A patient has two copies of G551D: the channels reach the membrane but hardly open. Which kind of modulator should help most?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The channels are already in the membrane; a potentiator helps them open.">A potentiator</li>
+      <li data-why="Correctors help misfolded protein reach the membrane; G551D protein already gets there.">A corrector</li>
+      <li data-why="Antibiotics treat infections, not the channel.">An antibiotic</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-leo">
+    <p class="q-text">Leo's two variants each create an early stop codon, so his cells make almost no CFTR protein. Why can't modulators help him?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. Modulators work on CFTR protein, helping it fold or open. With no protein, there is nothing for them to act on. Researchers are working on other approaches, such as delivering a working copy of the gene, or of its mRNA, to the airway cells.">There is no CFTR protein for the modulators to work on</li>
+      <li data-why="The medicines are not blocked by the stop codon itself; the problem is that no protein is made.">The stop codon destroys the medicine</li>
+      <li data-why="Modulators are taken as tablets and reach the lungs through the blood.">The medicines cannot reach his lungs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="15">
+  <h2>Ethics lab: who pays for a medicine?</h2>
+  <p>The NHS has a fixed budget, so every medicine it pays for is money that cannot be spent on something else: economists call this the <strong>opportunity cost</strong>. In England, the National Institute for Health and Care Excellence (NICE) decides whether new medicines are good value. It measures benefit in <dfn data-def="Quality-adjusted life years: one year of life in full health counts as 1; a year in poorer health counts as less.">QALYs</dfn>, and since April 2026 it has usually recommended medicines that cost less than about £25,000 to £35,000 for each QALY they gain.</p>
+  <p>In November 2023, NICE's draft guidance said that Kaftrio and two related medicines were not good value at the price offered. People with cystic fibrosis, their families and doctors were alarmed. In July 2024, after the company agreed a confidential discount, NICE recommended them.</p>
+  <div class="q" data-q="m7-qaly" data-type="num" data-answer="25000" data-tolpct="0.5" data-unit="£ per QALY">
+    <p class="q-text">A new treatment costs £100,000 more than current care and gains 4 extra QALYs. What is its cost per QALY gained?</p>
+    <div class="q-model">£100,000 ÷ 4 = £25,000 per QALY, within the range that NICE usually accepts.</div>
+  </div>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m7-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m7-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m7-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m7-eth-text" data-type="text">
+    <p class="q-text">Is it fair to put a price on a year of healthy life? Give an argument for using QALYs, and one against.</p>
+    <div class="q-model">For: the budget is limited whatever we do, and QALYs give a consistent, open way to compare very different treatments, so that money does the most good and decisions are not made by who shouts loudest. Against: QALYs can undervalue people whose quality of life is already reduced, such as disabled people, and they ignore things that matter to us, like fairness to people with rare conditions or the urge to rescue an identifiable person.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the clinical lecturer</h2>
+  <div class="guide" data-who="clinical-lecturer"><p>Being a doctor and a researcher means I see the questions in clinic on Monday and work on the answers in the lab on Tuesday. And teaching medical students keeps me honest: they ask the best questions.</p></div>
+  <p>Clinical lecturers are doctors who have also trained in research, usually with a PhD. After a medical degree and two foundation years, doctors who want a research career can apply for an academic clinical fellowship during their specialty training, then do a PhD, then become clinical lecturers, splitting their time between the NHS and a university. Some go on to become professors who lead research groups.</p>
+  <div class="video" data-video="m07-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m7-final-1">
+    <p class="q-text">Which needs energy from ATP to move the substance itself?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: active transport moves substances against their gradient.">Active transport</li>
+      <li data-why="Facilitated diffusion is passive.">Facilitated diffusion</li>
+      <li data-why="Osmosis is passive.">Osmosis</li>
+      <li data-why="Simple diffusion is passive.">Simple diffusion</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-final-2">
+    <p class="q-text">Which describes how F508del causes cystic fibrosis?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right.">The protein misfolds and is destroyed, so few chloride channels reach the membrane</li>
+      <li data-why="F508del is an in-frame deletion: it does not create a stop codon.">An early stop codon means no protein is made</li>
+      <li data-why="That describes a gating variant such as G551D.">The channels reach the membrane but will not open</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-final-3">
+    <p class="q-text">A screening test has a positive predictive value of 5%. What does that mean?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: the positive predictive value is the proportion of positive results that are right.">Only 5 in every 100 people with a positive result have the condition</li>
+      <li data-why="That would be the sensitivity.">The test finds 5% of people with the condition</li>
+      <li data-why="That would be the false-positive rate.">5% of people without the condition get a positive result</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-final-4" data-type="text">
+    <p class="q-text">Use the ideas in this module to explain why research into cystic fibrosis is not finished, even though modulators exist.</p>
+    <div class="q-model">About 1 in 10 people with cystic fibrosis, like Leo, have variants that modulators cannot help, for example because no protein is made at all. Modulators do not undo damage that is already done, they must be taken for life, and they are very expensive, so not everyone in the world can get them. Research continues into gene and mRNA therapies, into better medicines, and into treating infections.</div>
+  </div>
+  <p>Next, in module 8, the drug discovery scientist shows how medicines are designed to fit their targets, starting with a cancer caused by a fused gene.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="membrane" data-title="Membrane model"></div>
+  <div class="lab" data-lab="cftr3d" data-kind="mol3d" data-title="CFTR in 3D"><script type="application/json">
+  { "title": "CFTR with the three Kaftrio medicines",
+    "intro": "A real structure of F508del CFTR, worked out by cryo-electron microscopy, with ATP and the three medicines in Kaftrio bound to it. The membrane is not shown: imagine it as a band around the middle of the long helices. Drag to turn, scroll or pinch to zoom.",
+    "credit": "Structure 8EIQ (Fiedorczuk and Chen, 2022) from the Protein Data Bank.",
+    "structures": [ { "key": "cftr", "file": "pdb/8EIQ.cif.gz", "label": "F508del CFTR with Kaftrio (8EIQ)" } ],
+    "scenes": [
+      { "label": "The channel", "structure": "cftr", "event": "cftr:whole",
+        "reps": [ { "type": "cartoon", "sele": "protein", "color": "residueindex" } ],
+        "text": "One long chain, coloured from blue (the start) to red (the end). The bundle of long helices crosses the membrane and forms the channel; the two rounded domains at the other end sit inside the cell. Chloride ions flow through the middle of the helix bundle when the channel opens." },
+      { "label": "ATP", "structure": "cftr", "event": "cftr:atp", "focus": "ATP",
+        "reps": [ { "type": "cartoon", "sele": "protein", "color": "#c7d3e0", "opacity": 0.6 }, { "type": "spacefill", "sele": "ATP or MG", "color": "element" }, { "type": "spacefill", "sele": "551", "color": "#c8102e" }, { "type": "label", "sele": "551 and .CA", "labelType": "res", "color": "#13223b", "zOffset": 4, "labelSize": 3 } ],
+        "text": "Two ATP molecules (atoms coloured by element) bound where the two domains inside the cell meet. ATP binding brings the domains together, which opens the gate of the channel. Glycine 551 (red, G551) lines one of the ATP sites: the G551D variant puts a bulkier, charged aspartic acid there, and the channel hardly ever opens." },
+      { "label": "The F508 gap", "structure": "cftr", "event": "cftr:gap", "focus": "500-515",
+        "reps": [ { "type": "cartoon", "sele": "protein", "color": "#c7d3e0" }, { "type": "spacefill", "sele": "(507 or 509) and sidechainAttached", "color": "#c8102e" }, { "type": "label", "sele": "(507 or 509) and .CA", "labelType": "res", "color": "#13223b", "zOffset": 4, "labelSize": 3 } ],
+        "text": "Isoleucine 507 and glycine 509 (red). In normal CFTR, phenylalanine 508 sits between them, on the surface of the first domain inside the cell, where it touches the part of the protein in the membrane. In this protein it is missing." },
+      { "label": "The three medicines", "structure": "cftr", "event": "cftr:drugs", "focus": "WJX or CV6 or VX7",
+        "reps": [ { "type": "cartoon", "sele": "protein", "color": "#c7d3e0", "opacity": 0.5 }, { "type": "spacefill", "sele": "WJX", "color": "#e08a00" }, { "type": "spacefill", "sele": "CV6", "color": "#6b46c1" }, { "type": "spacefill", "sele": "VX7", "color": "#17803a" } ],
+        "text": "Elexacaftor (orange) and tezacaftor (purple), the correctors, and ivacaftor (green), the potentiator. All three bind in the part of the protein that lies in the membrane, each at a different site: the correctors stabilise the protein as it folds, and ivacaftor helps the channel open." }
+    ] }
+  </script></div>
+  <div class="lab" data-lab="funnel" data-title="Screening"><script type="application/json">
+  { "title": "Screening 100,000 newborn babies for cystic fibrosis",
+    "intro": "A model of two-step screening. Change how good each test is and see how many babies get a positive result, and how many of those really have cystic fibrosis.",
+    "who": "babies", "condition": "cystic fibrosis", "n": 100000, "prev": 2500,
+    "stages": [
+      { "name": "Blood test (IRT)", "sens": 96, "fpr": 1, "note": "Measures a protein that is raised in most babies with cystic fibrosis." },
+      { "name": "DNA test", "sens": 92, "fpr": 2, "note": "Looks for the commonest CFTR variants, only in babies with a high IRT." } ],
+    "footnote": "The numbers in this model are rounded and illustrative: they show how the maths works, not the exact performance of the UK programme." }
+  </script></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "A transformative medicine, at a price",
+    "scenario": "<p>A new medicine transforms the lives of 500 people with a rare lung condition: fewer infections, more time at school and work, and probably a longer life. It costs £120,000 per patient per year, and works out at about three times NICE's usual limit per QALY.</p><p>The same money could pay for a treatment that would help 30,000 people with a common condition a little each.</p>",
+    "question": "Should the NHS pay for the new medicine at this price?",
+    "choices": ["Yes: we cannot abandon these 500 people", "No: the money would do more good elsewhere", "Only if the company lowers its price"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "QALYs are a utilitarian tool: they aim to do the most good with a limited budget. On this view, paying three times the usual price means more health lost elsewhere, for people who are just as real even if we never see them. But a utilitarian might also count the long-term good of encouraging companies to develop medicines for rare conditions." },
+      { "theory": "principles", "text": "Justice can be read two ways: treating every QALY the same, whoever gains it, or giving extra help to people who are worst off through no fault of their own. Beneficence pulls towards the identifiable patients in front of us; the 'rule of rescue' describes how strongly we feel we must save someone we can see." },
+      { "theory": "virtue", "text": "What would a wise and fair health service do? Perhaps it would neither refuse outright nor pay any price, but negotiate hard and openly, so that patients are not left without a medicine and the company is not rewarded for setting a price that hurts everyone else." }
+    ],
+    "after": "This scenario is made up, but it is close to real decisions that NICE has made, including about Kaftrio." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"clinical-lecturer"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/membrane.js"></script>
+<script src="../assets/js/labs/mol3d.js"></script>
+<script src="../assets/js/labs/funnel.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

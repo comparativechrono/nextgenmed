@@ -59,5 +59,11 @@ window.LP.videos = {
     brief: 'A genetic counsellor explains what happens in a genetic clinic appointment, drawing a family tree on a whiteboard as they talk.' },
   'm06-career': { who: 'genetic-counsellor', minutes: 3, youtube: '', file: '',
     title: 'Becoming a genetic counsellor',
-    brief: 'A genetic counsellor describes their route (degree, caring experience, master\'s or Scientist Training Programme), the skills the job needs, and a case that stayed with them (anonymised).' }
+    brief: 'A genetic counsellor describes their route (degree, caring experience, master\'s or Scientist Training Programme), the skills the job needs, and a case that stayed with them (anonymised).' },
+  'm07-guide': { who: 'clinical-lecturer', minutes: 2, youtube: '', file: '',
+    title: 'Meet the clinical lecturer',
+    brief: 'A day split between a hospital ward and a university lab: what a clinical lecturer does, and how questions from patients become research projects.' },
+  'm07-career': { who: 'clinical-lecturer', minutes: 3, youtube: '', file: '',
+    title: 'Doctor and scientist',
+    brief: 'The academic route through medicine: medical school, foundation years, an academic clinical fellowship, a PhD and a clinical lectureship, with advice for students who like both people and puzzles.' }
 };
