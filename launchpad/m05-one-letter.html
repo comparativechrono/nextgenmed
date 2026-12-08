@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one letter changes. Launchpad module 5</title>
+<meta name="description" content="Launchpad module 5, with the clinical scientist: transcription and translation, the kinds of gene mutation, sickle cell haemoglobin in 3D, and how laboratories decide whether a variant causes disease.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m05-one-letter">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="express" data-time="7">
+  <h2>A result to interpret</h2>
+  <div class="guide" data-who="clinical-scientist">
+    <p>Hello, I'm a clinical scientist in an NHS genomic laboratory. Every day I read the results of DNA tests and decide what they mean for a patient. This morning a baby's heel-prick screening test showed an unusual haemoglobin, and the family's DNA has come to us.</p>
+    <p>We have found a single changed letter in the gene for beta-globin, one of the proteins that make up haemoglobin. My job is to explain what that change does, and how sure we are. That is what you will do in this module.</p>
+  </div>
+  <div class="video" data-video="m05-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>describe how a gene is transcribed and translated, using the genetic code;</li>
+    <li>predict the effect of substitutions, insertions and deletions on a protein;</li>
+    <li>explain how one changed amino acid makes sickle cell haemoglobin stick together;</li>
+    <li>weigh evidence about a variant, and see how probability turns into points;</li>
+    <li>discuss whether, and how, to tell people about results that are uncertain.</li>
+  </ul>
+  <div class="q" data-q="m5-warm">
+    <p class="q-text">Which molecule carries a copy of a gene's instructions from the nucleus to a ribosome?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: messenger RNA, made by transcription in the nucleus.">mRNA</li>
+      <li data-why="tRNA brings amino acids to the ribosome; it does not carry the gene's message.">tRNA</li>
+      <li data-why="The DNA stays in the nucleus. That is why a copy is needed.">DNA</li>
+      <li data-why="ATP supplies energy; it does not carry information.">ATP</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="express" data-lab="express" data-time="16">
+  <h2>From gene to protein</h2>
+  <p>A gene is a sequence of DNA bases that codes for a polypeptide. Using it takes two steps.</p>
+  <h3>Transcription</h3>
+  <p>In the nucleus, the enzyme <dfn data-def="The enzyme that joins RNA nucleotides together, using one strand of DNA as a template.">RNA polymerase</dfn> separates the two DNA strands at the gene. Free RNA nucleotides pair with the bases of the <dfn data-def="The DNA strand that is read during transcription. The mRNA is complementary to it.">template strand</dfn>, and RNA polymerase joins them into a strand of messenger RNA. RNA has uracil (U) where DNA has thymine (T), so the mRNA has the same sequence as the other DNA strand, the coding strand, with U in place of T.</p>
+  <p>In eukaryotes the first copy, pre-mRNA, also contains <dfn data-def="Sections of a gene that are copied into pre-mRNA but cut out before translation.">introns</dfn>, which are cut out by <dfn data-def="Removing the introns from pre-mRNA and joining the exons together.">splicing</dfn>. The beta-globin gene is 1,608 bases long, but its mRNA is only 628: three exons joined together after two introns have been removed.</p>
+  <h3>Translation</h3>
+  <p>At a ribosome, the mRNA is read three bases at a time. Each three-base <dfn data-def="Three bases of mRNA that code for one amino acid, or for stop.">codon</dfn> pairs with the <dfn data-def="Three bases on a tRNA molecule that pair with a codon on the mRNA.">anticodon</dfn> of a tRNA molecule carrying a particular amino acid. The ribosome joins each new amino acid to the chain with a peptide bond, then moves on one codon. Reading starts at the start codon AUG and ends at a stop codon.</p>
+  <button class="try" type="button" data-open-lab="express">Watch it happen</button>
+  <div class="activity">
+    <p class="act-t">Make the first ten amino acids of beta-globin</p>
+    <ol class="steps">
+      <li data-task="m5-tx" data-auto="express:transcribed">Transcribe the gene. Watch which strand RNA polymerase reads.</li>
+      <li data-task="m5-tl" data-auto="express:translated">Translate the mRNA. Follow each codon in the table.</li>
+    </ol>
+  </div>
+  <div class="note cs">
+    <p class="note-t">The genetic code is a dictionary</p>
+    <p>In a program, the genetic code is a dictionary (a hash table) with 64 keys, one for each codon: <code>code = {"AUG": "Met", "GUG": "Val", ...}</code>. Translating is a loop that takes three letters at a time and looks each one up. You wrote a similar loop in module 4.</p>
+  </div>
+  <p>The code has three features you need to know. It is <strong>degenerate</strong>: most amino acids have more than one codon. It is <strong>non-overlapping</strong>: each base is part of only one codon. And it is <strong>universal</strong>: the same codons code for the same amino acids in almost every living thing, which is why a human gene can be read by a bacterium.</p>
+  <div class="q" data-q="m5-triplet">
+    <p class="q-text">There are 20 amino acids. Why must a codon be at least three bases long?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. With 4 bases, pairs give only 4² = 16 combinations, too few for 20 amino acids. Triplets give 4³ = 64, more than enough, which is why the code is degenerate.">Two bases give only 4 × 4 = 16 combinations, fewer than 20</li>
+      <li data-why="The number of bases in DNA is not the reason. Count the combinations.">Because DNA has three kinds of bond</li>
+      <li data-why="Codons do not need to match the number of amino acids exactly; they need at least as many combinations.">Because 3 × 20 = 60 is close to 64</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-mrna" data-accept="^5?'?-? ?AUG ?GUG ?CAU ?-? ?3?'?$" data-placeholder="The mRNA, 5′ to 3′">
+    <p class="q-text">A template strand reads 3′ TAC CAC GTA 5′. Write the mRNA made from it, 5′ to 3′.</p>
+    <p class="q-hint">Pair each template base: A with U, T with A, C with G and G with C.</p>
+    <div class="q-model">AUG GUG CAU: methionine, valine, histidine, the first three amino acids of beta-globin.</div>
+  </div>
+  <div class="q" data-q="m5-codons" data-type="num" data-answer="61" data-tol="0">
+    <p class="q-text">Of the 64 codons, how many code for an amino acid?</p>
+    <div class="q-model">61. The other three (UAA, UAG and UGA) are stop codons.</div>
+  </div>
+</section>
+
+<section class="chapter" id="mutation" data-lab="mutation" data-time="18">
+  <h2>Spot the mutation</h2>
+  <p>A <dfn data-def="A change in the base sequence of DNA.">gene mutation</dfn> is a change in the base sequence. In the laboratory we usually call a difference from the reference sequence a <dfn data-def="Any difference from the reference sequence, harmful or not.">variant</dfn>, because most are harmless. The main kinds are:</p>
+  <ul>
+    <li><strong>substitution</strong>: one base replaced by another;</li>
+    <li><strong>deletion</strong> or <strong>insertion</strong> (addition): bases lost or added;</li>
+    <li><strong>duplication</strong>, <strong>inversion</strong> and <strong>translocation</strong>: longer stretches copied, reversed, or moved.</li>
+  </ul>
+  <p>Because the code is degenerate, a substitution may not change the amino acid at all (a <strong>silent</strong> change). It may change one amino acid (<strong>missense</strong>), or turn a codon into a stop codon (<strong>nonsense</strong>). Inserting or deleting a number of bases that is not a multiple of three causes a <strong>frameshift</strong>: every codon after it is read wrongly.</p>
+  <h3>How laboratories name a variant</h3>
+  <p>Reports use a standard notation, called HGVS. The sickle cell variant is written <code>c.20A&gt;T</code>: in the <b>c</b>oding sequence, counting the A of the start codon as 1, base 20 changes from A to T. Its effect on the protein is <code>p.Glu7Val</code>: amino acid 7 changes from glutamic acid to valine. Older books call it Glu6Val, because they do not count the first methionine, which is removed from the finished protein.</p>
+  <button class="try" type="button" data-open-lab="mutation">Open the beta-globin gene</button>
+  <div class="activity">
+    <p class="act-t">Make one of each kind of change</p>
+    <ol class="steps">
+      <li data-task="m5-silent" data-auto="mut:silent">A silent change. (Which position in a codon is the safest to change?)</li>
+      <li data-task="m5-missense" data-auto="mut:missense">A missense change.</li>
+      <li data-task="m5-nonsense" data-auto="mut:nonsense">A nonsense change.</li>
+      <li data-task="m5-fs" data-auto="mut:frameshift">A frameshift. How many wrong amino acids are added before a stop codon appears?</li>
+      <li data-task="m5-real" data-auto="mut:sickle|mut:hbc|mut:thal-ns|mut:thal-fs">Try the real variants. Sickle cell and haemoglobin C change the same codon: how?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m5-silent-q">
+    <p class="q-text">Codon 7 of beta-globin is GAG (glutamic acid). Which change would be silent?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: GAA also codes for glutamic acid. Changes to the third base are often silent.">GAG to GAA</li>
+      <li data-why="GTG codes for valine: that is the sickle cell variant, a missense change.">GAG to GTG</li>
+      <li data-why="TAG is a stop codon: a nonsense change.">GAG to TAG</li>
+      <li data-why="AAG codes for lysine: that is haemoglobin C, a missense change.">GAG to AAG</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-fs-q">
+    <p class="q-text">Why does deleting one base usually do more damage than substituting one?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. A substitution affects one codon; a deletion of one base changes every codon after it, and usually creates an early stop codon.">It shifts the reading frame, changing every codon after it</li>
+      <li data-why="Substitutions and deletions are both changes of one base; the difference is in how the code is read.">Deleted bases cannot be repaired</li>
+      <li data-why="A deletion is still read; it is read wrongly.">The ribosome cannot read past a deletion</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-inframe" data-type="num" data-answer="1" data-tol="0">
+    <p class="q-text">A deletion of three bases, exactly one codon, removes how many amino acids from the protein?</p>
+    <div class="q-model">One. The reading frame is kept, so the rest of the protein is read correctly. The commonest cause of cystic fibrosis, which you will meet in module 7, is a deletion like this.</div>
+  </div>
+  <div class="q" data-q="m5-hgvs">
+    <p class="q-text">A report says <code>c.118C&gt;T, p.Gln40Ter</code>. What does it mean?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Base 118 of the coding sequence changes from C to T, so codon 40 (CAG, glutamine) becomes TAG, a stop codon ('Ter', short for termination).">Base 118 changes from C to T, turning codon 40 from glutamine into a stop codon</li>
+      <li data-why="The 118 counts bases in the coding sequence, not amino acids.">Amino acid 118 changes from cysteine to threonine</li>
+      <li data-why="'Ter' means a stop codon (termination), not an amino acid.">Codon 40 changes from glutamine to the amino acid Ter</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="protein" data-lab="hb3d" data-time="15">
+  <h2>Proteins in 3D</h2>
+  <p>A protein's <strong>primary structure</strong> is its sequence of amino acids, joined by peptide bonds. Parts of the chain coil into α-helices or fold into β-pleated sheets, held by hydrogen bonds between the backbone groups: its <strong>secondary structure</strong>. The whole chain then folds into a precise 3D shape, its <strong>tertiary structure</strong>, held by bonds between the R groups: hydrogen bonds, ionic bonds, disulfide bridges, and hydrophobic interactions that bury nonpolar R groups inside, away from water.</p>
+  <p>Haemoglobin has a <strong>quaternary structure</strong>: four polypeptide chains, two α and two β, each holding a haem group whose iron ion binds oxygen.</p>
+  <div class="note chem">
+    <p class="note-t">Chemistry: amino acids</p>
+    <p>Every amino acid has an amine group, a carboxylic acid group and an R group on the same carbon, so all of them except glycine are chiral. Glutamic acid has a second carboxylic acid group in its R group, which is ionised in the body (–COO<sup>−</sup>), so it is charged and attracts water. Valine's R group is a small hydrocarbon branch: nonpolar, and repelled by water.</p>
+  </div>
+  <button class="try" type="button" data-open-lab="hb3d">Explore haemoglobin</button>
+  <div class="activity">
+    <p class="act-t">Find the sickle cell change</p>
+    <ol class="steps">
+      <li data-task="m5-hb1" data-auto="hb:whole">Look at the four chains and their haem groups.</li>
+      <li data-task="m5-hb2" data-auto="hb:glu">Find glutamic acid 6 on the β chains. Is it inside the protein or on the surface?</li>
+      <li data-task="m5-hb3" data-auto="hb:sickle">See how valine 6 sticks to a second molecule in sickle haemoglobin.</li>
+      <li data-task="m5-hb4" data-auto="hb:surface" data-optional>If you have time: colour the surface by the kind of R group.</li>
+    </ol>
+  </div>
+  <p>In normal haemoglobin, glutamic acid 6 sits on the surface of each β chain, in contact with water. In sickle haemoglobin (HbS) it is valine. When HbS has given up its oxygen, that valine fits into a water-repelling pocket, lined by phenylalanine 85 and leucine 88, on a β chain of another haemoglobin molecule. The molecules stick together in long fibres, which stretch red blood cells into a rigid sickle shape. Sickled cells block small blood vessels, causing severe pain, and are broken down quickly, causing anaemia.</p>
+  <div class="video" data-video="m05-sickle"></div>
+  <div class="q" data-q="m5-quat">
+    <p class="q-text">Which level of structure describes the way haemoglobin's four chains fit together?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: quaternary structure is the arrangement of more than one polypeptide chain.">Quaternary</li>
+      <li data-why="Tertiary structure is the folding of one chain.">Tertiary</li>
+      <li data-why="Secondary structure is the α-helices and β-sheets within a chain.">Secondary</li>
+      <li data-why="Primary structure is the sequence of amino acids.">Primary</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-bonds" data-type="multi">
+    <p class="q-text">Which of these help to hold a protein's tertiary structure? Choose all that apply.</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: between polar R groups.">Hydrogen bonds</li>
+      <li data-correct data-why="Yes: between oppositely charged R groups, such as glutamic acid and lysine.">Ionic bonds</li>
+      <li data-correct data-why="Yes: covalent bonds between the sulfur atoms of two cysteines.">Disulfide bridges</li>
+      <li data-correct data-why="Yes: nonpolar R groups cluster together inside the protein, away from water.">Hydrophobic interactions</li>
+      <li data-why="Peptide bonds join the amino acids into a chain: that is the primary structure.">Peptide bonds</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-why-sticky">
+    <p class="q-text">Why does replacing glutamic acid with valine make haemoglobin molecules stick together?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. A charged R group on the surface is surrounded by water; a nonpolar one is not, and it packs against a nonpolar pocket on another molecule.">Valine's nonpolar R group on the surface fits into a nonpolar pocket on another molecule</li>
+      <li data-why="Valine has no sulfur; disulfide bridges form between cysteines.">Valine forms disulfide bridges with other molecules</li>
+      <li data-why="The haem groups are unchanged: the change is in the protein chain.">The haem group loses its iron</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-explain" data-type="text">
+    <p class="q-text">Explain, step by step, how one changed base causes sickle-shaped red blood cells.</p>
+    <div class="q-model">The base change (A to T at c.20) changes codon 7 of the mRNA from GAG to GUG. The tRNA that pairs with GUG brings valine instead of glutamic acid. Valine is nonpolar, so when the haemoglobin has given up its oxygen, the valine on its surface sticks into a nonpolar pocket on another haemoglobin molecule. Many molecules join into long fibres, which distort the red blood cell into a sickle shape.</div>
+  </div>
+</section>
+
+<section class="chapter" id="evidence" data-lab="classify" data-time="18">
+  <h2>Does this variant cause disease?</h2>
+  <p>The sickle cell variant was described decades ago. Most of the variants I see are not like that: many have never been seen before, and every person carries millions of variants, almost all of them harmless. So for each one we gather evidence and weigh it, following guidelines first published in 2015 by American genetics societies and adapted for UK laboratories by the Association for Clinical Genomic Science (ACGS). We look at questions such as:</p>
+  <ul>
+    <li>How common is it in large databases of people's genomes? A variant carried by one person in ten cannot cause a rare condition.</li>
+    <li>What kind of change is it? A stop codon early in the gene usually means no working protein.</li>
+    <li>Is it new in the child, absent from both parents?</li>
+    <li>Do laboratory experiments show the protein failing?</li>
+    <li>What do computer predictions say? (Useful, but weak evidence on their own.)</li>
+  </ul>
+  <p>Each piece of evidence has a strength (supporting, moderate, strong or very strong) and the strengths are added up as points. The total puts the variant in one of five classes: <strong>pathogenic</strong> (10 points or more), <strong>likely pathogenic</strong> (6 to 9), <strong>uncertain significance</strong> (0 to 5), <strong>likely benign</strong> (−1 to −5) or <strong>benign</strong> (−6 or less).</p>
+  <button class="try" type="button" data-open-lab="classify">Weigh the evidence</button>
+  <div class="activity">
+    <p class="act-t">Classify three variants</p>
+    <p><b>Variant A.</b> A child has a severe developmental condition. In a gene where losing one working copy is known to cause it, the child has a frameshift (PVS1). Neither parent has it (PS2), and it is not in any population database (PM2).</p>
+    <p><b>Variant B.</b> A missense change in a gene that fits the patient's features very well (PP4). It is not in any population database (PM2), and computer programs predict that it is damaging (PP3).</p>
+    <p><b>Variant C.</b> A missense change predicted to have no effect (BP4), found in several healthy adults who would certainly have the condition by now if it were harmful (BS2).</p>
+    <ol class="steps">
+      <li data-task="m5-cA" data-auto="classify:p">Classify variant A.</li>
+      <li data-task="m5-cB" data-auto="classify:vus">Classify variant B.</li>
+      <li data-task="m5-cC" data-auto="classify:lb">Classify variant C.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m5-vB">
+    <p class="q-text">What class is variant B?</p>
+    <ul class="opts" data-keep-order>
+      <li data-why="Too few points: B has 2 + 1 + 1 = 4.">Pathogenic</li>
+      <li data-why="Likely pathogenic needs 6 points; B has 4.">Likely pathogenic</li>
+      <li data-correct data-why="Yes. 4 points is uncertain: the evidence points towards harm, but not strongly enough to use in the patient's care.">Uncertain significance</li>
+      <li data-why="All of B's evidence points towards harm.">Likely benign</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-vB2">
+    <p class="q-text">A year later, new evidence about variant B arrives. In the family, it is passed down together with the condition (PP1, supporting), and a laboratory test shows that the protein does not work (PS3, strong). What is B now?</p>
+    <ul class="opts" data-keep-order>
+      <li data-why="Count again: 4 + 1 + 4.">Still uncertain</li>
+      <li data-correct data-why="Yes: 4 + 1 + 4 = 9 points, likely pathogenic. The variant has been reclassified, and the laboratory should let the patient's doctor know.">Likely pathogenic</li>
+      <li data-why="Pathogenic needs 10 points; B now has 9.">Pathogenic</li>
+    </ul>
+  </div>
+  <div class="note maths">
+    <p class="note-t">Maths: why points work</p>
+    <p>Behind the points is Bayes' theorem. Each piece of evidence multiplies the odds that the variant causes the condition by a fixed amount: about 2.08 for supporting evidence, 4.33 for moderate, 18.7 for strong and 350 for very strong. Each of these is the square of the one before, so a moderate is worth two supportings, a strong four, and a very strong eight. Multiplying odds is the same as adding their logarithms: the points are logarithms in disguise.</p>
+  </div>
+  <div class="q" data-q="m5-odds" data-type="num" data-answer="18.7" data-tolpct="3">
+    <p class="q-text">Moderate evidence multiplies the odds by 4.33. By how much do two independent pieces of moderate evidence multiply the odds?</p>
+    <div class="q-model">4.33 × 4.33 ≈ 18.7: the same as one piece of strong evidence. In points, 2 + 2 = 4.</div>
+  </div>
+  <div class="q" data-q="m5-log" data-type="num" data-answer="8" data-tolpct="2">
+    <p class="q-text">If one point multiplies the odds by 350<sup>1/8</sup>, how many points multiply them by 350?</p>
+    <div class="q-model">8, because (350<sup>1/8</sup>)<sup>8</sup> = 350. That is why very strong evidence is worth 8 points.</div>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="14">
+  <h2>Ethics lab: telling people what we do not know</h2>
+  <p>Many of the variants found by genome tests turn out to be of uncertain significance. A VUS cannot be used to make decisions about care, but it might be reclassified one day. Some families find an uncertain result reassuring, others find it frightening, and some misunderstand it as a diagnosis.</p>
+  <p>Philosophers have argued for centuries about whether it is ever right to lie, or to leave out the truth, to protect someone. Kant argued that lying is always wrong, even to a murderer who asks where your friend is hiding. Utilitarians judge a lie by its consequences. Doctors today put great weight on honesty, but also on how and when difficult information is shared.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m5-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m5-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m5-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m5-eth-text" data-type="text">
+    <p class="q-text">Is it ever right to leave an uncertain result out of a report? Give an argument on each side, and say which you find stronger.</p>
+    <div class="q-model">For leaving it out: a VUS cannot guide care, and it may cause worry or be mistaken for a diagnosis (a consequentialist argument). For including it: the family has a right to know what was found about their own genome, and leaving things out can damage trust, as Kant would stress; it also allows the laboratory to contact them if it is reclassified. Many people conclude that the information should be shared, but with careful explanation and support.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the clinical scientist</h2>
+  <div class="guide" data-who="clinical-scientist"><p>What I love about this job is that every report is a small piece of detective work, and at the end of it is a family who needs an answer. I never stop learning: there are new genes, new evidence and new tests every year.</p></div>
+  <p>Clinical scientists in genomics work in the NHS's genomic laboratory hubs, where they analyse DNA, interpret variants, write reports and advise doctors. The main route in is the NHS Scientist Training Programme: three years of paid training, after a degree in a science such as biology, genetics or biomedical science, including a master's degree and leading to registration with the Health and Care Professions Council. Experienced clinical scientists can go on to train as consultant clinical scientists.</p>
+  <div class="video" data-video="m05-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m5-final-1">
+    <p class="q-text">Which statement about the genetic code is true?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: degenerate means more than one codon can code for the same amino acid.">It is degenerate: most amino acids have more than one codon</li>
+      <li data-why="Each base belongs to only one codon: the code is non-overlapping.">Each base is read as part of three codons</li>
+      <li data-why="The code is almost universal: a human gene can be read in a bacterium.">Different organisms use completely different codes</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-final-2">
+    <p class="q-text">Sickle cell haemoglobin and haemoglobin C both change amino acid 7 of beta-globin. What kind of mutation is each?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right: GAG to GTG (valine) and GAG to AAG (lysine), each a substitution that changes one amino acid.">Missense substitutions</li>
+      <li data-why="No bases are lost or added, so the frame is kept.">Frameshifts</li>
+      <li data-why="Neither creates a stop codon.">Nonsense substitutions</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-final-3">
+    <p class="q-text">A laboratory finds a variant of uncertain significance in a patient. What should happen?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. A VUS should not be used to make decisions about care, but it may be reclassified as evidence builds up.">It is not used to make decisions about care, and it can be reviewed as more evidence appears</li>
+      <li data-why="A VUS is not a diagnosis.">The patient is told they have the condition</li>
+      <li data-why="Uncertain is not the same as harmless: it may be reclassified either way.">The variant is treated as harmless and forgotten</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m5-final-4" data-type="text">
+    <p class="q-text">A friend says: "A mutation is always harmful." Use what you have learned in this module to explain why that is wrong.</p>
+    <div class="q-model">Many mutations are silent because the genetic code is degenerate, and many missense changes swap one amino acid for a similar one in a part of the protein where it does not matter. Every person carries thousands of variants, and most are harmless; that is why laboratories weigh the evidence before calling one pathogenic. Even the sickle cell variant protects carriers against severe malaria, which is why it is common where malaria is.</div>
+  </div>
+  <p>Next, in module 6, the genetic counsellor explains how variants are passed down in families, and what the chances are for the next child.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="express" data-title="Gene to protein"></div>
+  <div class="lab" data-lab="mutation" data-title="Mutations"></div>
+  <div class="lab" data-lab="hb3d" data-kind="mol3d" data-title="Haemoglobin in 3D"><script type="application/json">
+  { "title": "Haemoglobin and sickle haemoglobin",
+    "intro": "Two real structures from the Protein Data Bank: normal haemoglobin without oxygen, and sickle haemoglobin, crystallised as pairs of molecules stuck together. Drag to turn, scroll or pinch to zoom.",
+    "credit": "Structures 4HHB (Fermi and colleagues, 1984) and 2HBS (Harrington and colleagues, 1997) from the Protein Data Bank.",
+    "structures": [
+      { "key": "hb", "file": "pdb/4HHB.pdb.gz", "label": "Haemoglobin (4HHB)" },
+      { "key": "hbs", "file": "pdb/2HBS.pdb.gz", "label": "Sickle haemoglobin (2HBS)" } ],
+    "scenes": [
+      { "label": "Four chains", "structure": "hb", "event": "hb:whole",
+        "reps": [ { "type": "cartoon", "sele": "protein", "color": "chainname" }, { "type": "ball+stick", "sele": "HEM", "color": "element" } ],
+        "text": "Four polypeptide chains, each a different colour: two α chains and two β chains, each mostly α-helix. Each holds a haem group (drawn as sticks), with an iron ion at its centre where oxygen binds." },
+      { "label": "Glutamic acid 6", "structure": "hb", "event": "hb:glu", "focus": "6:B",
+        "reps": [ { "type": "cartoon", "sele": "protein", "color": "#c7d3e0" }, { "type": "spacefill", "sele": "(6:B or 6:D) and sidechainAttached", "color": "#c8102e" }, { "type": "label", "sele": "(6:B or 6:D) and .CA", "labelType": "res", "color": "#13223b", "zOffset": 3, "labelSize": 3 } ],
+        "text": "Glutamic acid 6 (red, labelled E6) on each β chain. It sticks out from the surface into the surrounding water, where its charged R group is comfortable." },
+      { "label": "Sickle haemoglobin", "structure": "hbs", "event": "hb:sickle", "focus": "1-14:H or 78-98:B",
+        "reps": [ { "type": "cartoon", "sele": ":A or :B or :C or :D", "color": "#9fb8d6" }, { "type": "cartoon", "sele": ":E or :F or :G or :H", "color": "#f2c48d" },
+          { "type": "spacefill", "sele": "6:H and sidechainAttached", "color": "#e08a00" }, { "type": "spacefill", "sele": "(85:B or 88:B) and sidechainAttached", "color": "#1f5fd1" },
+          { "type": "label", "sele": "(6:H or 85:B or 88:B) and .CA", "labelType": "res", "color": "#13223b", "zOffset": 4, "labelSize": 3 } ],
+        "text": "Two molecules of sickle haemoglobin (blue and sand). Valine 6 of one β chain (orange, V6) fits into a pocket on a β chain of the other molecule, lined by phenylalanine 85 and leucine 88 (blue, F85 and L88). All three have nonpolar R groups. Repeated millions of times, contacts like this build long fibres." },
+      { "label": "Kinds of R group", "structure": "hb", "event": "hb:surface",
+        "reps": [ { "type": "surface", "sele": "protein", "color": "aaclass", "opacity": 0.95 } ],
+        "text": "The surface of haemoglobin coloured by R group: nonpolar orange, polar green, acidic red and basic blue. Most of the surface is polar or charged, facing the water; most nonpolar R groups are buried inside." }
+    ] }
+  </script></div>
+  <div class="lab" data-lab="classify" data-title="Evidence"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "An uncertain result",
+    "scenario": "<p>Five-year-old Sam has a heart condition. Genome testing finds a variant of uncertain significance in a gene linked to heart muscle disease. It might explain Sam's condition, or it might be harmless.</p><p>Sam's parents are anxious. They ask the doctor: <i>Is this the cause? Will our other children have it?</i></p>",
+    "question": "What should the doctor tell them?",
+    "choices": ["Tell them about the variant and explain that no one knows yet", "Leave it out until there is more evidence", "Say it is probably harmless, so they do not worry"],
+    "lenses": [
+      { "theory": "utilitarian", "text": "Weigh the consequences. Telling them may cause worry, and may lead to tests for the other children that cannot give a clear answer. Not telling them avoids that, but if the variant is later found to be harmful, the family may have lost precious time, and their trust in doctors. A rule-utilitarian might add that a health service where results are hidden would be worse for everyone." },
+      { "theory": "kant", "text": "Saying it is probably harmless, when no one knows, is a lie: Kant held that lying is always wrong, because a world where everyone lied when it suited them would make trust impossible. Leaving it out is not quite a lie, but it treats the parents as people to be managed rather than as rational adults who can handle the truth about their own child." },
+      { "theory": "virtue", "text": "What would an honest and compassionate doctor do? Honesty means not pretending to know. Compassion means thinking about how and when to explain, offering support and a genetic counsellor, and promising to tell them if the variant is reclassified. Practical wisdom is finding the way to do both." }
+    ],
+    "after": "Sam's story is made up. Laboratories follow guidelines on when to report a VUS, and families are usually offered the chance to talk results through with a genetic counsellor." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"clinical-scientist"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/express.js"></script>
+<script src="../assets/js/labs/mutation.js"></script>
+<script src="../assets/js/labs/mol3d.js"></script>
+<script src="../assets/js/labs/classify.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

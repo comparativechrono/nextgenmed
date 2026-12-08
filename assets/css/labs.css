@@ -88,3 +88,93 @@ ol.route li:last-child { border-left-color: transparent; }
 .fastq .seq b { font-weight: 700; }
 .fq-q { background: transparent; border: 0; color: #ffd24d; font: inherit; padding: 0; width: 1ch; cursor: pointer; letter-spacing: .06em; }
 .fq-q:hover, .fq-q:focus-visible { background: #2c3d5c; outline: none; }
+
+/* Module 4: search, alignment and evolution */
+.seq-in { font: 600 1rem/1.4 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; letter-spacing: .08em; text-transform: uppercase; width: 15ch; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: var(--r-s); background: #fff; color: var(--ink); }
+.search-box { max-height: 210px; overflow: auto; }
+.seq b.cur { background: var(--disc-soft); outline: 1px solid var(--disc); border-radius: 2px; }
+.lab h4 { margin: 1.1rem 0 .3rem; font-size: 1rem; }
+.idx-out pre, .aln-out pre, pre.aln { font: 500 .92rem/1.45 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r-s); padding: .6rem .75rem; overflow-x: auto; margin: .6rem 0; white-space: pre; }
+pre.small-aln { font-size: .78rem; }
+.dp-wrap { overflow-x: auto; margin: .6rem 0; }
+table.dp { border-collapse: collapse; font: 600 .9rem/1 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; }
+table.dp th, table.dp td { width: 2.3rem; height: 2.1rem; text-align: center; border: 1px solid var(--line); }
+table.dp th { background: var(--panel); font-weight: 700; }
+table.dp td { background: #fff; color: var(--ink); transition: background-color .2s; }
+table.dp td.now { background: var(--disc-soft); box-shadow: inset 0 0 0 2px var(--disc); }
+table.dp td.path { background: #ffe18a; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { table.dp td { transition: none; } }
+
+/* Module 5: gene expression, mutations and variant classification */
+svg text.mono { font-family: var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; }
+.codon-box { margin-top: .8rem; }
+.codon-box summary { cursor: pointer; font-weight: 700; }
+table.codon-table { border-collapse: collapse; margin: .6rem 0; font: 500 .82rem/1.35 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; }
+table.codon-table caption { caption-side: bottom; text-align: left; font: .8rem/1.4 var(--body); color: var(--ink-2); padding-top: .3rem; }
+table.codon-table th { background: var(--panel); padding: .2rem .45rem; font-weight: 800; }
+table.codon-table td { border: 1px solid var(--line); padding: .2rem .45rem; vertical-align: top; background: #fff; }
+table.codon-table td div { padding: 0 .2rem; border-radius: 3px; white-space: nowrap; }
+table.codon-table td div.stop b { color: var(--maths); }
+table.codon-table td div.start b { color: var(--chem); }
+table.codon-table td div.now { background: #ffe18a; }
+.codons { display: flex; flex-wrap: wrap; gap: 4px; max-height: 340px; overflow: auto; padding: .4rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-m); }
+.codon { display: flex; flex-direction: column; align-items: center; border-radius: 5px; padding: 2px 2px 1px; background: #fff; border: 1px solid var(--line); min-width: 44px; }
+.codon .bases { display: flex; }
+.codon button { all: unset; cursor: pointer; font: 700 .9rem/1.3 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; padding: 0 2px; border-radius: 3px; }
+.codon button:focus-visible { box-shadow: var(--focus); }
+.codon button.sel { background: var(--ink); color: #fff !important; }
+.codon button.chg { background: #ffe18a; }
+.codon .aa { font: 600 .72rem/1.2 var(--body); color: var(--ink-2); }
+.codon.diff { border-color: var(--maths); background: var(--maths-soft); }
+.codon.diff .aa { color: var(--maths); font-weight: 800; }
+.codon.stop { border-color: var(--ink); background: var(--ink); }
+.codon.stop .aa { color: #fff; }
+.codon.off { opacity: .35; }
+.codon.utr { border-style: dashed; }
+.mut-result { border-left: 5px solid var(--ink); background: var(--panel); border-radius: var(--r-s); padding: .6rem .8rem; margin: .6rem 0; }
+.mut-result.silent { border-color: var(--bio); } .mut-result.missense { border-color: var(--cs-bright); }
+.mut-result.nonsense, .mut-result.frameshift, .mut-result.startloss { border-color: var(--maths); }
+.mut-result .hgvs { font: 700 1rem/1.4 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; }
+.evidence-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+@media (max-width: 700px) { .evidence-cols { grid-template-columns: 1fr; } }
+.evidence-cols fieldset { border: 1px solid var(--line); border-radius: var(--r-m); padding: .5rem .7rem; margin: 0; background: #fff; }
+.evidence-cols legend { font-weight: 800; padding: 0 .3rem; }
+.ev { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: start; padding: .35rem 0; border-bottom: 1px dashed var(--line); font-size: .9rem; line-height: 1.35; cursor: pointer; }
+.ev:last-child { border-bottom: 0; }
+.ev input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--ink); }
+.ev code { font-size: .78rem; font-weight: 700; color: var(--ink-2); display: block; }
+.ev .pts { font: 800 .85rem/1.4 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; white-space: nowrap; }
+.ev .pts.p { color: var(--maths); } .ev .pts.b { color: var(--strand-b); }
+.verdict-big { font: 800 1.25rem/1.3 var(--display); margin: .2rem 0; }
+.codon button.base-A { color: var(--bio); } .codon button.base-C { color: var(--chem); } .codon button.base-G { color: var(--cs); } .codon button.base-T { color: var(--maths); }
+
+/* Module 6: inheritance, probability, chi-squared and populations */
+.punnett-wrap { overflow-x: auto; }
+table.punnett { border-collapse: separate; border-spacing: 4px; margin: .3rem 0 .6rem; }
+table.punnett th { font: 800 1rem/1 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; padding: .4rem .6rem; background: var(--panel); border-radius: 6px; }
+table.punnett td { min-width: 120px; padding: .5rem .6rem; border-radius: 8px; background: #fff; border: 2px solid var(--c, var(--line)); box-shadow: inset 5px 0 0 var(--c, var(--line)); }
+table.punnett td b { display: block; font: 800 1.05rem/1.3 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; }
+table.punnett td span { font-size: .85rem; color: var(--ink-2); }
+.kids { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; min-height: 1rem; }
+.kid { width: 22px; height: 22px; border: 2.5px solid var(--ink); background: #fff; position: relative; }
+.kid.f { border-radius: 50%; }
+.kid.affected { background: var(--ink); }
+.kid.carrier::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--ink); }
+.kid[class*="group-"] { background: var(--c); border-color: var(--c); }
+.tally-row { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr auto; gap: .6rem; align-items: center; font-size: .88rem; margin: .25rem 0; }
+.tally-bar { position: relative; height: 16px; background: var(--panel); border-radius: 4px; }
+.tally-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.tally-bar em { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.given-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 460px; margin: .5rem 0; }
+.given { border: 2px solid var(--line); border-radius: 8px; padding: .5rem; text-align: center; background: #fff; transition: opacity .3s; }
+.given b { display: block; font: 800 1.1rem/1.3 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; }
+.given span { font-size: .82rem; color: var(--ink-2); }
+.given.carrier { border-color: var(--cs-bright); } .given.affected { border-color: var(--maths); }
+.given.ruled-out { opacity: .25; text-decoration: line-through; }
+table.chi-table { border-collapse: collapse; margin: .4rem 0 .6rem; font-size: .9rem; }
+table.chi-table th, table.chi-table td { border: 1px solid var(--line); padding: .3rem .5rem; text-align: right; background: #fff; }
+table.chi-table th { background: var(--panel); text-align: left; }
+table.chi-table input { width: 5.5rem; font: inherit; padding: .2rem .3rem; border: 1px solid var(--line); border-radius: 4px; text-align: right; }
+table.chi-table tr.total td, table.chi-table tr.total th { font-weight: 800; background: var(--panel); }
+table.punnett td:empty { border: 0; box-shadow: none; background: transparent; min-width: 0; }
+table.punnett th[scope="row"] { width: 2.6rem; text-align: center; }

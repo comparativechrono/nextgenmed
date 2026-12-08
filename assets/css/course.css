@@ -170,7 +170,7 @@ details.spec .strand-dot { display: inline-block; width: .6rem; height: .6rem; b
 .lab .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin: .6rem 0; }
 .lab .controls label { font-weight: 600; font-size: .92rem; display: inline-flex; align-items: center; gap: .45rem; }
 .lab .controls input[type="range"] { width: 150px; accent-color: var(--ink); }
-.lab .readout { font: 600 .92rem/1.4 var(--mono); font-variation-settings: 'MONO' 1, 'CASL' 0; background: var(--panel); border-radius: var(--r-s); padding: .45rem .65rem; }
+.lab .readout { font: 500 .95rem/1.45 var(--body); font-variant-numeric: tabular-nums; background: var(--panel); border-radius: var(--r-s); padding: .45rem .65rem; }
 .lab .stage { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
 .lab .stage.dark { background: #0f1b31; border-color: #0f1b31; color: #e4ecf7; }
 .lab canvas.plot, .lab svg.plot { display: block; width: 100%; }

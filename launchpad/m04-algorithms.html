@@ -131,6 +131,10 @@ patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
     </ol>
   </div>
   <div class="video" data-video="m04-dp"></div>
+  <div class="q" data-q="m4-score" data-type="num" data-answer="2" data-tol="0">
+    <p class="q-text">With match +1, mismatch −1 and gap −1, what is the score of the best alignment of GATTACA and GCATGCA?</p>
+    <div class="q-model">2. One best alignment is G-ATTACA with GCA-TGCA: five matches (+5), one mismatch (−1) and two gaps (−2).</div>
+  </div>
   <div class="q" data-q="m4-cells" data-type="num" data-answer="64" data-tol="0">
     <p class="q-text">How many cells are in the grid for two sequences of 7 letters each, including the first row and column?</p>
     <div class="q-model">(7 + 1) × (7 + 1) = 64.</div>
@@ -174,7 +178,15 @@ patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
   </div>
   <div class="q" data-q="m4-tree" data-type="text">
     <p class="q-text">Look at your tree. Which animals group together, and does it match what you know about how these animals are classified?</p>
-    <div class="q-model">The primates (human, chimpanzee, gorilla, macaque) cluster together, and the mammals group apart from the chicken, the frog and the zebrafish, which branch off earlier. That matches the classification of these animals into primates, mammals and other vertebrates. A single protein does not always give exactly the right tree, so real studies use many genes.</div>
+    <div class="q-model">The four primates (human, chimpanzee, gorilla and macaque) cluster together, and all the mammals form one group, separate from the chicken, the frog and the zebrafish. That matches how these animals are classified. But look at the order: in this tree the chicken branches off before the frog, while fossils and studies of thousands of genes show that amphibians split from the line leading to birds and mammals first. One short protein does not always give exactly the right tree.</div>
+  </div>
+  <div class="q" data-q="m4-why-wrong">
+    <p class="q-text">Why can a tree built from one protein of 147 amino acids put some branches in the wrong order?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. With few differences to go on, a handful of changes that happened by chance, or the same change happening separately in two lineages, can pull the tree the wrong way. Using many genes swamps these chance effects.">There are only a few differences to go on, and the same change can happen separately in two lineages</li>
+      <li data-why="FastTree gives the same tree every time for the same alignment. The problem is how little information one protein holds.">FastTree picks a random tree each time</li>
+      <li data-why="Proteins do change over time: that is why the identities fall from 100% to under 50%.">Proteins do not change over time, so they hold no information</li>
+    </ul>
   </div>
 </section>
 

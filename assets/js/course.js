@@ -324,7 +324,7 @@
       box.classList.add('placeholder');
       box.append(h('div', { class: 'ph' }, h('img', { src: LP.avatar(who.id, 160), alt: '' }),
         h('div', null, h('h4', null, title), h('p', null, v.brief || box.dataset.brief || 'A short film for this chapter.'),
-          h('span', { class: 'soon' }, 'Video coming soon' + (v.minutes ? ' · about ' + v.minutes + ' min' : '')))));
+          h('span', { class: 'soon' }, 'Video coming soon' + (v.minutes ? ', about ' + v.minutes + ' minutes' : '')))));
     }
   }
 

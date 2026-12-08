@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Families, inheritance and risk. Launchpad module 6</title>
+<meta name="description" content="Launchpad module 6, with the genetic counsellor: patterns of inheritance, probability and risk, the chi-squared test, Hardy–Weinberg and genetic drift, and the right not to know.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/labs.css">
+</head>
+<body class="course" data-module="m06-families">
+<div class="app">
+<div class="main">
+<aside class="tut" aria-label="Reading and questions">
+
+<section class="chapter" id="mission" data-lab="cross" data-time="7">
+  <h2>A family history</h2>
+  <div class="guide" data-who="genetic-counsellor">
+    <p>Hi, I'm a genetic counsellor. I help families understand genetic conditions, what their test results mean, and what their choices are.</p>
+    <p>This afternoon I'm seeing Amira and Joe. Their son Sami, who is two, has cystic fibrosis. They would like another child, and they want to know the chances that a second baby would have it too. Joe's sister, who is expecting her first baby, has asked whether she might be a carrier. To answer them I need genetics, probability and statistics, and a lot of care.</p>
+  </div>
+  <div class="video" data-video="m06-guide"></div>
+  <h3>By the end of this module you will be able to</h3>
+  <ul>
+    <li>use genetic diagrams to predict recessive, dominant, sex-linked and codominant inheritance;</li>
+    <li>work out risks with tree diagrams, the binomial distribution and conditional probability;</li>
+    <li>use the chi-squared test to decide whether results fit an expected ratio;</li>
+    <li>use the Hardy–Weinberg equations, and explain genetic drift;</li>
+    <li>discuss the right to know, and not to know, your genetic future.</li>
+  </ul>
+  <div class="q" data-q="m6-warm">
+    <p class="q-text">Amira and Joe do not have cystic fibrosis, but their son does. What does that tell you?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Cystic fibrosis is recessive: Sami has two variant copies of the gene, one from each parent, so each parent must carry one variant copy and one working copy.">Each of them carries one copy of a variant that causes it</li>
+      <li data-why="If one parent had two variant copies, they would have cystic fibrosis themselves.">One of them must have two variant copies</li>
+      <li data-why="Genetic conditions can appear in a family for the first time when two carriers have children.">It cannot be genetic</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="patterns" data-lab="cross" data-time="20">
+  <h2>Patterns of inheritance</h2>
+  <p>A gene can come in different versions, called <dfn data-def="Different versions of the same gene.">alleles</dfn>. You have two copies of each gene on the autosomes (the chromosomes that are not X or Y), one from each parent. Your <dfn data-def="The alleles a person has, for example Aa.">genotype</dfn> is the pair of alleles you have; your <dfn data-def="The characteristics that result from the genotype and the environment.">phenotype</dfn> is what results. With two identical alleles you are <strong>homozygous</strong>; with two different ones, <strong>heterozygous</strong>.</p>
+  <ul>
+    <li>A <strong>recessive</strong> allele shows its effect only without a dominant allele. Cystic fibrosis is <strong>autosomal recessive</strong>: people with one variant copy are healthy <dfn data-def="A person with one copy of a recessive allele, who does not have the condition but can pass the allele on.">carriers</dfn>.</li>
+    <li>A <strong>dominant</strong> allele shows its effect even with one copy. Huntington's disease is <strong>autosomal dominant</strong>: each child of an affected parent has a 1 in 2 chance of inheriting it.</li>
+    <li>Genes on the X chromosome are <strong>sex-linked</strong>. Males have one X, so a single recessive allele on it shows its effect. Haemophilia A is <strong>X-linked recessive</strong>, and affects mostly males.</li>
+    <li>When both alleles are expressed in a heterozygote, they are <strong>codominant</strong>. The ABO blood group gene has three alleles: I<sup>A</sup> and I<sup>B</sup> are codominant, and both are dominant to I<sup>O</sup>.</li>
+  </ul>
+  <p>Families are drawn as <strong>pedigrees</strong>: squares for males, circles for females, filled shapes for people who are affected.</p>
+  <button class="try" type="button" data-open-lab="cross">Open the inheritance lab</button>
+  <div class="activity">
+    <p class="act-t">Predict, then test</p>
+    <ol class="steps">
+      <li data-task="m6-ar" data-auto="cross:square">Look at the Punnett square for two carriers of cystic fibrosis.</li>
+      <li data-task="m6-kids" data-auto="cross:children>=100">Give them 100 children (a thought experiment!). How close are the numbers to 1 : 2 : 1?</li>
+      <li data-task="m6-xr" data-auto="cross:xr">Try haemophilia: a carrier mother and an unaffected father. Who is affected?</li>
+      <li data-task="m6-abo" data-auto="cross:abo" data-optional>If you have time: can two parents with blood groups A and B have a child of group O?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-ar-q" data-type="num" data-answer="0.25" data-tol="0.001" data-placeholder="A probability, such as 1/2">
+    <p class="q-text">Amira and Joe are both carriers. What is the probability that their next child has cystic fibrosis?</p>
+    <div class="q-model">1/4 (0.25). Each parent passes on the variant with probability 1/2, independently, so the chance of both is 1/2 × 1/2 = 1/4.</div>
+  </div>
+  <div class="q" data-q="m6-xr-q">
+    <p class="q-text">A woman who carries haemophilia A has children with a man who does not have it. Which is true?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. Sons get their X from their mother: a 1 in 2 chance of her variant. Daughters also get their father's working X, so none is affected, but half are carriers.">Each son has a 1 in 2 chance of being affected; no daughter is affected</li>
+      <li data-why="Sons get their X chromosome from their mother and their Y from their father.">Each child, boy or girl, has a 1 in 4 chance</li>
+      <li data-why="Daughters get a working X from their father.">Each daughter has a 1 in 2 chance of being affected</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-abo-q" data-type="multi">
+    <p class="q-text">Parents with genotypes I<sup>A</sup>I<sup>O</sup> and I<sup>B</sup>I<sup>O</sup> have children. Which blood groups are possible? Choose all that apply.</p>
+    <ul class="opts" data-keep-order>
+      <li data-correct data-why="I^A I^O: yes.">A</li>
+      <li data-correct data-why="I^B I^O: yes.">B</li>
+      <li data-correct data-why="I^A I^B, codominant: yes.">AB</li>
+      <li data-correct data-why="I^O I^O: yes, if both parents pass on I^O.">O</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-pedigree">
+    <p class="q-text">In a pedigree, a condition affects a girl whose parents are both unaffected. Which pattern of inheritance fits best?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Unaffected parents with an affected child must both carry a recessive allele. It cannot be X-linked recessive, because her father, with only one X, would be affected.">Autosomal recessive</li>
+      <li data-why="With a dominant condition, an affected child almost always has an affected parent.">Autosomal dominant</li>
+      <li data-why="For an X-linked recessive condition, an affected girl would need an affected father.">X-linked recessive</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="risk" data-lab="chance" data-time="16">
+  <h2>Probability and risk</h2>
+  <p>Each child of two carriers has a 1 in 4 chance of cystic fibrosis. These are <strong>independent events</strong>: chance has no memory. Having one affected child does not make the next more or less likely to be affected. One of my most important jobs is to explain this gently, because people often think that "1 in 4" means "one child in every four".</p>
+  <p>For more than one child, a <strong>tree diagram</strong> shows every outcome: multiply along the branches, and add the outcomes you want. For a family of n children, the number affected follows the <strong>binomial distribution</strong>. And sometimes we know something already, which changes the probability: that is <strong>conditional probability</strong>.</p>
+  <button class="try" type="button" data-open-lab="chance">Open the probability lab</button>
+  <div class="activity">
+    <p class="act-t">Work out the risks</p>
+    <ol class="steps">
+      <li data-task="m6-tree" data-auto="chance:tree">Click the outcomes on the tree diagram.</li>
+      <li data-task="m6-binom" data-auto="chance:binom">Change the number of children. How does the chance of at least one affected child change?</li>
+      <li data-task="m6-given" data-auto="chance:given">Work out the chance that an unaffected brother or sister of Sami would be a carrier.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-memory">
+    <p class="q-text">Amira and Joe's first child has cystic fibrosis. What is the chance that their second child will have it?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Each child is an independent event: the chance is 1/4 every time.">1/4, the same as for the first</li>
+      <li data-why="That is the gambler's fallacy: the first result does not change the chance for the next.">Lower, because they have already had their 1 in 4</li>
+      <li data-why="The chance does not grow either: each child is independent.">Higher, because it runs in the family</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-both" data-type="num" data-answer="0.0625" data-tol="0.0005">
+    <p class="q-text">What is the probability that both of their next two children would be affected?</p>
+    <div class="q-model">1/4 × 1/4 = 1/16 = 0.0625.</div>
+  </div>
+  <div class="q" data-q="m6-atleast" data-type="num" data-answer="0.578" data-tol="0.005">
+    <p class="q-text">If they had three more children, what is the probability that at least one would be affected? Give a decimal to 3 decimal places.</p>
+    <p class="q-hint">P(at least one) = 1 − P(none). Each child is unaffected with probability 3/4.</p>
+    <div class="q-model">1 − (3/4)³ = 1 − 27/64 = 37/64 ≈ 0.578.</div>
+  </div>
+  <div class="q" data-q="m6-sib" data-type="num" data-answer="0.6667" data-tol="0.003">
+    <p class="q-text">Suppose Amira and Joe have a daughter who does not have cystic fibrosis. What is the chance that she is a carrier?</p>
+    <div class="q-model">2/3 (about 0.667). Of the four equally likely outcomes, she cannot be the affected one, which leaves three, and two of those are carriers. This is conditional probability: P(carrier | unaffected) = (1/2) ÷ (3/4) = 2/3.</div>
+  </div>
+</section>
+
+<section class="chapter" id="chi" data-lab="chi" data-time="18">
+  <h2>Is the ratio right? The chi-squared test</h2>
+  <p>Real numbers never match a predicted ratio exactly. In 1866 Gregor Mendel reported that when he crossed pea plants that were heterozygous for two genes, he got 315 round yellow, 108 round green, 101 wrinkled yellow and 32 wrinkled green peas. His theory predicted 9 : 3 : 3 : 1. Close, but not exact. Is the difference just chance?</p>
+  <p>The <strong>chi-squared test</strong> answers this. Start with a <dfn data-def="The hypothesis that there is no real difference: here, that the results fit the expected ratio and any difference is due to chance.">null hypothesis</dfn>: the results fit the expected ratio. For each category, work out the expected number E, then</p>
+  <p class="formula">χ² = Σ (O − E)² ÷ E</p>
+  <p>Compare χ² with the <dfn data-def="The value of the test statistic that is exceeded by chance only 5% of the time if the null hypothesis is true.">critical value</dfn> for the number of <dfn data-def="For the chi-squared test of a ratio, the number of categories minus one.">degrees of freedom</dfn> (categories − 1) at the 5% significance level. If χ² is bigger, reject the null hypothesis: the difference is significant. If not, the difference can be explained by chance.</p>
+  <div class="note cs">
+    <p class="note-t">Computer science: how random are random numbers?</p>
+    <p>Computers usually make "random" numbers with a <strong>pseudo-random number generator</strong>: a formula that produces a sequence which looks random but is completely determined by its starting value, the seed. The chi-squared test is one way to check that a generator's numbers are spread as evenly as they should be.</p>
+  </div>
+  <button class="try" type="button" data-open-lab="chi">Open the chi-squared lab</button>
+  <div class="activity">
+    <p class="act-t">Test three sets of results</p>
+    <ol class="steps">
+      <li data-task="m6-mendel" data-auto="chi:test">Test Mendel's peas. Did his results fit 9 : 3 : 3 : 1?</li>
+      <li data-task="m6-dice" data-auto="chi:dice">Roll the fair die, then the loaded one. Does the test catch the loaded die every time?</li>
+      <li data-task="m6-own" data-auto="chi:cross" data-optional>If you have time: test the children from the inheritance lab.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-mendel-q">
+    <p class="q-text">For Mendel's peas, χ² = 0.47 with 3 degrees of freedom; the critical value is 7.81. What should you conclude?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. 0.47 is far below 7.81: the results fit 9:3:3:1 well, and the small differences can be explained by chance.">The difference is not significant: there is not enough evidence to reject the 9 : 3 : 3 : 1 ratio</li>
+      <li data-why="A χ² bigger than the critical value would be significant; 0.47 is much smaller.">The difference is significant, so the ratio is wrong</li>
+      <li data-why="A statistical test can never prove a hypothesis; it can only find evidence against it.">The test proves that the ratio is exactly 9 : 3 : 3 : 1</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-chi-calc" data-type="num" data-answer="2.67" data-tol="0.02">
+    <p class="q-text">In 200 children of carrier parents (from many families), 60 are affected and 140 unaffected. The expected ratio is 1 : 3. Calculate χ² to 2 decimal places.</p>
+    <p class="q-hint">The expected numbers are 50 and 150.</p>
+    <div class="q-model">(60 − 50)² ÷ 50 + (140 − 150)² ÷ 150 = 2 + 0.667 = 2.67. With 1 degree of freedom the critical value is 3.84, so the difference is not significant.</div>
+  </div>
+  <div class="q" data-q="m6-df" data-type="num" data-answer="3" data-tol="0">
+    <p class="q-text">How many degrees of freedom are there when testing a 9 : 3 : 3 : 1 ratio?</p>
+    <div class="q-model">4 categories − 1 = 3.</div>
+  </div>
+</section>
+
+<section class="chapter" id="hardy" data-lab="hw" data-time="16">
+  <h2>Genes in populations</h2>
+  <p>All the alleles in a population make up its <dfn data-def="All the alleles of all the genes in a population.">gene pool</dfn>. If p is the frequency of the dominant allele and q of the recessive one, then p + q = 1, and the frequencies of the genotypes are given by the <strong>Hardy–Weinberg equations</strong>:</p>
+  <p class="formula">p² + 2pq + q² = 1</p>
+  <p>where p² is the frequency of AA, 2pq of Aa, and q² of aa. In the UK, about 1 baby in 2,500 is born with cystic fibrosis, so q² = 1/2,500 and q = 1/50. Then 2pq is about 1/25: about one person in 25 is a carrier, and almost none of them know it.</p>
+  <p>The Hardy–Weinberg principle assumes a large population, random mating, and no mutation, migration or selection. Real populations break these rules. In a small population, chance alone changes allele frequencies from one generation to the next: <dfn data-def="Random changes in allele frequencies from one generation to the next, which have a much bigger effect in small populations.">genetic drift</dfn>. When a new population is started by a few people, it may carry rare alleles at high frequency by chance: the <strong>founder effect</strong>. That is why, for example, a few dozen rare conditions are much more common in Finland than elsewhere.</p>
+  <button class="try" type="button" data-open-lab="hw">Open the population lab</button>
+  <div class="activity">
+    <p class="act-t">Carriers and drift</p>
+    <ol class="steps">
+      <li data-task="m6-hw" data-auto="hw:calc">Work out the carrier frequency for each condition.</li>
+      <li data-task="m6-drift1" data-auto="hw:drift<=10">Run genetic drift in populations of 10 people.</li>
+      <li data-task="m6-drift2" data-auto="hw:drift>=1000">Now in populations of 1,000. What is different?</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-pku" data-type="num" data-answer="50" data-tolpct="4">
+    <p class="q-text">Phenylketonuria (PKU), also recessive, affects about 1 baby in 10,000 in the UK. About 1 person in how many is a carrier?</p>
+    <div class="q-model">q = √(1/10,000) = 1/100, p = 0.99, so 2pq = 2 × 0.99 × 0.01 ≈ 0.0198: about 1 person in 50.</div>
+  </div>
+  <div class="q" data-q="m6-assume" data-type="multi">
+    <p class="q-text">Which of these does the Hardy–Weinberg principle assume? Choose all that apply.</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes: in a small population, drift changes allele frequencies.">The population is very large</li>
+      <li data-correct data-why="Yes: people choose partners regardless of their genotype.">Mating is random</li>
+      <li data-correct data-why="Yes: selection would change allele frequencies.">No genotype survives or reproduces better than another</li>
+      <li data-why="Hardy–Weinberg works for any allele frequency.">The two alleles are equally common</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-drift-q">
+    <p class="q-text">Why does genetic drift have a bigger effect in small populations?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Like tossing a coin: in 10 tosses you might easily get 7 heads, in 1,000 tosses you will almost never get 700.">With fewer parents, which alleles happen to be passed on depends more on chance</li>
+      <li data-why="Mutations happen in every population; drift is about the sampling of existing alleles.">Small populations have more mutations</li>
+      <li data-why="Drift is random: it does not favour dominant or recessive alleles.">Recessive alleles are always lost in small populations</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="ethics" data-lab="ethics" data-time="14">
+  <h2>Ethics lab: the right not to know</h2>
+  <p>Huntington's disease is caused by an expanded section of the HTT gene. It usually starts between the ages of 30 and 50, slowly affecting movement, thinking and mood, and there is not yet a cure. Each child of an affected parent has a 1 in 2 chance of inheriting it. A predictive test can tell them, years before any symptoms, whether they have.</p>
+  <p>In the UK, the test is offered only to adults, after several appointments with a genetic counsellor, and many people at risk decide not to have it. The right not to know is part of respecting a person's <strong>autonomy</strong>. But one person's test result can reveal information about their relatives.</p>
+  <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
+  <div class="activity">
+    <p class="act-t">Work through the dilemma</p>
+    <ol class="steps">
+      <li data-task="m6-eth1" data-auto="ethics:start">Choose your first answer.</li>
+      <li data-task="m6-eth2" data-auto="ethics:lenses>=3">Open all three theories.</li>
+      <li data-task="m6-eth3" data-auto="ethics:done">Choose the strongest argument and your final answer.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-eth-text" data-type="text">
+    <p class="q-text">Should one identical twin be allowed a test that will also reveal their twin's future? Give the strongest argument on each side.</p>
+    <div class="q-model">For: Alex is an adult with the right to make decisions about their own life and health, and denying the test would let one twin's wishes control the other's (autonomy). Against: the result would also reveal Sam's future without Sam's consent, overriding Sam's right not to know, and could harm Sam (non-maleficence). Many counsellors would work hard to help the twins reach a decision together, perhaps with Alex agreeing to keep the result private, while recognising that this is hard to guarantee.</div>
+  </div>
+</section>
+
+<section class="chapter" id="career" data-lab="career" data-time="10">
+  <h2>Career file: the genetic counsellor</h2>
+  <div class="guide" data-who="genetic-counsellor"><p>My job sits right between science and people. I need to understand the genetics thoroughly, and then explain it in a way that makes sense to a frightened family, without telling them what to do. Listening is the most important skill I have.</p></div>
+  <p>Genetic counsellors work in NHS clinical genetics services and, increasingly, alongside specialists in cancer, heart and other clinics. The usual route is a degree in a science such as genetics, biology or psychology, followed by a master's degree in genetic and genomic counselling, or the NHS Scientist Training Programme in genomic counselling. Many have experience of caring or counselling work first.</p>
+  <div class="video" data-video="m06-career"></div>
+  <h3>Check what you have learned</h3>
+  <div class="q" data-q="m6-final-1" data-type="num" data-answer="0.5" data-tol="0.001">
+    <p class="q-text">A man with Huntington's disease (Hh) has a child with a woman who does not have it (hh). What is the probability that the child inherits it?</p>
+    <div class="q-model">1/2. The father passes on H or h with equal probability; the mother can only pass on h.</div>
+  </div>
+  <div class="q" data-q="m6-final-2">
+    <p class="q-text">A χ² value is bigger than the critical value at the 5% level. What does that mean?</p>
+    <ul class="opts">
+      <li data-correct data-why="Right. If the null hypothesis were true, a difference this large would happen by chance less than 5% of the time.">The difference between observed and expected is significant; reject the null hypothesis</li>
+      <li data-why="A large χ² means a large difference, not a good fit.">The results fit the expected ratio very well</li>
+      <li data-why="Significance tests give evidence, not proof.">The expected ratio has been proved wrong</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-final-3" data-type="num" data-answer="0.0392" data-tolpct="3">
+    <p class="q-text">If 1 baby in 2,500 has cystic fibrosis, what is the frequency of carriers, 2pq? Give a decimal.</p>
+    <div class="q-model">q = 1/50 = 0.02 and p = 0.98, so 2pq = 2 × 0.98 × 0.02 = 0.0392: about 1 in 25.</div>
+  </div>
+  <div class="q" data-q="m6-final-4" data-type="text">
+    <p class="q-text">Joe's sister, an unaffected sibling of a carrier, asks whether she might be a carrier too. Explain why a genetic counsellor would offer her a carrier test rather than just a probability.</p>
+    <div class="q-model">From the family tree we can only give a probability: Joe is a carrier, so one of their parents is, and his sister has a 1 in 2 chance of being a carrier herself. A test can tell her for certain. If she is a carrier, her partner could be tested too, because a baby can only be affected if both parents are carriers. That information can help her make choices about her pregnancy, if she wants it.</div>
+  </div>
+  <p>Next, in module 7, the clinical lecturer shows what goes wrong in cells when the CFTR channel fails, and how new medicines repair it.</p>
+</section>
+
+</aside>
+<div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
+<section class="bench" aria-label="Lab">
+  <div class="lab" data-lab="cross" data-title="Inheritance"></div>
+  <div class="lab" data-lab="chance" data-title="Probability"></div>
+  <div class="lab" data-lab="chi" data-title="Chi-squared"></div>
+  <div class="lab" data-lab="hw" data-title="Populations"></div>
+  <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
+  { "title": "One test, two futures",
+    "scenario": "<p>Alex and Sam are identical twins, aged 25. Their mother has Huntington's disease. Identical twins have the same genome, so if one of them has inherited the expanded gene, so has the other.</p><p>Alex wants the predictive test: <i>I can't plan my life without knowing.</i> Sam does not want to know, and says that if Alex is tested, Sam will find out too, whether Sam likes it or not.</p>",
+    "question": "Should Alex be given the test?",
+    "choices": ["Yes, it is Alex's right", "No, not without Sam's agreement", "Only if Alex agrees to keep the result completely private"],
+    "lenses": [
+      { "theory": "principles", "text": "Respect for autonomy supports Alex: an adult deciding about their own health. But it supports Sam too: the right not to know is also autonomy. Non-maleficence asks what harm each choice does: distress for Sam if the result leaks, or for Alex if the test is refused. The principles conflict; they do not settle the case on their own." },
+      { "theory": "kant", "text": "Could everyone follow the rule 'take a test whenever you want to, whatever it reveals about others'? And would it treat Sam merely as a means? Equally, refusing Alex lets Sam's wishes override Alex's rational choice about Alex's own life. A Kantian might stress the duty to keep any promise of privacy that Alex makes." },
+      { "theory": "utilitarian", "text": "Whose wellbeing is affected, and how much? Knowing might help Alex plan a career, relationships and children; it might also bring despair to both twins if the result is bad, or great relief if it is good. A utilitarian would weigh the likely outcomes for both twins, and for their families." }
+    ],
+    "after": "Alex and Sam are made up, but counsellors do meet situations like this. Usually they spend time with both twins, helping them talk to each other before any test is done." }
+  </script></div>
+  <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"genetic-counsellor"}'></div>
+</section>
+</div>
+</div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/videos.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/labs/common.js"></script>
+<script src="../assets/js/labs/cross.js"></script>
+<script src="../assets/js/labs/chance.js"></script>
+<script src="../assets/js/labs/chi.js"></script>
+<script src="../assets/js/labs/hw.js"></script>
+<script src="../assets/js/labs/ethics.js"></script>
+</body>
+</html>

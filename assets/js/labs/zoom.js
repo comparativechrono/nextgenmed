@@ -45,7 +45,7 @@
       const ratio = level > 0 ? LEVELS[level - 1].size / L.size : null;
       scale.innerHTML = '';
       scale.append(h('strong', null, L.name + ': ' + L.unit), ' ', h('span', null, '(about 10' + LP.sup(L.exp) + ' m)'),
-        ratio && ratio > 1.5 ? h('span', { class: 'muted' }, ' · about ' + LP.sf(ratio, 2) + ' times smaller than the level above') : '');
+        ratio && ratio > 1.5 ? h('span', { class: 'muted' }, ', about ' + LP.sf(ratio, 2) + ' times smaller than the level above') : '');
       caption.textContent = L.text;
       back.disabled = level === 0; fwd.disabled = level === LEVELS.length - 1;
       if (level !== prev || level === 0) api.emit('zoom:level', level);

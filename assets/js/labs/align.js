@@ -31,7 +31,7 @@
     const aIn = h('input', { type: 'text', value: cfg.a || 'GATTACA', spellcheck: 'false', 'aria-label': 'Sequence 1', class: 'seq-in' });
     const bIn = h('input', { type: 'text', value: cfg.b || 'GCATGCA', spellcheck: 'false', 'aria-label': 'Sequence 2', class: 'seq-in' });
     const num = (v, label) => h('input', { type: 'number', value: v, step: 1, style: 'width:4.5rem', 'aria-label': label });
-    const mIn = num(1, 'Match score'), xIn = num(-1, 'Mismatch score'), gIn = num(-2, 'Gap score');
+    const mIn = num(cfg.match != null ? cfg.match : 1, 'Match score'), xIn = num(cfg.mismatch != null ? cfg.mismatch : -1, 'Mismatch score'), gIn = num(cfg.gap != null ? cfg.gap : -1, 'Gap score');
     const grid = h('div', { class: 'dp-wrap' });
     const play = h('button', { class: 'btn', type: 'button' }, 'Fill the grid');
     const stepB = h('button', { class: 'btn ghost', type: 'button' }, 'Fill one cell');
@@ -83,7 +83,7 @@
       traced = true; render();
       const mid = [...R.ta].map((c, k) => (c === R.tb[k] ? '|' : c === '-' || R.tb[k] === '-' ? ' ' : '·')).join('');
       result.innerHTML = '';
-      result.append(h('pre', { class: 'aln' }, R.ta + '\n' + mid + '\n' + R.tb), h('p', { class: 'small' }, `Score ${R.score}. "|" is a match, "·" a mismatch, and "-" a gap.`));
+      result.append(h('pre', { class: 'aln' }, R.ta + '\n' + mid + '\n' + R.tb), h('p', { class: 'small' }, `Score ${R.score}. A line (|) is a match, a dot (·) a mismatch, and a dash (-) a gap.`));
       api.emit('align:traced', 1);
     });
     realB.addEventListener('click', async () => {
@@ -92,7 +92,8 @@
         const g = +gIn.value;
         const cmd = `needleman_wunsch --printscores --match ${+mIn.value} --mismatch ${+xIn.value} --gapopen 0 --gapextend ${g} ${A} ${B}`;
         const r = await LP.bioRun(cmd);
-        realOut.textContent = '$ ' + cmd + '\n' + (r.stdout || r.stderr || '(no output)');
+        const m = (r.stdout || '').match(/score:\s*(-?\d+)/);
+        realOut.textContent = '$ ' + cmd + '\n' + (r.stdout || r.stderr || '(no output)') + '\n' + (m ? (+m[1] === R.score ? `The program's best score, ${m[1]}, is the same as your grid's. If its alignment looks different from yours, both are equally good: two sequences can have more than one best alignment.` : `The program's score is ${m[1]}; your grid's is ${R.score}. Check the scores you chose.`) : '');
         api.emit('align:real', 1);
       } catch (e) { realOut.textContent = 'The program could not be started: ' + e.message; }
     });

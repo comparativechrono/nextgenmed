@@ -27,7 +27,7 @@
     el.append(h('div', { class: 'stage' }, svg), h('p', { class: 'small muted' }, 'Click a bar to see that animal\'s protein aligned with ours.'), pair);
     function show(x) {
       const mid = [...x.R.ta].map((c, k) => (c === x.R.tb[k] ? '|' : c === '-' || x.R.tb[k] === '-' ? ' ' : '·')).join('');
-      const lines = []; for (let k = 0; k < x.R.ta.length; k += 60) lines.push('Human  ' + x.R.ta.slice(k, k + 60), '       ' + mid.slice(k, k + 60), (x.r.common.slice(0, 6) + '       ').slice(0, 7) + x.R.tb.slice(k, k + 60), '');
+      const lines = []; for (let k = 0; k < x.R.ta.length; k += 60) lines.push('Human      ' + x.R.ta.slice(k, k + 60), '           ' + mid.slice(k, k + 60), (({ 'Rhesus macaque': 'Macaque', 'African clawed frog': 'Frog' })[x.r.common] || x.r.common).padEnd(11).slice(0, 11) + x.R.tb.slice(k, k + 60), '');
       pair.innerHTML = ''; pair.append(h('pre', { class: 'aln small-aln' }, lines.join('\n')));
       api.emit('species:pair', 1);
     }
