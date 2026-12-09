@@ -5,6 +5,8 @@ Two licences apply to this repository.
 
 1. Course content
 -----------------
+Copyright (c) 2026 University of Cambridge.
+
 The course content — the text, the questions and model answers, the course data in
 assets/js/data.js, the images made for this project and the documentation — is licensed under the
 Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
@@ -22,7 +24,7 @@ assets/js/labs/ — is licensed under the MIT Licence:
 
 MIT License
 
-Copyright (c) 2026 Launchpad for Next Generation Medicine
+Copyright (c) 2026 University of Cambridge
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction,
