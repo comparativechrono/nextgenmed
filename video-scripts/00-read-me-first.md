@@ -2,7 +2,7 @@
 
 Everything an animator needs to make the thirty short films for **Launchpad for Next Generation
 Medicine**, the free online course run by the Department of Genomic Medicine at the University of
-Cambridge: <https://www.nextgenmed.university>
+Cambridge: <https://nextgenmed.university>
 
 ## What is in this pack
 

@@ -8,7 +8,7 @@ biology, chemistry, computer science, maths, philosophy and religious studies.
 It is a plain static website: no build step, no framework, no accounts, no cookies and no trackers.
 Students' progress is kept in their own browser.
 
-**Live at:** <https://www.nextgenmed.university> (once the domain is pointed here; see *Going live* below)
+**Live at:** <http://nextgenmed.university> (HTTPS as soon as GitHub issues the certificate; see *The domain* below)
 
 ---
 
@@ -110,33 +110,35 @@ to be decided about them, including several factual corrections, is in `video-sc
 The `.nojekyll` file in the root tells GitHub Pages to serve the files as they are, rather than
 running them through Jekyll.
 
-## Going live on www.nextgenmed.university
+## The domain
 
-Do this once the site looks right at the github.io address. The domain is at present with
-WordPress.com, so the order matters: set up the DNS first, then tell GitHub about the domain.
+The site is live at <http://nextgenmed.university>. The custom domain is set to the bare domain, not
+`www`: the `CNAME` file in the root holds `nextgenmed.university`, and the apex resolves to GitHub's
+Pages addresses. The old `comparativechrono.github.io/nextgenmed/` address now redirects here, so the
+domain is the only address that matters.
 
-1. **At the registrar** (wherever the domain is managed), add these records:
+Two things are still outstanding.
 
-   | Type | Name | Value |
-   |---|---|---|
-   | CNAME | `www` | `comparativechrono.github.io.` |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
+**HTTPS.** GitHub issues the certificate itself once the domain resolves, which can take anything from
+a few minutes to a day. Until it does, `https://nextgenmed.university` will not connect. When GitHub
+reports the certificate as issued, tick **Enforce HTTPS** in Settings → Pages. Leaving it unticked
+after that point means visitors can be served over plain HTTP.
 
-   (The four A records are GitHub's, and they let the bare domain `nextgenmed.university` redirect to
-   the `www` address. Check the current list in GitHub's own documentation before you type them in,
-   as addresses do change.)
+**`www` does not resolve.** There is no record for `www.nextgenmed.university`, so anyone who types or
+links the `www` form gets nothing. Add this at the registrar and GitHub will redirect it to the bare
+domain:
 
-2. **In this repository**, Settings → Pages → **Custom domain**: type `www.nextgenmed.university` and
-   save. GitHub will add a `CNAME` file to the repository for you. Leave **Enforce HTTPS** unticked
-   until GitHub says the certificate has been issued, which can take up to a day, then tick it.
+| Type | Name | Value |
+|---|---|---|
+| CNAME | `www` | `comparativechrono.github.io.` |
 
-3. **Check** <https://www.nextgenmed.university> and the old addresses, for instance
-   `/portfolio/bioinformatician/`, which should bounce to the new careers page.
+For reference, the apex points at GitHub's four Pages addresses — `185.199.108.153`,
+`185.199.109.153`, `185.199.110.153` and `185.199.111.153`. Check GitHub's own documentation before
+retyping them, as they do change.
 
-Until the domain moves, nothing here depends on it: every link in the site is relative.
+Old addresses from the 2019 site, such as `/portfolio/bioinformatician/`, bounce to their new homes;
+`archive/` holds the full mapping. Every link inside the site is relative, so none of this affects
+how the pages work.
 
 ## Checking a change
 

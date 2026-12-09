@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /archive/
 
-Sitemap: https://www.nextgenmed.university/sitemap.xml
+Sitemap: https://nextgenmed.university/sitemap.xml
