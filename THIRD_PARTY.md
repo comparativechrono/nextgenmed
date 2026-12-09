@@ -50,6 +50,28 @@ on the page that uses it, and in the credits on the about page.
 Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
 "Sequencing costs" data, which is in the public domain.
 
+## The films and their narration
+
+The thirty films in `assets/video/` were made for Launchpad from the scripts in `video-scripts/`, using
+the twelve avatars. The animation, the drawings and the scripts are ours. The narration is not recorded
+speech: it was synthesised locally, one voice for each character, and those models and the recordings
+they were trained on carry terms we have to pass on.
+
+| What | Used for | Licence | Where it came from |
+|---|---|---|---|
+| **Kokoro-82M v1.0** (ONNX build) | The voices of the medical student, bioinformatician, consultant geneticist and PhD student | Apache License 2.0 | Hexgrad, <https://huggingface.co/hexgrad/Kokoro-82M> |
+| **Piper `en_GB-vctk-medium`** | The other eight voices | Model terms per the Piper voice collection; see `video-scripts/VOICE-CREDITS.md` | Rhasspy, <https://huggingface.co/rhasspy/piper-voices> |
+| **CSTR VCTK Corpus 0.92** | The speech the Piper voices were trained on | CC BY 4.0 | Yamagishi, Veaux and MacDonald, University of Edinburgh, 2019, <https://doi.org/10.7488/ds/2645> |
+| **Hi-Fi Multi-Speaker English TTS** | The base model those voices were built from | CC BY 4.0 | Bakhturina, Lavrukhin, Ginsburg and Zhang, NVIDIA, 2021, <https://www.openslr.org/109/> |
+
+Kokoro's own model card credits Koniwa's `tnc` recordings (CC BY 3.0) and the SIWIS recordings (CC BY
+4.0) among its training audio. The per-character casting, the exact model revisions and the full
+attributions are in `video-scripts/VOICE-CREDITS.md`, which must travel with the films if they are
+released under CC BY 4.0.
+
+Nothing in the films is a photograph or a recording of a real person, and no patient, patient record or
+patient data appears in any of them.
+
 ## Avatars
 
 The twelve avatars in `assets/img/avatars/` come from the original Launchpad site (2019), where they

@@ -304,28 +304,89 @@
     return d;
   }
 
-  /* ---------- videos ---------- */
+  /* ---------- videos ----------
+     Nothing is fetched until the student presses play: the box holds a poster frame and a button.
+     Every film has a caption file, and the transcript below it is built from the same file. */
+  function clock(s) { s = Math.round(s || 0); return s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : ''; }
+
   function renderVideo(box, guide) {
     const id = box.dataset.video;
     const v = (LP.videos || {})[id] || {};
     const who = LP.careerById[v.who || box.dataset.who] || guide;
     const title = v.title || box.dataset.title || 'Video';
+    const len = clock(v.seconds);
     box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Video: ' + title);
     if (v.youtube || v.file) {
-      const play = h('button', { class: 'play', type: 'button', 'aria-label': 'Play the video: ' + title }, h('span', null, '▶ Play: ' + title));
-      box.append(h('img', { src: v.poster ? LP.root + v.poster : LP.avatar(who.id, 480), alt: '', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:' + (v.poster ? 'cover' : 'contain') + ';background:#13223b' }), play);
+      const play = h('button', { class: 'play', type: 'button', 'aria-label': 'Play the film: ' + title + (len ? ', ' + len : '') },
+        h('span', null, '▶ Play', h('b', null, title), len ? h('i', null, len) : null));
+      box.append(h('img', { class: 'poster', src: v.poster ? LP.root + v.poster : LP.avatar(who.id, 480), alt: '',
+        style: 'object-fit:' + (v.poster ? 'cover' : 'contain') }), play);
       play.addEventListener('click', () => {
         box.innerHTML = '';
         if (v.youtube) box.append(h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube) + '?autoplay=1&rel=0', title, allow: 'autoplay; encrypted-media; picture-in-picture', allowfullscreen: true }));
-        else { const vid = h('video', { src: LP.root + v.file, controls: true, autoplay: true }); if (v.captions) vid.append(h('track', { kind: 'captions', src: LP.root + v.captions, srclang: 'en', label: 'English', default: true })); box.append(vid); }
+        else {
+          const vid = h('video', { src: LP.root + v.file, controls: true, autoplay: true, playsinline: true, preload: 'auto',
+            poster: v.poster ? LP.root + v.poster : null, 'aria-label': title });
+          if (v.captions) vid.append(h('track', { kind: 'captions', src: LP.root + v.captions, srclang: 'en-GB', label: 'English', default: true }));
+          box.append(vid);
+          vid.focus();
+        }
       });
       if (v.youtube) box.append(h('span', { class: 'vcap' }, 'Plays from YouTube (privacy-enhanced mode) when you press play.'));
+      if (v.file && v.captions) addTranscript(box, v, title);
     } else {
       box.classList.add('placeholder');
       box.append(h('div', { class: 'ph' }, h('img', { src: LP.avatar(who.id, 160), alt: '' }),
         h('div', null, h('h3', null, title), h('p', null, v.brief || box.dataset.brief || 'A short film for this chapter.'),
           h('span', { class: 'soon' }, 'Video coming soon' + (v.minutes ? ', about ' + v.minutes + ' minutes' : '')))));
     }
+  }
+
+  /* The transcript, read from the film's caption file the first time it is opened.
+     Short caption cues are joined back into sentences, and each paragraph keeps the time it starts at. */
+  function addTranscript(box, v, title) {
+    const body = h('div', { class: 'vt-body' }, h('p', { class: 'muted' }, 'Loading the transcript\u2026'));
+    const d = h('details', { class: 'vt' }, h('summary', null, 'Read the transcript'), body);
+    box.after(d);
+    let done = false;
+    d.addEventListener('toggle', () => {
+      if (!d.open || done) return;
+      done = true;
+      fetch(LP.root + v.captions).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(txt => {
+        const paras = vttParagraphs(txt);
+        body.innerHTML = '';
+        if (!paras.length) { body.append(h('p', { class: 'muted' }, 'No transcript is available for this film.')); return; }
+        for (const p of paras) body.append(h('p', null, h('span', { class: 'vt-t' }, clock(p.at) || '0:00'), p.text));
+        body.append(h('p', { class: 'muted vt-note' }, 'Transcript of \u201c' + title + '\u201d, from the film\u2019s captions.'));
+      }).catch(() => {
+        body.innerHTML = '';
+        body.append(h('p', { class: 'muted' }, 'The transcript could not be loaded. The captions still work in the player.'));
+      });
+    });
+  }
+
+  function vttTime(s) {
+    const m = /(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/.exec(s);
+    return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000 : 0;
+  }
+
+  function vttParagraphs(txt) {
+    const out = [];
+    let at = null, buf = [];
+    const flush = () => { if (buf.length) out.push({ at, text: buf.join(' ') }); buf = []; at = null; };
+    for (const block of txt.replace(/\r/g, '').split(/\n{2,}/)) {
+      const lines = block.split('\n').filter(Boolean);
+      const i = lines.findIndex(l => l.includes('-->'));
+      if (i < 0) continue;
+      const start = vttTime(lines[i].split('-->')[0]);
+      const text = lines.slice(i + 1).join(' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      if (at === null) at = start;
+      buf.push(text);
+      if (/[.!?\u2026][\u201d')\]]?$/.test(text) && buf.join(' ').length > 180) flush();
+    }
+    flush();
+    return out;
   }
 
   /* ---------- questions ---------- */

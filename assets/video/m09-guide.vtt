@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.314 --> 00:00:06.500
+Watch this cell. I type a gene name.
+I press Enter. And the gene is gone.
+
+00:00:16.508 --> 00:00:19.071
+Hello. I'm a biocurator.
+
+00:00:19.737 --> 00:00:21.270
+I read what scientists publish
+
+00:00:21.270 --> 00:00:23.944
+and turn it into data that other
+people can actually use:
+
+00:00:24.691 --> 00:00:27.713
+structured, checked,
+and connected to everything else we know.
+
+00:00:31.794 --> 00:00:35.200
+In 2016 a team in Melbourne
+did something very simple.
+
+00:00:35.761 --> 00:00:38.199
+They took the gene lists
+published alongside three
+
+00:00:38.199 --> 00:00:40.304
+and a half thousand papers,
+and checked them.
+
+00:00:40.831 --> 00:00:42.518
+In about one paper in five,
+
+00:00:42.526 --> 00:00:45.223
+a spreadsheet had quietly
+changed some of the gene names.
+
+00:00:51.173 --> 00:00:55.090
+SEPT2 became the second of September.
+MARCH1 became the first of March.
+
+00:00:55.837 --> 00:00:58.999
+An identifier became a number
+in scientific notation.
+
+00:00:59.630 --> 00:01:03.430
+Nobody was told, and once the file
+is saved, the original is gone.
+
+00:01:09.251 --> 00:01:11.484
+You can imagine how I felt about that.
+
+00:01:15.463 --> 00:01:19.050
+In 2020 the committee that names
+human genes gave up waiting
+
+00:01:19.050 --> 00:01:21.875
+for spreadsheets to change,
+and renamed the genes instead.
+
+00:01:22.727 --> 00:01:24.367
+SEPT2 is now SEPTIN2.
+
+00:01:24.894 --> 00:01:28.415
+It was easier to rename twenty-seven
+genes than to fix the software.
+
+00:01:33.691 --> 00:01:37.120
+This matters because all of medicine
+now runs on these databases.
+
+00:01:37.751 --> 00:01:40.181
+When a clinical scientist
+looks up a variant,
+
+00:01:40.189 --> 00:01:42.247
+she is reading something
+a curator checked.
+
+00:01:48.903 --> 00:01:53.283
+And it is why we label everything with
+permanent identifiers instead of names.
+
+00:01:53.972 --> 00:01:56.948
+Names change,
+and names can be eaten by a spreadsheet.
+
+00:01:57.614 --> 00:02:00.981
+HGNC one-eight-eight-four
+will mean the CFTR gene
+
+00:02:00.981 --> 00:02:02.807
+for as long as there are databases.
+
+00:02:06.288 --> 00:02:08.695
+So: let me show you
+how to break a gene list,
+
+00:02:08.715 --> 00:02:12.027
+and then how to build a database
+that cannot be broken so easily.

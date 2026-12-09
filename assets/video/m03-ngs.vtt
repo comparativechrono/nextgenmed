@@ -1,0 +1,189 @@
+WEBVTT
+
+00:00:00.268 --> 00:00:03.882
+Every picture this machine takes
+contains a billion letters.
+
+00:00:04.571 --> 00:00:06.421
+It takes about six hundred of them.
+
+00:00:13.785 --> 00:00:17.318
+Start with the patient's DNA
+and break it into short pieces,
+
+00:00:17.500 --> 00:00:19.071
+a few hundred bases long.
+
+00:00:19.551 --> 00:00:20.739
+Billions of them.
+
+00:00:24.943 --> 00:00:27.884
+They are washed over a glass
+slide called a flow cell,
+
+00:00:28.228 --> 00:00:30.473
+where each piece sticks at a random spot.
+
+00:00:37.297 --> 00:00:40.981
+Then each single piece is copied,
+hundreds of times, in place.
+
+00:00:41.334 --> 00:00:45.343
+You end up with a little
+patch of identical molecules: a cluster.
+
+00:00:45.986 --> 00:00:49.867
+One cluster was one original
+piece of the patient's DNA.
+
+00:00:54.611 --> 00:00:57.662
+The whole slide is covered in them.
+Billions.
+
+00:01:04.006 --> 00:01:05.426
+Now the clever chemistry.
+
+00:01:06.092 --> 00:01:08.754
+The machine floods the slide
+with the four bases,
+
+00:01:09.017 --> 00:01:11.343
+but these ones are special in two ways.
+
+00:01:11.916 --> 00:01:15.728
+Each carries a fluorescent dye,
+a different colour for each base.
+
+00:01:16.417 --> 00:01:18.627
+And each has a chemical block on the end,
+
+00:01:19.029 --> 00:01:23.480
+so that once one base has been added,
+nothing else can be added after it.
+
+00:01:28.493 --> 00:01:32.886
+So every molecule in the cluster adds
+exactly one base, and then stops.
+
+00:01:33.401 --> 00:01:35.517
+The whole cluster lights up in one colour.
+
+00:01:40.686 --> 00:01:45.676
+And the camera takes a photograph of
+the whole slide. Every cluster at once.
+
+00:01:52.994 --> 00:01:56.156
+Then the machine cuts the block off
+and washes the dye away.
+
+00:02:02.343 --> 00:02:06.810
+And does it all again.
+Add one base, photograph, unblock.
+
+00:02:07.395 --> 00:02:12.641
+Add one base, photograph, unblock.
+A hundred and fifty times.
+
+00:02:17.616 --> 00:02:20.337
+Follow one cluster
+through all those photographs
+
+00:02:20.402 --> 00:02:23.471
+and the colours spell out
+a hundred and fifty letters.
+
+00:02:24.056 --> 00:02:25.163
+That is one read.
+
+00:02:31.959 --> 00:02:35.643
+And because every cluster is
+doing it in the same photograph,
+
+00:02:35.942 --> 00:02:38.430
+the machine reads them
+all at the same time.
+
+00:02:39.130 --> 00:02:41.456
+Six hundred million reads from one run.
+
+00:02:48.303 --> 00:02:51.743
+That word, 'at the same time',
+is the whole invention.
+
+00:02:54.813 --> 00:02:59.542
+Sanger sequencing reads a few dozen
+molecules, one sample after another.
+
+00:03:00.150 --> 00:03:02.035
+This reads billions in parallel.
+
+00:03:02.561 --> 00:03:05.468
+Computer scientists call
+it parallel processing,
+
+00:03:05.847 --> 00:03:09.160
+and it is the same reason
+a graphics card can draw a game:
+
+00:03:09.469 --> 00:03:12.399
+many small jobs, done simultaneously.
+
+00:03:14.994 --> 00:03:18.678
+It was invented here,
+in Cambridge, by two chemists,
+
+00:03:18.837 --> 00:03:21.616
+Shankar Balasubramanian
+and David Klenerman.
+
+00:03:22.119 --> 00:03:25.141
+Their company, Solexa,
+became part of Illumina,
+
+00:03:25.312 --> 00:03:28.520
+and their machines now sequence
+most of the world's DNA.
+
+00:03:33.337 --> 00:03:37.126
+One more thing, because it explains
+the biggest number in this film.
+
+00:03:37.594 --> 00:03:43.124
+Every base gets read about thirty times
+over, by thirty different pieces of DNA.
+
+00:03:43.697 --> 00:03:46.859
+The machine makes mistakes:
+roughly one letter in a thousand.
+
+00:03:47.397 --> 00:03:50.640
+But a real difference shows
+up in nearly all thirty reads,
+
+00:03:50.938 --> 00:03:52.869
+and a mistake shows up in one.
+
+00:03:53.338 --> 00:03:57.018
+That is how you tell them apart,
+and it is why one person's
+
+00:03:57.018 --> 00:04:00.644
+genome is six hundred million
+reads rather than twenty million.
+
+00:04:01.651 --> 00:04:02.862
+But there is a price.
+
+00:04:03.435 --> 00:04:07.955
+The machine hands you six hundred million
+short pieces in no particular order,
+
+00:04:08.172 --> 00:04:10.637
+with no idea where any of them came from.
+
+00:04:15.924 --> 00:04:19.458
+Putting them back in the right
+place is somebody else's problem.
+
+00:04:20.007 --> 00:04:23.233
+Hers, in fact. That is module four.

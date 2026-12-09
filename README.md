@@ -46,6 +46,9 @@ assets/js/
 assets/data/          sequences and structures the labs load
 assets/vendor/        third-party code, served from here rather than a CDN (see THIRD_PARTY.md)
 assets/img/avatars/   the twelve avatars
+assets/video/         the thirty films, their captions and their poster frames (see VIDEOS.md)
+video-scripts/        the scripts the films were made from, the production guides, and what is
+                      still to be decided about them (REVIEW-NOTES.md)
 archive/              a record of the old 2019–2020 WordPress site
 ```
 
@@ -87,8 +90,11 @@ then add `<div class="lab" data-lab="yourlab" data-title="Tab name"></div>` to t
 and a `<script>` tag for the file. Configuration can go in a `<script type="application/json">` inside
 the lab div.
 
-**Films.** `VIDEOS.md` lists every film the course has a place for, what it should show, and how to
-add one. The pages work without them.
+**Films.** All thirty are made and in `assets/video/`, served from this site rather than YouTube, with
+captions and a transcript built from the same file. A page holds only
+`<div class="video" data-video="m05-sickle"></div>`; everything else is one entry in `assets/js/videos.js`.
+`VIDEOS.md` says how to replace one. The cuts now in the repository are review animatics: what is still
+to be decided about them, including several factual corrections, is in `video-scripts/REVIEW-NOTES.md`.
 
 **The contact address, the coordinator's name and the site name** are set once, at the top of
 `assets/js/site.js`, in `LP.config`.
