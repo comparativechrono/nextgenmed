@@ -51,6 +51,15 @@
 .route-card h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
 .route-card p { font-size: .95rem; margin: 0 0 .5rem; }
 .route-card ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+/* The avatar maker, embedded in its own frame so the GPL part of the site and
+   the rest stay separable, and so its styles cannot reach these pages. */
+.maker { margin: 1.5rem 0; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--line); border-top: 5px solid var(--disc); border-radius: var(--r-m); background: var(--paper); }
+.maker h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.maker p { font-size: .95rem; }
+.maker iframe { display: block; width: 100%; height: 640px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--paper); margin: .9rem 0 .7rem; }
+.maker .fine { font-size: .85rem; color: var(--ink-2); margin: 0; }
+@media (max-width: 560px) { .maker { padding: .9rem; } .maker iframe { height: 560px; } }
+
 .faq { border-top: 1px solid var(--line); padding: .8rem 0; }
 .faq summary { font-weight: 700; cursor: pointer; font-size: 1.05rem; }
 .faq[open] summary { margin-bottom: .5rem; }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your avatar — Launchpad</title>
+<meta name="robots" content="noindex">
+<!--
+  Launchpad avatar maker. Copyright (c) 2026 University of Cambridge.
+  A derivative of Avatar Maker by favrora, https://github.com/favrora/Avatar-Maker
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later
+  version. It is distributed WITHOUT ANY WARRANTY; see the LICENSE file beside
+  this page, and README.md for what we changed.
+-->
+<link rel="stylesheet" href="avatar.css">
+</head>
+<body>
+<div class="wrap">
+  <h1 class="sr">Make your avatar</h1>
+
+  <div class="stage">
+    <div class="face" id="face"></div>
+    <div class="presets" id="presets"></div>
+    <div class="go">
+      <button type="button" class="primary" id="download">Save as a picture</button>
+      <a class="secondary" href="mailto:tjh70@cam.ac.uk?subject=Launchpad%3A%20my%20avatar&amp;body=Here%20is%20my%20avatar.%20Please%20attach%20the%20picture%20you%20just%20saved%20before%20you%20send%20this.%0A%0AMy%20job%3A%0AHow%20I%20got%20there%3A%0AWhat%20a%20day%20looks%20like%3A%0A">Email it to us</a>
+    </div>
+    <p class="hint" id="sent" hidden>Saved. Now press <b>Email it to us</b> and attach the picture from your downloads.</p>
+    <p class="hint">Nothing you do here leaves your device until you send the email yourself.</p>
+  </div>
+
+  <div id="choices"></div>
+
+  <p class="credit">Built from <a href="https://github.com/favrora/Avatar-Maker" rel="noopener">Avatar Maker</a> by favrora, used and modified under the <a href="LICENSE">GNU General Public Licence v3</a>. Our changes are listed in the <a href="https://github.com/comparativechrono/nextgenmed/tree/main/avatar-maker" rel="noopener">source</a>.</p>
+</div>
+
+<script src="parts.js"></script>
+<script src="avatar.js"></script>
+</body>
+</html>

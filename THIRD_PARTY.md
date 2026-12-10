@@ -50,6 +50,22 @@ on the page that uses it, and in the credits on the about page.
 Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
 "Sequencing costs" data, which is in the public domain.
 
+## The avatar maker
+
+The twelve guides were drawn with **[Avatar Maker](https://github.com/favrora/Avatar-Maker)
+by favrora**, and the tool in `avatar-maker/` is a derivative of it, so that anyone who
+volunteers can build themselves an avatar in the same style and send it to us.
+
+| What | Licence | Where it came from |
+|---|---|---|
+| **Avatar Maker** (the SVG parts) | GNU General Public Licence v3 | favrora, <https://github.com/favrora/Avatar-Maker> |
+
+Because the GPL is a copyleft licence, everything in `avatar-maker/` is GPL-3.0, not
+MIT. The folder is self-contained and the about page embeds it in a frame, so the two
+licences do not mix; `avatar-maker/README.md` sets out the separation and lists every
+change we made, including the tattoo layer we removed, the lab coat, scrubs and ID
+badge we drew, and the eight skin tones that replaced the original two.
+
 ## The films and their narration
 
 The thirty films in `assets/video/` were made for Launchpad from the scripts in `video-scripts/`, using

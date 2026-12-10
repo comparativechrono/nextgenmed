@@ -26,6 +26,12 @@ MIT License
 
 Copyright (c) 2026 University of Cambridge
 
+This licence covers the whole repository EXCEPT the avatar-maker/ folder, which is
+a derivative of Avatar Maker by favrora and is licensed under the GNU General
+Public Licence v3. Its licence text is in avatar-maker/LICENSE, and what we changed
+is in avatar-maker/README.md. Nothing outside that folder loads code from it: the
+about page embeds it in a frame.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction,
 including without limitation the rights to use, copy, modify, merge, publish, distribute,

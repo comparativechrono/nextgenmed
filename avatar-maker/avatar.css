@@ -1,0 +1,75 @@
+/* Launchpad avatar maker — part of a GPL-3.0 work. See LICENSE in this folder.
+   Self-contained on purpose: this page loads no stylesheet from the rest of the
+   site, so the GPL part and the MIT part stay separable. The two font files are
+   shared because they are data, under the SIL Open Font Licence. */
+
+@font-face { font-family: 'Recursive'; src: url('../assets/fonts/recursive-latin-full.woff2') format('woff2-variations'), url('../assets/fonts/recursive-latin-full.woff2') format('woff2');
+  font-weight: 300 1000; font-style: oblique 0deg 15deg; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('../assets/fonts/atkinson-hyperlegible-next.woff2') format('woff2-variations'), url('../assets/fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 200 800; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #13223b; --ink-2: #44546f; --ink-3: #6b7a92;
+  --paper: #fbfdff; --panel: #eef4fa; --panel-2: #e2ecf6; --line: #d3dfeb;
+  --link: #0b5fa5; --disc-soft: #dcf2ff;
+  --r-s: 6px; --r-m: 10px; --r-l: 18px;
+  --body: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --display: 'Recursive', 'Segoe UI', system-ui, sans-serif;
+  --focus: 0 0 0 3px #fff, 0 0 0 6px #0b5fa5;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); padding: 1rem; }
+
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1.5rem; align-items: start; max-width: 860px; margin: 0 auto; }
+
+/* ---------- the avatar ---------- */
+.stage { position: sticky; top: 1rem; }
+.face { width: 100%; max-width: 300px; aspect-ratio: 1; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.face svg { display: block; width: 100%; height: 100%; }
+
+.presets { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; }
+.presets button { font: 600 .85rem var(--body); color: var(--link); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .7rem; cursor: pointer; }
+.presets button:hover { background: var(--disc-soft); }
+.presets button:focus-visible { outline: 0; box-shadow: var(--focus); }
+
+.go { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.go a, .go button { font: 700 .95rem var(--body); border-radius: var(--r-m); padding: .55rem 1rem; cursor: pointer; border: 1px solid var(--link); text-decoration: none; }
+.go .primary { background: var(--link); color: #fff; }
+.go .primary:hover { background: #094a82; }
+.go .secondary { background: #fff; color: var(--link); }
+.go .secondary:hover { background: var(--disc-soft); }
+.go a:focus-visible, .go button:focus-visible { outline: 0; box-shadow: var(--focus); }
+.hint { font-size: .85rem; color: var(--ink-2); margin: .6rem 0 0; max-width: 34ch; }
+
+/* ---------- the choices ---------- */
+.layer { border-top: 1px solid var(--line); padding: .8rem 0 .2rem; }
+.layer:first-child { border-top: 0; padding-top: 0; }
+.layer h2 { font: 700 .95rem var(--body); margin: 0 0 .5rem; color: var(--ink-2); }
+
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: .4rem; }
+.opts button { padding: 0; border: 2px solid var(--line); border-radius: var(--r-m); background: var(--panel); cursor: pointer; overflow: hidden; aspect-ratio: 1; }
+.opts button svg { display: block; width: 100%; height: 100%; }
+.opts button:hover { border-color: #9fc4e4; }
+.opts button[aria-pressed="true"] { border-color: var(--link); background: var(--disc-soft); }
+.opts button:focus-visible { outline: 0; box-shadow: var(--focus); }
+.opts .none { display: grid; place-items: center; font: 600 .75rem var(--body); color: var(--ink-3); }
+
+.swatches { display: flex; flex-wrap: wrap; gap: .4rem; }
+.swatches button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; }
+.swatches button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
+.swatches button:focus-visible { outline: 0; box-shadow: var(--focus); }
+
+.credit { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .8rem; font-size: .8rem; color: var(--ink-3); }
+.credit a { color: var(--link); }
+
+@media (max-width: 680px) {
+  .wrap { grid-template-columns: 1fr; }
+  .stage { position: static; }
+  .face { margin: 0 auto; }
+  .presets, .go { justify-content: center; }
+  .hint { max-width: none; text-align: center; }
+}

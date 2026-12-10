@@ -47,6 +47,8 @@ assets/data/          sequences and structures the labs load
 assets/vendor/        third-party code, served from here rather than a CDN (see THIRD_PARTY.md)
 assets/img/avatars/   the twelve avatars
 assets/video/         the thirty films, their captions and their poster frames (see VIDEOS.md)
+avatar-maker/         the avatar maker embedded on the about page. GPL-3.0, not MIT:
+                      see avatar-maker/README.md before you touch or move it
 video-scripts/        the scripts the films were made from, the production guides, and what is
                       still to be decided about them (REVIEW-NOTES.md)
 archive/              a record of the old 2019–2020 WordPress site
