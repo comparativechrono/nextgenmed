@@ -1,8 +1,8 @@
 # The Launchpad avatar maker
 
 A small tool that lets someone build an avatar in the same drawing style as the
-twelve guides, save it as a PNG, and email it to us. It is embedded in a frame on
-[the about page](../about.html) and also works on its own at `avatar-maker/index.html`.
+twelve guides, save it as a PNG, and email it to us. It is a page of its own, opened
+in a new tab by a button in the *Be an avatar* section of [the about page](../about.html).
 
 ## Where it comes from, and what it is licensed under
 
@@ -16,8 +16,8 @@ way. The two are kept apart deliberately:
 
 - this folder loads no stylesheet or script from the rest of the site, and the rest
   of the site loads nothing from this folder;
-- the about page embeds it in an `<iframe>`, which is a separate document, so the
-  two programs are aggregated rather than combined;
+- the about page only links to it. A link is not a combination, so the two programs
+  are aggregated rather than combined, and each keeps its own licence;
 - the only thing shared is the two font files, which are data under the SIL Open
   Font Licence.
 

@@ -61,7 +61,7 @@ volunteers can build themselves an avatar in the same style and send it to us.
 | **Avatar Maker** (the SVG parts) | GNU General Public Licence v3 | favrora, <https://github.com/favrora/Avatar-Maker> |
 
 Because the GPL is a copyleft licence, everything in `avatar-maker/` is GPL-3.0, not
-MIT. The folder is self-contained and the about page embeds it in a frame, so the two
+MIT. The folder is self-contained and the about page only links to it, so the two
 licences do not mix; `avatar-maker/README.md` sets out the separation and lists every
 change we made, including the tattoo layer we removed, the lab coat, scrubs and ID
 badge we drew, and the eight skin tones that replaced the original two.

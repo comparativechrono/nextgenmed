@@ -22,7 +22,9 @@
 html, body { margin: 0; }
 body { background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); padding: 1rem; }
 
-.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top { max-width: 860px; margin: 0 auto 1.3rem; }
+.top h1 { font: 700 1.6rem/1.2 var(--display); margin: 0 0 .3rem; letter-spacing: -0.01em; }
+.top p { margin: 0; color: var(--ink-2); max-width: 62ch; }
 
 .wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1.5rem; align-items: start; max-width: 860px; margin: 0 auto; }
 
@@ -63,7 +65,8 @@ body { background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body); 
 .swatches button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
 .swatches button:focus-visible { outline: 0; box-shadow: var(--focus); }
 
-.credit { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .8rem; font-size: .8rem; color: var(--ink-3); }
+.credit { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 1.4rem; padding-top: .8rem; font-size: .83rem; color: var(--ink-3); }
+.credit p { margin: 0 0 .35rem; max-width: 70ch; }
 .credit a { color: var(--link); }
 
 @media (max-width: 680px) {
