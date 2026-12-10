@@ -28,13 +28,16 @@ Ten of these change what a student is told. The rest are judgement calls.
 |---|---|---|
 | `m04-dp` | 3:10 | Two sequences of 3 x 10^9 letters give (3 x 10^9 + 1)^2 grid cells, about 9 x 10^18. Approve that wording. |
 | `m05-sickle` | 2:58 | The map compares historical malaria regions with HbS frequency as a qualitative schematic. Decide how much geographic detail the final artwork should carry. [Published comparison](https://www.nature.com/articles/ncomms1104) |
-| `m01-career` | 0:00 | The bedside clock reads 06:40 and the narrator says half past six. Pick one. |
-| `m03-guide` | opening | The chart runs 2001-2022; the voice compares the first human genome in 2003 with sequencing today. Confirm the two time points, and whether the comparison is project cost or cost per genome. |
+
 
 ## Settled
 
 The alignment of `GATTACA` with `GCATGCA` scores **1**: four matches at +4, three mismatches at -3, no
 gaps. The script, the film, the narration and the captions all now use that, and so does the module 4 lab.
+
+Two of the judgement calls were taken in the cut delivered on 10 December 2026, so they are off the list:
+the bedside clock in `m01-career` now reads 06:30 against "half past six", and the two cost panels in
+`m03-guide` now separate the completed Human Genome Project in 2003 from the later cost per genome.
 
 ## Pronunciation
 
