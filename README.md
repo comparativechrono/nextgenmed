@@ -117,20 +117,17 @@ The site is live at <http://nextgenmed.university>. The custom domain is set to 
 Pages addresses. The old `comparativechrono.github.io/nextgenmed/` address now redirects here, so the
 domain is the only address that matters.
 
-Two things are still outstanding.
+One thing is still outstanding.
 
-**HTTPS.** GitHub issues the certificate itself once the domain resolves, which can take anything from
-a few minutes to a day. Until it does, `https://nextgenmed.university` will not connect. When GitHub
-reports the certificate as issued, tick **Enforce HTTPS** in Settings → Pages. Leaving it unticked
-after that point means visitors can be served over plain HTTP.
+**HTTPS is not working yet.** `https://nextgenmed.university` returns a certificate that does not
+cover the domain, so browsers will refuse it. GitHub issues the certificate itself and allows up to a
+day for it. If it is still failing after that, remove the custom domain in Settings → Pages, save, and
+type it back in: that re-triggers provisioning, and now that the DNS is right it usually completes in
+minutes. It rewrites the `CNAME` file, which is harmless. Once GitHub reports the certificate as
+issued, tick **Enforce HTTPS** on the same page.
 
-**`www` does not resolve.** There is no record for `www.nextgenmed.university`, so anyone who types or
-links the `www` form gets nothing. Add this at the registrar and GitHub will redirect it to the bare
-domain:
-
-| Type | Name | Value |
-|---|---|---|
-| CNAME | `www` | `comparativechrono.github.io.` |
+**`www` now works.** `www.nextgenmed.university` resolves and redirects to the bare domain, so both
+forms reach the site.
 
 For reference, the apex points at GitHub's four Pages addresses — `185.199.108.153`,
 `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. Check GitHub's own documentation before
