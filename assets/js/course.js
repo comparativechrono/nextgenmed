@@ -266,7 +266,7 @@
     function celebrate() {
       const d = dialog('Module ' + mod.n + ' complete', h('div', null,
         h('div', { class: 'finish' }, h('img', { src: LP.avatar(guide.id, 480), alt: '' }), h('h3', null, 'You finished ' + mod.title + '.'),
-          h('p', null, 'It is ticked off on your course map. Finish all twelve modules for your Launchpad certificate.'))),
+          h('p', null, 'It\'s ticked off on your course map. When you\'ve finished all twelve modules, you can print your Launchpad certificate.'))),
         [h('a', { class: 'btn ghost', href: LP.root + 'launchpad/certificate.html' }, 'See your certificate progress'), h('a', { class: 'btn', href: LP.root + 'launchpad/' }, 'Choose the next module')]);
       d.showModal();
     }

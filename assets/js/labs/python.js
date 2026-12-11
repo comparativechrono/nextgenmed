@@ -62,7 +62,7 @@
     let cur = 0;
     const saved = api.state('code') || {};
     const passedSet = new Set(api.state('passed') || []);
-    el.append(h('h3', null, cfg.title || 'Python'), h('p', { class: 'lab-intro', html: cfg.intro || 'Real Python, running in your browser. Write your code, press Run (or Ctrl and Enter), then Check.' }));
+    el.append(h('h3', null, cfg.title || 'Python'), h('p', { class: 'lab-intro', html: cfg.intro || 'This is real Python, running in your browser. Write your code and press Run (or Ctrl and Enter) to try it, then press Check.' }));
     const tabs = h('div', { class: 'py-tabs', role: 'tablist' });
     const task = h('div', { class: 'py-task' });
     const ed = h('textarea', { class: 'py-code', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Python code' });

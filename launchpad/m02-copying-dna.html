@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Copying DNA: PCR and gels. Launchpad module 2</title>
+<title>Copying DNA: PCR and gels | Launchpad module 2</title>
 <meta name="description" content="Launchpad module 2, with the laboratory technician: semi-conservative replication, PCR, the maths of doubling, gel electrophoresis, and the National DNA Database.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -51,7 +51,7 @@
     <li>Each strand acts as a <dfn data-def="A strand of DNA whose base sequence is copied when a complementary strand is made.">template</dfn>. Free DNA nucleotides are attracted to the exposed bases and pair with them by complementary base pairing: A with T, C with G.</li>
     <li><strong>DNA polymerase</strong> joins the new nucleotides together by condensation reactions, forming phosphodiester bonds in the new sugar–phosphate backbone.</li>
   </ol>
-  <p>The result is two DNA molecules, each made of one original strand and one new strand. Because each new molecule keeps half of the old one, this is called <dfn data-def="Replication in which each new DNA molecule contains one strand from the original molecule and one newly made strand.">semi-conservative replication</dfn>. DNA polymerase can only add nucleotides to the 3′ end of a strand, so new DNA is always built in the 5′ to 3′ direction: remember this for PCR.</p>
+  <p>The result is two DNA molecules, each made of one original strand and one new strand. Because each new molecule keeps half of the old one, this is called <dfn data-def="Replication in which each new DNA molecule contains one strand from the original molecule and one newly made strand.">semi-conservative replication</dfn>. DNA polymerase can only add nucleotides to the 3′ end of a strand, so new DNA is always built in the 5′ to 3′ direction. You'll need this for PCR.</p>
   <button class="try" type="button" data-open-lab="replication">Watch replication</button>
   <h3>How do we know? Meselson and Stahl</h3>
   <p>In 1958 Matthew Meselson and Franklin Stahl tested three ideas: semi-conservative replication, conservative replication (the original molecule stays whole and a completely new copy is made) and dispersive replication (old and new DNA are mixed in pieces along both strands). They grew bacteria on a heavy isotope of nitrogen, <sup>15</sup>N, until all their DNA was heavy, then moved them to normal <sup>14</sup>N. After each generation they spun the DNA in a tube of caesium chloride solution, where DNA settles at a height that depends on its density.</p>
@@ -297,7 +297,7 @@
   <div class="lab" data-lab="gel" data-title="Gel"></div>
   <div class="lab" data-lab="python" data-title="Python"><script type="application/json">
   { "title": "Simulate PCR in Python",
-    "intro": "Real Python, running in your browser. Write your code, press <b>Run</b> (or Ctrl and Enter) to try it, then <b>Check</b>.",
+    "intro": "This is real Python, running in your browser. Write your code and press <b>Run</b> (or Ctrl and Enter) to try it, then press <b>Check</b>.",
     "exercises": [
       { "id": "pcr-loop", "title": "Double it", "task": "<p>Start with one copy. Use a <code>for</code> loop to run 10 cycles, doubling <code>copies</code> each time, and print the cycle number and the number of copies each time.</p>",
         "starter": "copies = 1\nfor cycle in range(1, 11):\n    # double the number of copies on the next line\n    \n    print(cycle, copies)\n",

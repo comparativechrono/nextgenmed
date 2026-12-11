@@ -40,7 +40,7 @@
 
     { id: 'laboratory-technician', title: 'Laboratory technician', module: 2,
       line: 'Runs the tests in the lab: extracting DNA, setting up PCR, loading gels and sequencers.',
-      about: 'Laboratory technicians and genetic technologists do the hands-on work in a genetics lab: extracting DNA from blood and saliva, setting up PCR, running gels and sequencers, and checking that every sample is labelled and tracked. Their care is what makes a test result trustworthy.',
+      about: 'Laboratory technicians and genetic technologists do the hands-on work in a genetics lab: extracting DNA from blood and saliva, setting up PCR, running gels and sequencers, and checking that every sample is labelled and tracked. A test result can only be trusted if all of this is done carefully.',
       day: ['Extract DNA from the morning\'s blood samples', 'Set up a PCR plate and run a gel to check the products', 'Load the sequencer and record every step in the lab system'],
       route: ['Start as a healthcare science assistant (Level 2 apprenticeship) or associate (Level 4), learning on the job', 'Or take a degree in biomedical science or a life science; a degree apprenticeship (Level 6) lets you earn while you study', 'With an accredited degree and a training portfolio you can register as a biomedical scientist with the HCPC'],
       subjects: ['bio', 'chem'],
@@ -88,7 +88,7 @@
 
     { id: 'drug-discovery-scientist', title: 'Drug discovery scientist', module: 8,
       line: 'Designs and tests new molecules that switch faulty proteins on or off.',
-      about: 'Finding the change in DNA behind a patient\'s condition is a great start, but how do you treat it? Drug discovery scientists find proteins to target, design molecules that fit them, make and test those molecules, and work out how the body handles them. Most work in pharmaceutical and biotech companies.',
+      about: 'Finding the DNA change behind a patient\'s condition is only the first step, because someone then has to work out how to treat it. Drug discovery scientists find proteins to target, design molecules that fit them, make and test those molecules, and work out how the body handles them. Most work in pharmaceutical and biotech companies.',
       day: ['Look at a computer model of a protein to plan the next molecule', 'Make and purify a batch of new compounds', 'Test which compounds stop the enzyme, and how strongly'],
       route: ['A levels in chemistry and biology, and maths helps', 'A degree in chemistry, pharmacology or biochemistry; a Level 6 laboratory scientist degree apprenticeship is another way in', 'Many drug discovery scientists also have a PhD'],
       subjects: ['chem', 'bio', 'maths'],

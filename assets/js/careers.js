@@ -94,7 +94,7 @@
         return h('li', null, h('a', { href: '#' + c.id }, h('img', { src: LP.avatar(c.id, 160), alt: '', width: 72, height: 72 }), h('b', null, c.title)), h('span', null, c.line),
           h('a', { class: 'go', href: 'launchpad/' + m.slug + '.html' }, 'Module ' + m.n + ': ' + m.title));
       })),
-      h('p', { class: 'small muted' }, 'This is a conversation starter, not a test. Nobody has to decide now, and most people in these jobs did not plan them at your age.'),
+      h('p', { class: 'small muted' }, 'This is just to get you thinking. Nobody has to decide now, and most people in these jobs didn\'t plan them at your age.'),
       h('p', null, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { step = 0; for (const k in score) delete score[k]; ask(); } }, 'Start again')));
   }
   ask();

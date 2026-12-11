@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rare disease and the whole genome. Launchpad module 10</title>
+<title>Rare disease and the whole genome | Launchpad module 10</title>
 <meta name="description" content="Launchpad module 10, with the consultant geneticist: new mutations and meiosis, filtering a whole genome with Boolean logic, matching a child's features to a gene, Bayes' theorem and screening, and sequencing every newborn.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -84,7 +84,7 @@
 <section class="chapter" id="filter" data-lab="trio" data-time="16">
   <h2>One change among millions</h2>
   <p>Maya's genome differs from the reference genome at about 4.5 million places. Nearly all are common, harmless variants. Bioinformatic filters cut the list down step by step: remove poor-quality calls, keep only rare variants, keep those that change a protein, and keep those in genes linked to disease.</p>
-  <p>Sequencing both parents (a <strong>trio</strong>) is powerful: it shows which variants are new in the child, and whether two variants in the same gene came from different parents, which matters for recessive conditions. The last filters are <strong>Boolean</strong> conditions, combined with AND, OR and NOT. For each variant, the computer evaluates a condition like this and keeps the variant only if the result is TRUE:</p>
+  <p>Sequencing both parents (a <strong>trio</strong>) helps a great deal, because it shows which variants are new in the child, and whether two variants in the same gene came from different parents, which matters for recessive conditions. The last filters are <strong>Boolean</strong> conditions, combined with AND, OR and NOT. For each variant, the computer evaluates a condition like this and keeps the variant only if the result is TRUE:</p>
   <p class="formula">(de_novo OR recessive) AND in_panel</p>
   <p>NHS laboratories use <strong>panels</strong>: lists of genes known to cause each kind of condition, agreed by experts and kept in Genomics England's PanelApp.</p>
   <button class="try" type="button" data-open-lab="trio">Filter Maya's variants</button>
@@ -180,13 +180,13 @@
   </div>
   <div class="q" data-q="m10-eth-text" data-type="text">
     <p class="q-text">A baby cannot consent to having their genome sequenced. Is that a reason not to do it? Explain your view.</p>
-    <div class="q-model">One view: parents consent for babies all the time (vaccinations, the blood spot test), and finding a treatable condition early is clearly in the baby's interests. Another: a genome contains information the child might never want to know, such as adult-onset risks, so looking only at treatable childhood conditions, and leaving the rest for the child to decide later, protects their "right to an open future". How the data are stored and who can use them also matter.</div>
+    <div class="q-model">Some would say that parents consent for babies all the time (vaccinations, the blood spot test), and finding a treatable condition early is clearly in the baby's interests. Others would say that a genome contains information the child might never want to know, such as adult-onset risks, so looking only at treatable childhood conditions, and leaving the rest for the child to decide later, protects their "right to an open future". How the data are stored and who can use them also matter.</div>
   </div>
 </section>
 
 <section class="chapter" id="career" data-lab="career" data-time="14">
   <h2>Career file: the consultant geneticist</h2>
-  <div class="guide" data-who="consultant-geneticist"><p>Genetics is one of the few medical specialties that looks after whole families, sometimes over generations. We use the newest technology in medicine, but the conversations are as human as they get.</p></div>
+  <div class="guide" data-who="consultant-geneticist"><p>Genetics is one of the few medical specialties that looks after whole families, sometimes over generations. We use some of the newest technology in medicine, but most of the job is talking with families.</p></div>
   <p>Clinical geneticists are doctors. After a medical degree and two foundation years, they train first in general medicine or paediatrics and then in clinical genetics, in the NHS's regional genetics services. They diagnose rare conditions, explain inheritance and risks, and look after families with inherited cancers, heart conditions and more. Many also do research.</p>
   <div class="video" data-video="m10-career"></div>
   <h3>Check what you have learned</h3>
@@ -241,7 +241,7 @@
       { "theory": "utilitarian", "text": "Count the outcomes across a whole population: children saved from harm by early treatment, against anxiety from false alarms, the cost, and the risk of the data being misused. Stored genomes could also power research that helps future children. A utilitarian would want good evidence on each of these, which is exactly what the Generation Study is collecting." },
       { "theory": "kant", "text": "Each child must be treated as an end in themselves, never merely as a means. Sequencing a baby to help them is consistent with that; storing their genome mainly for research, without their consent, might use them as a means for others' benefit. A Kantian would insist the child can decide about their own data when they are old enough." }
     ],
-    "after": "The Generation Study is real; this future scenario is not yet." }
+    "after": "The Generation Study is real, but the scenario above hasn't happened yet." }
   </script></div>
   <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"consultant-geneticist"}'></div>
 </section>

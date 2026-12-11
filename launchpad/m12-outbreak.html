@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outbreak! Launchpad module 12</title>
+<title>Outbreak! | Launchpad module 12</title>
 <meta name="description" content="Launchpad module 12, with the science communicator: viruses and the immune response, the SIR model of an epidemic, tracking a virus with its genomes, antibiotic resistance, and telling the truth in a crisis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -19,7 +19,7 @@
   <h2>A new virus</h2>
   <div class="guide" data-who="science-communicator">
     <p>Hello, I'm a science communicator. I work with scientists to explain their work to everyone else: on the radio, in schools, in museums and online.</p>
-    <p>Tonight I'm live on the news at ten. A new virus has been found in three towns, nobody knows yet how fast it spreads, and I have ninety seconds to explain what we know, what we do not know, and what people should do. Get it wrong in either direction and people are harmed: too much alarm, or too little. Everything in this module is what I need to understand before I open my mouth.</p>
+    <p>Tonight I'm live on the news at ten. A new virus has been found in three towns, nobody knows yet how fast it spreads, and I have ninety seconds to explain what we know, what we do not know, and what people should do. If I get it wrong in either direction, people could be harmed, by too much alarm or by too little. This module covers what I need to understand before I say anything.</p>
   </div>
   <div class="video" data-video="m12-guide"></div>
   <h3>By the end of this module you will be able to</h3>
@@ -50,9 +50,9 @@
     <li>A phagocyte displays pieces of the invader, called <dfn data-def="A molecule, usually a protein, that the immune system recognises as foreign and responds to.">antigens</dfn>, on its surface.</li>
     <li>A T helper cell with a complementary receptor recognises the antigen and divides, releasing chemicals that activate other cells. Cytotoxic T cells kill infected cells.</li>
     <li>A B cell with a complementary antibody divides into <strong>plasma cells</strong>, which pour out antibodies that stick to the antigen, and <strong>memory cells</strong>, which remain.</li>
-    <li>If the same antigen appears again, the memory cells respond much faster and more strongly: the <strong>secondary response</strong>. That is immunity, and that is what vaccines create without the illness.</li>
+    <li>If the same antigen appears again, the memory cells respond much faster and more strongly: the <strong>secondary response</strong>. That is immunity, and vaccines produce it without your having to catch the illness.</li>
   </ul>
-  <p>Vaccines contain a weakened or inactivated pathogen, a part of one, or, as in the mRNA COVID-19 vaccines, instructions for your own cells to make one protein of it. Viruses change, so the antigen may change too: that is <strong>antigenic variation</strong>, and it is why the flu vaccine is updated each year.</p>
+  <p>Vaccines contain a weakened or inactivated pathogen, a part of one, or, as in the mRNA COVID-19 vaccines, instructions for your own cells to make one protein of it. Viruses change, so the antigen may change too. This is called <strong>antigenic variation</strong>, and it's why the flu vaccine is updated each year.</p>
   <button class="try" type="button" data-open-lab="spike3d">See how the virus binds</button>
   <div class="activity">
     <p class="act-t">The lock and the key</p>
@@ -85,7 +85,7 @@
   <p>The simplest useful model divides everyone into three groups and moves people between them:</p>
   <p class="formula">dS/dt = −βSI/N<br>dI/dt = βSI/N − γI<br>dR/dt = γI<span class="note-in">S susceptible, I infectious, R recovered; β how fast it spreads, γ = 1 ÷ the infectious period, and R₀ = β ÷ γ</span></p>
   <p>These equations cannot be solved with algebra, so they are solved numerically: start from the values today, work out the rates, step forward a fraction of a day, and repeat. That is <strong>Euler's method</strong>, and the lab does it a thousand times a second.</p>
-  <p>The epidemic does not stop because the virus runs out of energy. It slows as S falls: each case meets fewer susceptible people. The number of new cases per case becomes R₀ × S/N, and once that drops below 1 the epidemic turns over. Vaccination gets there without the illness: when more than 1 − 1/R₀ of the population is immune, the chain breaks. That fraction is the <strong>herd immunity threshold</strong>, and it protects people who cannot be vaccinated.</p>
+  <p>The epidemic does not stop because the virus runs out of energy. It slows as S falls: each case meets fewer susceptible people. The number of new cases per case becomes R₀ × S/N, and once that drops below 1 the epidemic turns over. Vaccination can get there without people falling ill. When more than 1 − 1/R₀ of the population is immune, chains of infection die out. That fraction is the <strong>herd immunity threshold</strong>, and it protects people who cannot be vaccinated.</p>
   <button class="try" type="button" data-open-lab="sir">Run the model</button>
   <div class="activity">
     <p class="act-t">Explore the epidemic</p>
@@ -120,8 +120,8 @@
 
 <section class="chapter" id="trees" data-lab="outbreak" data-time="16">
   <h2>Genomes track the spread</h2>
-  <p>Every time a virus copies its genome, there is a chance of a mistake. For a virus like SARS-CoV-2 that is roughly two changes a month: fast enough to tell one chain of transmission from another, slow enough that people infected by the same person have almost identical genomes.</p>
-  <p>So the genomes are a record of the journey, and the family tree of the sequences is close to the family tree of the infections. In the COVID-19 pandemic the UK sequenced more than two million genomes of the virus, about a quarter of all those shared worldwide, first through the COG-UK consortium and then as a national public health service. Hospitals used this to see whether infections had spread on a ward, and public health teams used it to watch new variants appear.</p>
+  <p>Every time a virus copies its genome, there is a chance of a mistake. For a virus like SARS-CoV-2 that is roughly two changes a month: fast enough to tell one chain of transmission from another, but slow enough that people infected by the same person have almost identical genomes.</p>
+  <p>So the genomes record how the virus has travelled, and the family tree of the sequences is close to the family tree of the infections. In the COVID-19 pandemic the UK sequenced more than two million genomes of the virus, about a quarter of all those shared worldwide, first through the COG-UK consortium and then as a national public health service. Hospitals used this to see whether infections had spread on a ward, and public health teams used it to watch new variants appear.</p>
   <button class="try" type="button" data-open-lab="outbreak">Investigate the outbreak</button>
   <div class="activity">
     <p class="act-t">Who caught it from whom?</p>
@@ -147,7 +147,7 @@
 
 <section class="chapter" id="resistance" data-lab="resistance" data-time="16">
   <h2>Superbugs</h2>
-  <p>Bacteria evolve, and they evolve fast: a generation can take twenty minutes. Mutations happen by chance all the time, and some make a bacterium resistant to an antibiotic. The antibiotic does not create resistance; it removes every bacterium that is not resistant, leaving the resistant ones with no competition. That is <strong>natural selection</strong>, happening in days.</p>
+  <p>Bacteria evolve, and they evolve fast: a generation can take twenty minutes. Mutations happen by chance all the time, and some make a bacterium resistant to an antibiotic. The antibiotic doesn't create resistance. It kills the bacteria that aren't resistant, which leaves the resistant ones without competition. This is <strong>natural selection</strong>, and it can happen in a few days.</p>
   <ul>
     <li>Variation exists in the population, by chance mutation.</li>
     <li>The antibiotic is a selection pressure: sensitive bacteria die, resistant ones survive.</li>
@@ -172,7 +172,7 @@
     </ul>
   </div>
   <div class="q" data-q="m12-course">
-    <p class="q-text">In the lab, why is stopping the antibiotic early the worst of the three choices?</p>
+    <p class="q-text">In the lab, why does stopping the antibiotic early leave the patient with resistant bacteria?</p>
     <ul class="opts">
       <li data-correct data-why="Right. The sensitive bacteria are killed, so the resistant ones have no competition, and then the antibiotic is removed before the remaining population is small enough to be cleared, so the resistant population grows back.">It removes the competition but leaves enough bacteria behind, and the survivors are mostly resistant</li>
       <li data-why="A short course does kill sensitive bacteria: that is part of the problem.">It does not kill any bacteria</li>
@@ -183,7 +183,7 @@
 
 <section class="chapter" id="ethics" data-lab="ethics" data-time="15">
   <h2>Ethics lab: telling the truth in a crisis</h2>
-  <p>Scientific advice early in an outbreak is uncertain, and it changes as evidence arrives. Explaining that honestly is hard: say too little and people are unprepared; say too much too confidently and trust is lost when the advice changes.</p>
+  <p>Scientific advice early in an outbreak is uncertain, and it changes as evidence arrives. Explaining that honestly is hard. If you say too little, people are unprepared, but if you speak too confidently, they stop trusting you when the advice changes.</p>
   <p>Graphs are part of this. The same numbers can be made to look alarming or reassuring by choosing where the axis starts, whether it is logarithmic, and which dates are shown. Try the "start the axis part-way up" switch in the epidemic lab to see how much difference it makes.</p>
   <p>John Stuart Mill argued that free discussion is the only way to find the truth, and that even a false opinion is worth hearing because it forces us to understand why the truth is true. Others argue that in a crisis, false information kills, and that platforms and governments should remove it.</p>
   <button class="try" type="button" data-open-lab="ethics">Open the ethics lab</button>
@@ -201,14 +201,14 @@
   </div>
   <div class="q" data-q="m12-eth-text" data-type="text">
     <p class="q-text">A scientist is asked on live television how many people will die. The honest answer is a wide range that depends on what people do. What should they say?</p>
-    <div class="q-model">Give the range and say plainly what it depends on, rather than a single number that will be quoted for months and will probably be wrong: "If nothing changes, somewhere between X and Y; if people do Z, far fewer." Say what is known, what is not, and what would change the answer. Admitting uncertainty early protects trust later, when the advice changes, and it gives people a reason to act rather than a number to argue about.</div>
+    <div class="q-model">Give the range and say plainly what it depends on, rather than a single number that will be quoted for months and will probably be wrong: "If nothing changes, somewhere between X and Y; if people do Z, far fewer." Say what is known, what is not, and what would change the answer. Being open about uncertainty from the start helps people keep trusting you later, when the advice changes.</div>
   </div>
 </section>
 
 <section class="chapter" id="career" data-lab="career" data-time="13">
   <h2>Career file: the science communicator</h2>
-  <div class="guide" data-who="science-communicator"><p>My job is to be the person in the room who asks "but what does that actually mean?" You need to understand the science properly to explain it simply. Explaining it simply is not the same as dumbing it down.</p></div>
-  <p>Science communicators work in museums and science centres, in universities and research institutes, for charities such as the Wellcome Trust and Cancer Research UK, in broadcasting and journalism, and in the press offices of the NHS and government. Most have a science degree; many have also done a master's in science communication or journalism, or started by volunteering: school outreach, a student newspaper, a podcast, a blog. If you like explaining things and you like science, start now, with what you have.</p>
+  <div class="guide" data-who="science-communicator"><p>My job is to be the person in the room who asks "but what does that actually mean?" You have to understand the science properly before you can explain it simply, and explaining something simply isn't the same as dumbing it down.</p></div>
+  <p>Science communicators work in museums and science centres, in universities and research institutes, for charities such as the Wellcome Trust and Cancer Research UK, in broadcasting and journalism, and in the press offices of the NHS and government. Most have a science degree; many have also done a master's in science communication or journalism, or started by volunteering, for example in school outreach, on a student newspaper, or by making a podcast or writing a blog. If you like science and enjoy explaining things, you can start now with whatever you have.</p>
   <div class="video" data-video="m12-career"></div>
   <h3>Check what you have learned</h3>
   <div class="q" data-q="m12-final-1" data-type="num" data-answer="1" data-tol="0.01">
@@ -274,7 +274,7 @@
       { "theory": "kant", "text": "Giving only the worst case, in order to produce a reaction, is using the public as a means to an end, and it is not honest. Kant would say the duty of truthfulness holds even when a lie would do good: a rule permitting officials to exaggerate could not be willed universally, because then no one would believe them." },
       { "theory": "virtue", "text": "An honest, courageous and practically wise expert tells the truth, including the uncertainty, and takes the trouble to explain it in a way people can use. Saying 'too early to say' may look cautious but can be a way of avoiding responsibility; there is usually something honest and useful to say." }
     ],
-    "after": "Made up, but close to real decisions made during the COVID-19 pandemic. The UK's official inquiry into that pandemic has examined how advice and uncertainty were communicated." }
+    "after": "This scenario is made up, but it is close to real decisions made during the COVID-19 pandemic. The UK's official inquiry into that pandemic has examined how advice and uncertainty were communicated." }
   </script></div>
   <div class="lab" data-lab="career" data-title="Career file" data-config='{"id":"science-communicator"}'></div>
 </section>

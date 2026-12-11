@@ -20,7 +20,7 @@
 
   LP.Labs.register('outbreak', function (el, cfg, api) {
     el.append(h('h3', null, 'Sequencing an outbreak'),
-      h('p', { class: 'lab-intro' }, 'Eleven people have caught the same new virus, in three different places. The question for public health is simple and hard: who caught it from whom? Every time the virus is copied, a few letters change by chance, so the genomes carry a record of its journey.'));
+      h('p', { class: 'lab-intro' }, 'Eleven people have caught the same new virus, in three different places. Public health teams need to know who caught it from whom, and that is harder to work out than it sounds. Every time the virus is copied, a few letters change by chance, so the genomes carry a record of its journey.'));
     const seedB = h('button', { class: 'btn ghost small', type: 'button' }, 'A different outbreak');
     const seqB = h('button', { class: 'btn', type: 'button' }, 'Sequence the eleven samples');
     const treeB = h('button', { class: 'btn', type: 'button', disabled: true }, 'Align and build a tree');
@@ -80,7 +80,7 @@
     revealB.addEventListener('click', () => {
       list.innerHTML = '';
       for (const [name, from, place, day] of CHAIN) list.append(h('div', { class: 'case', style: `--c:${COL[place]}` }, h('b', null, name), h('span', null, place), h('em', null, 'day ' + day), h('i', null, from ? 'caught it from ' + from : 'brought it into the town')));
-      say.textContent = 'Because this is a model, we know what really happened, so we can check the tree. Case 9 caught the virus from Case 3 at the school and took it to the café, where Case 10 caught it from Case 9. Case 11 caught it from Case 7 on the ward. The tree pointed the right way, but it could not prove any of these links on its own: genomes this alike also fit other chains, such as one through a person who was never tested. Public health teams put genomes together with who met whom, and when. They worked this way during the COVID-19 pandemic, when more than two million genomes of the virus were sequenced in the UK.';
+      say.textContent = 'Because this is a model, we know what really happened, so we can check the tree. Case 9 caught the virus from Case 3 at the school and took it to the café, where Case 10 caught it from Case 9. Case 11 caught it from Case 7 on the ward. The tree pointed the right way, but on its own it couldn\'t prove any of these links, because genomes this alike also fit other chains, such as one that passes through a person who was never tested. Public health teams put genomes together with who met whom, and when. They worked this way during the COVID-19 pandemic, when more than two million genomes of the virus were sequenced in the UK.';
       api.emit('outbreak:reveal', 1);
     });
     seedB.addEventListener('click', () => { seed = Math.floor(Math.random() * 1e9); build(); say.textContent = 'A new outbreak, with different random mutations. Sequence the samples again.'; });

@@ -9,7 +9,7 @@
 
   LP.Labs.register('denovo', function (el, cfg, api) {
     el.append(h('h3', null, 'New mutations in a child'),
-      h('p', { class: 'lab-intro' }, 'Choose the parents\' ages and simulate a child. Each tick on the genome is a new (de novo) mutation, coloured by the parent it came from. A model based on large studies of families, such as those in Iceland.'));
+      h('p', { class: 'lab-intro' }, 'Choose the parents\' ages and simulate a child. Each tick on the genome is a new (de novo) mutation, coloured by the parent it came from. The model is based on large studies of families, such as those in Iceland.'));
     const dad = h('input', { type: 'range', min: 18, max: 60, value: 30, 'aria-label': 'Father\'s age' });
     const mum = h('input', { type: 'range', min: 18, max: 45, value: 30, 'aria-label': 'Mother\'s age' });
     const dOut = h('b'), mOut = h('b');

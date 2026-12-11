@@ -15,7 +15,7 @@
   const GUIDE = TARGET.replace(/T/g, 'U');
 
   const STEPS = [
-    { t: 'Cas9 arrives', say: 'Cas9 is an enzyme that cuts DNA. On its own it cuts nothing: it must be told where. The instruction is a short piece of RNA, the guide RNA, which Cas9 carries with it.' },
+    { t: 'Cas9 arrives', say: 'Cas9 is an enzyme that cuts DNA, but on its own it doesn\'t know where to cut. The instruction is a short piece of RNA, the guide RNA, which Cas9 carries with it.' },
     { t: 'Find a PAM', say: 'Cas9 slides along the DNA looking for a short signal next to the target: the PAM, which for this Cas9 is any base followed by GG. Without a PAM, Cas9 cannot open the DNA, however well the guide matches. In bacteria, this is what stops Cas9 cutting the bacterium\'s own CRISPR store.' },
     { t: 'Unwind and check', say: 'At the PAM, Cas9 separates the two strands and lets the guide RNA try to pair with one of them. Each matching base pair holds; a mismatch, especially near the PAM, makes Cas9 let go.' },
     { t: 'Cut', say: 'With all 20 bases paired, Cas9 cuts both strands, usually 3 bases from the PAM: a double-strand break.' },

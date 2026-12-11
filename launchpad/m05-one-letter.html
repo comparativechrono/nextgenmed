@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When one letter changes. Launchpad module 5</title>
+<title>When one letter changes | Launchpad module 5</title>
 <meta name="description" content="Launchpad module 5, with the clinical scientist: transcription and translation, the kinds of gene mutation, sickle cell haemoglobin in 3D, and how laboratories decide whether a variant causes disease.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -19,7 +19,7 @@
   <h2>A result to interpret</h2>
   <div class="guide" data-who="clinical-scientist">
     <p>Hello, I'm a clinical scientist in an NHS genomic laboratory. Every day I read the results of DNA tests and decide what they mean for a patient. This morning a baby's heel-prick screening test showed an unusual haemoglobin, and the family's DNA has come to us.</p>
-    <p>We have found a single changed letter in the gene for beta-globin, one of the proteins that make up haemoglobin. My job is to explain what that change does, and how sure we are. That is what you will do in this module.</p>
+    <p>We have found a single changed letter in the gene for beta-globin, one of the proteins that make up haemoglobin. My job is to work out what that change does and how sure we can be, and that's what you'll do in this module.</p>
   </div>
   <div class="video" data-video="m05-guide"></div>
   <h3>By the end of this module you will be able to</h3>
@@ -229,7 +229,7 @@
   </div>
   <div class="note maths">
     <p class="note-t">Maths: why points work</p>
-    <p>Behind the points is Bayes' theorem. Each piece of evidence multiplies the odds that the variant causes the condition by a fixed amount: about 2.08 for supporting evidence, 4.33 for moderate, 18.7 for strong and 350 for very strong. Each of these is the square of the one before, so a moderate is worth two supportings, a strong four, and a very strong eight. Multiplying odds is the same as adding their logarithms: the points are logarithms in disguise.</p>
+    <p>Behind the points is Bayes' theorem. Each piece of evidence multiplies the odds that the variant causes the condition by a fixed amount: about 2.08 for supporting evidence, 4.33 for moderate, 18.7 for strong and 350 for very strong. Each of these is the square of the one before, so a moderate is worth two supportings, a strong four, and a very strong eight. Multiplying odds is the same as adding their logarithms, so the points are really logarithms.</p>
   </div>
   <div class="q" data-q="m5-odds" data-type="num" data-answer="18.7" data-tolpct="3">
     <p class="q-text">Moderate evidence multiplies the odds by 4.33. By how much do two independent pieces of moderate evidence multiply the odds?</p>
@@ -315,7 +315,7 @@
         "text": "Four polypeptide chains: two α chains (the two blues) and two β chains (the two reds), each mostly α-helix. Each holds a haem group (drawn as sticks), with an iron ion at its centre where oxygen binds." },
       { "label": "Glutamic acid 6", "structure": "hb", "event": "hb:glu", "focus": "6:B",
         "reps": [ { "type": "cartoon", "sele": "protein", "color": "#c7d3e0" }, { "type": "spacefill", "sele": "(6:B or 6:D) and sidechainAttached", "color": "#c8102e" }, { "type": "label", "sele": "(6:B or 6:D) and .CA", "labelType": "res", "color": "#13223b", "zOffset": 3, "labelSize": 3 } ],
-        "text": "Glutamic acid 6 (red, labelled E6) on each β chain. It sticks out from the surface into the surrounding water, where its charged R group is comfortable." },
+        "text": "Glutamic acid 6 (red, labelled E6) on each β chain. It sticks out from the surface into the surrounding water, where its charged R group can interact with water molecules." },
       { "label": "Sickle haemoglobin", "structure": "hbs", "event": "hb:sickle", "focus": "1-14:H or 78-98:B",
         "reps": [ { "type": "cartoon", "sele": ":A or :B or :C or :D", "color": "#9fb8d6" }, { "type": "cartoon", "sele": ":E or :F or :G or :H", "color": "#f2c48d" },
           { "type": "spacefill", "sele": "6:H and sidechainAttached", "color": "#e08a00" }, { "type": "spacefill", "sele": "(85:B or 88:B) and sidechainAttached", "color": "#1f5fd1" },
@@ -329,13 +329,13 @@
   <div class="lab" data-lab="classify" data-title="Evidence"></div>
   <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
   { "title": "An uncertain result",
-    "scenario": "<p>Five-year-old Sam has a heart condition. Genome testing finds a variant of uncertain significance in a gene linked to heart muscle disease. It might explain Sam's condition, or it might be harmless.</p><p>Sam's parents are anxious. They ask the doctor: <i>Is this the cause? Will our other children have it?</i></p>",
+    "scenario": "<p>Five-year-old Sam has a heart condition. Genome testing finds a variant of uncertain significance in a gene linked to heart muscle disease. It might explain Sam's condition, or it might be harmless.</p><p>Sam's parents are anxious. They ask the doctor, <i>“Is this the cause? Will our other children have it?”</i></p>",
     "question": "What should the doctor tell them?",
     "choices": ["Tell them about the variant and explain that no one knows yet", "Leave it out until there is more evidence", "Say it is probably harmless, so they do not worry"],
     "lenses": [
       { "theory": "utilitarian", "text": "Weigh the consequences. Telling them may cause worry, and may lead to tests for the other children that cannot give a clear answer. Not telling them avoids that, but if the variant is later found to be harmful, the family may have lost precious time, and their trust in doctors. A rule-utilitarian might add that a health service where results are hidden would be worse for everyone." },
       { "theory": "kant", "text": "Saying it is probably harmless, when no one knows, is a lie: Kant held that lying is always wrong, because a world where everyone lied when it suited them would make trust impossible. Leaving it out is not quite a lie, but it treats the parents as people to be managed rather than as rational adults who can handle the truth about their own child." },
-      { "theory": "virtue", "text": "What would an honest and compassionate doctor do? Honesty means not pretending to know. Compassion means thinking about how and when to explain, offering support and a genetic counsellor, and promising to tell them if the variant is reclassified. Practical wisdom is finding the way to do both." }
+      { "theory": "virtue", "text": "What would an honest and compassionate doctor do? Honesty means not pretending to know. Compassion means thinking about how and when to explain, offering support and a genetic counsellor, and promising to tell them if the variant is reclassified. Practical wisdom is about finding a way to do both." }
     ],
     "after": "Sam's story is made up. Laboratories follow guidelines on when to report a VUS, and families are usually offered the chance to talk results through with a genetic counsellor." }
   </script></div>

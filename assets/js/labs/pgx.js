@@ -22,7 +22,7 @@
     const say = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
     el.append(LP.segmented(Object.entries(TYPES).map(([k, t]) => [k, t.label]), type, (v) => { type = v; draw(); api.emit('pgx:' + v, 1); }, 'CYP2D6 type'),
       h('div', { class: 'controls' }, h('label', null, 'Dose ', dose, dOut)), h('div', { class: 'stage' }, plot), say,
-      h('p', { class: 'small muted' }, 'A model with illustrative numbers, to show the pattern: not for working out real doses.'));
+      h('p', { class: 'small muted' }, 'The numbers in this model are only illustrative. It shows the pattern, and must not be used to work out real doses.'));
     const add = (t, a, txt) => { const e = S(t, a); if (txt != null) e.textContent = txt; plot.append(e); return e; };
     function simulate(km, D) {
       let G = 0, C = 0, M = 0, nd = 0; const out = [], dt = 0.02;

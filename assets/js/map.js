@@ -24,8 +24,8 @@
   if (bar) {
     bar.querySelector('i').style.width = overall + '%';
     document.getElementById('overall-text').textContent = overall === 0
-      ? 'You have not started yet. Module 1 is a good place to begin.'
-      : overall >= 100 ? 'You have finished the whole course. Get your certificate.' : overall + '% of the course done. Your progress is saved in this browser.';
+      ? 'You haven\'t started yet. Module 1 is a good place to begin.'
+      : overall >= 100 ? 'You\'ve finished the whole course, so you can now print your certificate.' : overall + '% of the course done. Your progress is saved in this browser.';
   }
   const cert = document.getElementById('cert-link');
   if (cert && overall > 0) cert.hidden = false;

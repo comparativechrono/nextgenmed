@@ -21,7 +21,7 @@
     if (done) { n++; hours += 1.5; }
     list.append(h('li', { class: done ? '' : 'not' }, m.n + '. ' + m.title));
   }
-  sum.textContent = n === 0 ? 'No modules finished yet. Come back when you have finished one.'
+  sum.textContent = n === 0 ? 'You haven\'t finished any modules yet. Come back when you\'ve finished one.'
     : n === LP.modules.length ? 'has completed all twelve modules of Launchpad for Next Generation Medicine, about 18 hours of study.'
       : 'has completed ' + n + ' of the twelve modules of Launchpad for Next Generation Medicine, about ' + hours.toFixed(0) + ' hours of study.';
   dateEl.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

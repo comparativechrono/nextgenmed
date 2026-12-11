@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algorithms that read genomes. Launchpad module 4</title>
+<title>Algorithms that read genomes | Launchpad module 4</title>
 <meta name="description" content="Launchpad module 4, with the bioinformatician: Python for DNA, searching a genome with hash tables, Big O, sequence alignment by dynamic programming, evolution from sequences, and fair algorithms.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -19,7 +19,7 @@
   <h2>600 million reads</h2>
   <div class="guide" data-who="bioinformatician">
     <p>Hi, I'm a bioinformatician. Last night the sequencer finished a patient's genome: about 600 million reads, each 150 letters long, in random order. By tomorrow the clinical scientist needs a short list of the places where this patient's DNA differs from the reference genome.</p>
-    <p>No person could do that by hand, so we write programs. In this module you will write some of them yourself, and see why the choice of algorithm is the difference between a day and a century.</p>
+    <p>Nobody could do that by hand, so we write programs to do it. In this module you'll write some of them yourself, and find out why a good algorithm can finish in a day a job that a bad one would take a century to do.</p>
   </div>
   <div class="video" data-video="m04-guide"></div>
   <h3>By the end of this module you will be able to</h3>
@@ -33,7 +33,7 @@
   <div class="q" data-q="m4-warm">
     <p class="q-text">A program checks one read against every position of a 3.1 × 10<sup>9</sup>-base genome, one position at a time. Roughly how many positions does it check, for one read?</p>
     <ul class="opts">
-      <li data-correct data-why="Yes: about one check per position, about 3 × 10⁹ for a single read. With 6 × 10⁸ reads, that is around 2 × 10¹⁸ checks: far too many. Chapter 2 shows the way round it.">About 3 × 10⁹</li>
+      <li data-correct data-why="Yes: about one check per position, about 3 × 10⁹ for a single read. With 6 × 10⁸ reads, that is around 2 × 10¹⁸ checks, which is far too many. Chapter 2 shows a way round this.">About 3 × 10⁹</li>
       <li data-why="That is the length of one read. The program checks every position in the genome.">About 150</li>
       <li data-why="That is the number of reads, not positions.">About 6 × 10⁸</li>
     </ul>
@@ -76,7 +76,7 @@ pair["C"]         # 'G'</code></pre>
 <section class="chapter" id="search" data-lab="search" data-time="15">
   <h2>Searching a genome</h2>
   <h3>Linear search</h3>
-  <p>The simplest way to find a read is a <dfn data-def="Checking each item in turn, from the start, until the target is found.">linear search</dfn>: compare it with position 1, then position 2, and so on. The time it takes grows in proportion to the length of the genome, <i>n</i>. In <dfn data-def="A way of describing how the time (or memory) an algorithm needs grows as the size of its input grows.">Big O notation</dfn> that is O(<i>n</i>): double the genome, double the time.</p>
+  <p>The simplest way to find a read is a <dfn data-def="Checking each item in turn, from the start, until the target is found.">linear search</dfn>: compare it with position 1, then position 2, and so on. The time it takes grows in proportion to the length of the genome, <i>n</i>. In <dfn data-def="A way of describing how the time (or memory) an algorithm needs grows as the size of its input grows.">Big O notation</dfn> that is O(<i>n</i>), which means that if the genome were twice as long, the search would take twice as long.</p>
   <h3>An index: hash tables</h3>
   <p>A better idea is to do some work once, in advance. Cut the genome into every overlapping piece of length <i>k</i> (its <dfn data-def="Every substring of length k. The sequence ACGTA has the 3-mers ACG, CGT and GTA.">k-mers</dfn>) and store them in a <dfn data-def="A data structure that uses a hash function to turn a key into the position where its value is stored, so it can be found in about the same time however much is stored.">hash table</dfn>, with the positions where each one occurs. Finding a k-mer in a hash table takes about the same time however big the table is: O(1) on average. A read is found by looking up its first k bases, then checking the few candidate positions.</p>
   <button class="try" type="button" data-open-lab="search">Search the gene both ways</button>
@@ -192,8 +192,8 @@ patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
 
 <section class="chapter" id="ethics" data-lab="ethics" data-time="14">
   <h2>Ethics lab: fair algorithms</h2>
-  <p>An algorithm is only as fair as its data. In 2016 a team in the United States found that several patients, all of African or unrecorded ancestry, had been told that variants in their genes caused hypertrophic cardiomyopathy, a heart condition. The variants were later reclassified as harmless. They were common in Black Americans, but the reference data used to judge them had included very few, so they looked rare and therefore suspicious. Including even small numbers of Black Americans in the comparison data would probably have prevented the mistakes.</p>
-  <p>The problem is wider. As of 2021, about 86% of the people in genome-wide studies were of European ancestry, and about 1% of African ancestry, although people of European ancestry are about 16% of the world's population. Tools trained on these data, such as scores that predict disease risk from your genome, work less well for everyone else.</p>
+  <p>In 2016 a team in the United States found that several patients, all of African or unrecorded ancestry, had been told that variants in their genes caused hypertrophic cardiomyopathy, a heart condition. The variants were later reclassified as harmless. They were common in Black Americans, but the reference data used to judge them had included very few, so they looked rare and therefore suspicious. Including even small numbers of Black Americans in the comparison data would probably have prevented the mistakes.</p>
+  <p>This isn't a problem with just one condition. As of 2021, about 86% of the people in genome-wide studies were of European ancestry, and about 1% of African ancestry, although people of European ancestry are about 16% of the world's population. Tools trained on these data, such as scores that predict disease risk from your genome, work less well for everyone else.</p>
   <div class="note cs">
     <p class="note-t">Algorithms embed values</p>
     <p>A-level computer science asks you to understand that software and algorithms embed moral and cultural values, and that the people who write them hold power. Choosing the training data, the threshold for a "high risk" result and who tests the program are all decisions with consequences.</p>
@@ -209,7 +209,7 @@ patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
   </div>
   <div class="q" data-q="m4-eth-text" data-type="text">
     <p class="q-text">Should the NHS start using a risk-prediction tool that works well for patients of European ancestry but less well for others? What would you want the developers to do?</p>
-    <div class="q-model">One view: using it now helps many patients, and holding it back helps no one (utilitarian). Another: it would widen health inequalities and treat some patients' needs as less important (justice, Kant). Many people argue for a middle way: use it only where it has been shown to work, publish how well it works for each group, and fund research that includes people of all ancestries, so the tool improves for everyone.</div>
+    <div class="q-model">A utilitarian might say that using it now helps many patients, and holding it back helps nobody. Others would say that it would widen health inequalities and treat some patients' needs as less important, which is an argument from justice and also a Kantian one. Many people argue for a middle way: use it only where it has been shown to work, publish how well it works for each group, and fund research that includes people of all ancestries, so the tool improves for everyone.</div>
   </div>
 </section>
 
@@ -241,7 +241,7 @@ patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
   </div>
   <div class="q" data-q="m4-final-4" data-type="text">
     <p class="q-text">Explain to a friend why choosing a good algorithm matters more than buying a faster computer when you analyse genomes.</p>
-    <div class="q-model">A faster computer might make every step a few times quicker, but a better algorithm can change how the time grows with the data. Searching a genome by linear search is O(n) for every read; with an index each look-up is about O(1). With hundreds of millions of reads, that is the difference between centuries and hours: no computer is fast enough to rescue a bad algorithm.</div>
+    <div class="q-model">A faster computer might make every step a few times quicker, but a better algorithm can change how the time grows with the data. Searching a genome by linear search is O(n) for every read; with an index each look-up is about O(1). With hundreds of millions of reads, that is the difference between centuries and hours, and no computer is fast enough to make up for a bad algorithm.</div>
   </div>
   <p>Next, in module 5, the clinical scientist shows what one changed letter can do to a protein, and how to decide whether it causes disease.</p>
 </section>
@@ -251,7 +251,7 @@ patient    CTGACTCCTGTGGAGAAG     a substitution, A to T</code></pre>
 <section class="bench" aria-label="Lab">
   <div class="lab" data-lab="python" data-title="Python"><script type="application/json">
   { "title": "Python for DNA",
-    "intro": "Real Python, running in your browser. Write your code, press <b>Run</b> (or Ctrl and Enter) to try it, then <b>Check</b>.",
+    "intro": "This is real Python, running in your browser. Write your code and press <b>Run</b> (or Ctrl and Enter) to try it, then press <b>Check</b>.",
     "exercises": [
       { "id": "gc", "title": "GC content", "task": "<p>Write a function <code>gc_content(seq)</code> that returns the percentage of bases in <code>seq</code> that are G or C. <code>gc_content(\"ATGGTGCATCTG\")</code> should return 50.0.</p>",
         "starter": "def gc_content(seq):\n    # count the Gs and Cs, divide by the length, multiply by 100\n    \n\nprint(gc_content(\"ATGGTGCATCTG\"))\n",

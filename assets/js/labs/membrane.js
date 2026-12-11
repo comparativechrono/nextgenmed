@@ -7,7 +7,7 @@
   const MODES = {
     normal: { label: 'Working CFTR', present: 6, open: 0.6, text: 'Six channels in the membrane, opening and closing all the time. Chloride leaves the cell, water follows by osmosis, and the cilia beat in a deep layer of liquid.' },
     f508: { label: 'F508del: misfolded', present: 1, open: 0.5, text: 'Missing one amino acid, most CFTR protein misfolds and is destroyed before it reaches the membrane. Only one channel in six makes it. Little chloride leaves, the liquid layer thins, and the mucus sticks to the cilia.' },
-    gating: { label: 'G551D: stuck shut', present: 6, open: 0.03, text: 'The channels reach the membrane but hardly ever open: a gating variant. The result is much the same as having no channels.' },
+    gating: { label: 'G551D: stuck shut', present: 6, open: 0.03, text: 'The channels reach the membrane but hardly ever open. This is called a gating variant, and the effect is much the same as having no channels.' },
     meds: { label: 'F508del with modulators', present: 5, open: 0.6, text: 'Correctors help more F508del protein fold and reach the membrane; a potentiator helps the channels open. Chloride flows again and the liquid layer recovers.' }
   };
 

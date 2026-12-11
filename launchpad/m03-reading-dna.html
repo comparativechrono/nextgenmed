@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading DNA: sequencing. Launchpad module 3</title>
+<title>Reading DNA: sequencing | Launchpad module 3</title>
 <meta name="description" content="Launchpad module 3, with the laboratory manager: Sanger sequencing, short- and long-read sequencing, coverage, Phred quality scores, the falling cost of a genome, and who should be sequenced.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -19,10 +19,10 @@
   <h2>Choosing a sequencer</h2>
   <div class="guide" data-who="laboratory-manager">
     <p>Hi, I'm the lab manager. I keep our genetics lab running: the machines, the people, the safety checks and the budget. This year I have to decide how to spend the money for new equipment, and the choice is between different ways of reading DNA.</p>
-    <p>Some tests need one gene read perfectly. Some need a whole genome read in a day. Some need very long stretches read in one go. By the end of this module you will know which machine does which job, and you can help me choose.</p>
+    <p>Some tests need one gene read perfectly, others need a whole genome read in a day, and some need very long stretches of DNA read in one go. By the end of this module you'll know which machine does which job, and you can help me choose.</p>
   </div>
   <div class="video" data-video="m03-guide"></div>
-  <p><dfn data-def="Working out the order of the bases (A, C, G and T) in a piece of DNA.">DNA sequencing</dfn> means reading the order of the bases. The first human genome, read by the international Human Genome Project between 1990 and 2003, cost about 2.7 billion US dollars. A lab can now read a genome in a day or two for a few hundred pounds. That change is one of the fastest falls in cost of any technology in history.</p>
+  <p><dfn data-def="Working out the order of the bases (A, C, G and T) in a piece of DNA.">DNA sequencing</dfn> means reading the order of the bases. The first human genome, read by the international Human Genome Project between 1990 and 2003, cost about 2.7 billion US dollars. A lab can now read a genome in a day or two for a few hundred pounds. Few technologies have ever become cheaper so quickly.</p>
   <h3>By the end of this module you will be able to</h3>
   <ul>
     <li>explain how chain-termination (Sanger) sequencing works, using the chemistry of the phosphodiester bond;</li>
@@ -49,7 +49,7 @@
   <ol>
     <li>Mix the DNA template, a primer, DNA polymerase and the four normal nucleotides, plus a small amount of the four ddNTPs, each labelled with a different fluorescent dye.</li>
     <li>DNA polymerase copies the template. Every so often, by chance, it adds a ddNTP instead of the normal nucleotide, and that chain stops. Because there are millions of chains, every possible length is made, each ending in a coloured ddNTP that tells you its last base.</li>
-    <li>Sort the chains by length with electrophoresis in a thin capillary. As they pass a laser, a detector records the colour of each length, from shortest to longest: that is the sequence.</li>
+    <li>Sort the chains by length with electrophoresis in a thin capillary. As they pass a laser, a detector records the colour of each length, from shortest to longest, and that gives the sequence.</li>
   </ol>
   <button class="try" type="button" data-open-lab="sanger">Read a sequence</button>
   <div class="activity">
@@ -89,13 +89,13 @@
 
 <section class="chapter" id="ngs" data-lab="coverage" data-time="20">
   <h2>Sequencing at scale</h2>
-  <div class="guide" data-who="laboratory-manager"><p>Our Sanger machine reads up to 96 samples at a time, each about 800 bases long. Our short-read sequencer reads billions of pieces at once. That is why a whole genome takes a day, not a decade.</p></div>
+  <div class="guide" data-who="laboratory-manager"><p>Our Sanger machine reads up to 96 samples at a time, each about 800 bases long. Our short-read sequencer reads billions of pieces at once. That is why a whole genome now takes a day rather than a decade.</p></div>
   <div class="video" data-video="m03-ngs"></div>
   <h3>Short reads: billions at once</h3>
   <p>In the most common method today, the DNA is broken into pieces a few hundred bases long. Millions of pieces are stuck to a glass slide (a flow cell), and each one is copied into a cluster of identical molecules. Then the machine adds fluorescent nucleotides one base at a time. Each is a reversible terminator: it stops the chain for a moment, a camera photographs the colour of every cluster, the block is removed, and the next base is added. After 150 cycles the machine has read 150 bases of every cluster at the same time. The technology was invented in Cambridge, by the chemists Shankar Balasubramanian and David Klenerman, and their company Solexa became part of Illumina.</p>
   <div class="note cs">
     <p class="note-t">Thinking concurrently</p>
-    <p>A Sanger machine reads a few dozen molecules at a time; a short-read machine reads billions at once. Doing many parts of a task at the same time is called concurrent or parallel processing, and computer scientists use the same idea to split big jobs across many processors. The trade-off: each read is short, so a computer has to work out where in the genome each one came from (module 4).</p>
+    <p>A Sanger machine reads a few dozen molecules at a time; a short-read machine reads billions at once. Doing many parts of a task at the same time is called concurrent or parallel processing, and computer scientists use the same idea to split big jobs across many processors. The downside is that each read is short, so a computer has to work out where in the genome each one came from (you'll see how in module 4).</p>
   </div>
   <h3>Long reads</h3>
   <p>Other machines read single molecules tens of thousands of bases long. In nanopore sequencing, made by Oxford Nanopore Technologies, a strand of DNA is pulled through a tiny pore in a membrane, and each group of bases changes the electric current through the pore in its own way. Long reads are good for big rearrangements and repetitive DNA that short reads cannot place.</p>
@@ -151,7 +151,7 @@
   </div>
   <div class="q" data-q="m3-expect" data-type="num" data-answer="0.15" data-tol="0.001">
     <p class="q-text">A read has 150 bases, all with Q30. How many errors would you expect it to contain, on average?</p>
-    <div class="q-model">150 × 0.001 = 0.15 errors. Most reads have none, but across 600 million reads that is 90 million errors: one reason each base is read about 30 times.</div>
+    <div class="q-model">150 × 0.001 = 0.15 errors. Most reads have none, but across 600 million reads that adds up to 90 million errors, which is one reason each base is read about 30 times.</div>
   </div>
 </section>
 
@@ -165,7 +165,7 @@
       <li data-task="m3-costlog" data-auto="cost:log">Switch to the log scale. What does the Moore's law line look like now, and why?</li>
     </ol>
   </div>
-  <p>On a log scale, a quantity that halves at a steady rate (exponential decay) is a straight line. From 2008 the real costs fall much faster than the line: that is when short-read machines arrived.</p>
+  <p>On a log scale, a quantity that halves at a steady rate (exponential decay) is a straight line. From 2008 the real costs fall much faster than the line, because that is when short-read machines arrived.</p>
   <div class="q" data-q="m3-moore">
     <p class="q-text">Between 2008 and 2011, the cost fell from about $342,000 to about $10,500. How does that compare with Moore's law?</p>
     <ul class="opts">

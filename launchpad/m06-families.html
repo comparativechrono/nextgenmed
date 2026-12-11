@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Families, inheritance and risk. Launchpad module 6</title>
+<title>Families, inheritance and risk | Launchpad module 6</title>
 <meta name="description" content="Launchpad module 6, with the genetic counsellor: patterns of inheritance, probability and risk, the chi-squared test, Hardy–Weinberg and genetic drift, and the right not to know.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2365c9ff'/%3E%3Cpath d='M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27' fill='none' stroke='%23c8102e' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27' fill='none' stroke='%230b5fa5' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -93,8 +93,8 @@
 
 <section class="chapter" id="risk" data-lab="chance" data-time="16">
   <h2>Probability and risk</h2>
-  <p>Each child of two carriers has a 1 in 4 chance of cystic fibrosis. These are <strong>independent events</strong>: chance has no memory. Having one affected child does not make the next more or less likely to be affected. One of my most important jobs is to explain this gently, because people often think that "1 in 4" means "one child in every four".</p>
-  <p>For more than one child, a <strong>tree diagram</strong> shows every outcome: multiply along the branches, and add the outcomes you want. For a family of n children, the number affected follows the <strong>binomial distribution</strong>. And sometimes we know something already, which changes the probability: that is <strong>conditional probability</strong>.</p>
+  <p>Each child of two carriers has a 1 in 4 chance of cystic fibrosis. These are <strong>independent events</strong>, because chance has no memory. Having one affected child does not make the next more or less likely to be affected. One of my most important jobs is to explain this gently, because people often think that "1 in 4" means "one child in every four".</p>
+  <p>For more than one child, a <strong>tree diagram</strong> shows every outcome: multiply along the branches, and add the outcomes you want. For a family of n children, the number affected follows the <strong>binomial distribution</strong>. Sometimes we already know something that changes the probability, and that's called <strong>conditional probability</strong>.</p>
   <button class="try" type="button" data-open-lab="chance">Open the probability lab</button>
   <div class="activity">
     <p class="act-t">Work out the risks</p>
@@ -129,7 +129,7 @@
 
 <section class="chapter" id="chi" data-lab="chi" data-time="18">
   <h2>Is the ratio right? The chi-squared test</h2>
-  <p>Real numbers never match a predicted ratio exactly. In 1866 Gregor Mendel reported that when he crossed pea plants that were heterozygous for two genes, he got 315 round yellow, 108 round green, 101 wrinkled yellow and 32 wrinkled green peas. His theory predicted 9 : 3 : 3 : 1. Close, but not exact. Is the difference just chance?</p>
+  <p>Real numbers never match a predicted ratio exactly. In 1866 Gregor Mendel reported that when he crossed pea plants that were heterozygous for two genes, he got 315 round yellow, 108 round green, 101 wrinkled yellow and 32 wrinkled green peas. His theory predicted 9 : 3 : 3 : 1. His numbers are close to that, but not exact, so is the difference just down to chance?</p>
   <p>The <strong>chi-squared test</strong> answers this. Start with a <dfn data-def="The hypothesis that there is no real difference: here, that the results fit the expected ratio and any difference is due to chance.">null hypothesis</dfn>: the results fit the expected ratio. For each category, work out the expected number E, then</p>
   <p class="formula">χ² = Σ (O − E)² ÷ E</p>
   <p>Compare χ² with the <dfn data-def="The value of the test statistic that is exceeded by chance only 5% of the time if the null hypothesis is true.">critical value</dfn> for the number of <dfn data-def="For the chi-squared test of a ratio, the number of categories minus one.">degrees of freedom</dfn> (categories − 1) at the 5% significance level. If χ² is bigger, reject the null hypothesis: the difference is significant. If not, the difference can be explained by chance.</p>
@@ -264,7 +264,7 @@
     "question": "Should Alex be given the test?",
     "choices": ["Yes, it is Alex's right", "No, not without Sam's agreement", "Only if Alex agrees to keep the result completely private"],
     "lenses": [
-      { "theory": "principles", "text": "Respect for autonomy supports Alex: an adult deciding about their own health. But it supports Sam too: the right not to know is also autonomy. Non-maleficence asks what harm each choice does: distress for Sam if the result leaks, or for Alex if the test is refused. The principles conflict; they do not settle the case on their own." },
+      { "theory": "principles", "text": "Respect for autonomy supports Alex, an adult making a decision about their own health. But it supports Sam as well, because the right not to know is part of autonomy too. Non-maleficence asks what harm each choice could do, such as distress for Sam if the result gets out, or for Alex if the test is refused. Here the principles conflict, so on their own they can't settle the case." },
       { "theory": "kant", "text": "Could everyone follow the rule 'take a test whenever you want to, whatever it reveals about others'? And would it treat Sam merely as a means? Equally, refusing Alex lets Sam's wishes override Alex's rational choice about Alex's own life. A Kantian might stress the duty to keep any promise of privacy that Alex makes." },
       { "theory": "utilitarian", "text": "Whose wellbeing is affected, and how much? Knowing might help Alex plan a career, relationships and children; it might also bring despair to both twins if the result is bad, or great relief if it is good. A utilitarian would weigh the likely outcomes for both twins, and for their families." }
     ],

@@ -118,16 +118,16 @@
         good = true;
         text = name === 'full'
           ? `The full course cleared the infection. The sensitive bacteria were gone within a few days. The resistant ones (${start} at the start) are harder to kill, but not impossible: by the end of the course too few were left to grow back, and the immune system cleared the rest.`
-          : `This time even stopping early cleared the infection: with resistance as rare as ${start}, too few resistant bacteria were left to grow back. Try it with resistance commoner at the start.`;
+          : `This time even stopping early cleared the infection, because with resistance as rare as ${start}, too few resistant bacteria were left to grow back. Try again with resistance commoner at the start.`;
       } else {
         good = false;
         text = name === 'short'
-          ? `Stopping early killed the sensitive bacteria but left the resistant ones, which are harder to kill. With no competition they grew back: the infection has returned, and now ${pct}% of it is resistant. The antibiotic did not create the resistance; it selected it. Next time, this antibiotic will work less well.`
+          ? `Stopping early killed the sensitive bacteria but left the resistant ones, which are harder to kill. With no competition, they grew back, so the infection has returned and ${pct}% of it is now resistant. The antibiotic didn't create the resistance, but it gave the resistant bacteria an advantage. Next time, this antibiotic will work less well.`
           : `Even the full course failed: with ${start} resistant at the start, too many survived it, and they grew back. Doctors would test which antibiotics still work on these bacteria, and switch to another one.`;
       }
       say.className = 'msg ' + (good ? 'ok' : 'no'); say.textContent = text;
     }
-    full.addEventListener('click', () => go('full', 'The antibiotic is given for the full course: ten days.'));
+    full.addEventListener('click', () => go('full', 'The antibiotic is given for the full ten-day course.'));
     short.addEventListener('click', () => go('short', 'The antibiotic is stopped after three days, as soon as the patient feels better.'));
     none.addEventListener('click', () => go('none', 'No antibiotic.'));
     startRes.addEventListener('input', () => reset());

@@ -186,7 +186,7 @@
       const aa0 = LP.CODE[mrna.slice(0, 3).replace(/U/g, 'T')];
       nowCell(mrna.slice(0, 3)); chainLabel.setAttribute('opacity', 1);
       tr[0] = makeTRNA(0); const first = makeBead(aa0); beads.push(first);
-      say.textContent = `The ribosome assembles on the start codon, AUG, in its P site. The first tRNA, with the anticodon ${tr[0].anti}, brings methionine (Met): every protein starts with it.`;
+      say.textContent = `The ribosome assembles on the start codon, AUG, in its P site. The first tRNA, with the anticodon ${tr[0].anti}, brings methionine (Met). Every new protein starts with methionine.`;
       await arrive(first, X(1));
       await wait(1100);
       for (let j = 1; j < n / 3 && busy; j++) {
