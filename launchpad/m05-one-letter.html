@@ -311,8 +311,8 @@
       { "key": "hbs", "file": "pdb/2HBS.pdb.gz", "label": "Sickle haemoglobin (2HBS)" } ],
     "scenes": [
       { "label": "Four chains", "structure": "hb", "event": "hb:whole",
-        "reps": [ { "type": "cartoon", "sele": "protein", "color": "chainname" }, { "type": "ball+stick", "sele": "HEM", "color": "element" } ],
-        "text": "Four polypeptide chains, each a different colour: two α chains and two β chains, each mostly α-helix. Each holds a haem group (drawn as sticks), with an iron ion at its centre where oxygen binds." },
+        "reps": [ {"type": "cartoon", "sele": ":A", "color": "#1f5fd1"}, {"type": "cartoon", "sele": ":C", "color": "#7fb0f0"}, {"type": "cartoon", "sele": ":B", "color": "#c8102e"}, {"type": "cartoon", "sele": ":D", "color": "#f0909c"}, { "type": "ball+stick", "sele": "HEM", "color": "element" } ],
+        "text": "Four polypeptide chains: two α chains (the two blues) and two β chains (the two reds), each mostly α-helix. Each holds a haem group (drawn as sticks), with an iron ion at its centre where oxygen binds." },
       { "label": "Glutamic acid 6", "structure": "hb", "event": "hb:glu", "focus": "6:B",
         "reps": [ { "type": "cartoon", "sele": "protein", "color": "#c7d3e0" }, { "type": "spacefill", "sele": "(6:B or 6:D) and sidechainAttached", "color": "#c8102e" }, { "type": "label", "sele": "(6:B or 6:D) and .CA", "labelType": "res", "color": "#13223b", "zOffset": 3, "labelSize": 3 } ],
         "text": "Glutamic acid 6 (red, labelled E6) on each β chain. It sticks out from the surface into the surrounding water, where its charged R group is comfortable." },

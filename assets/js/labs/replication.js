@@ -13,92 +13,155 @@
     return { onShow: () => { fork.draw(); ms.draw(); } };
   });
 
-  /* Part 1: helicase unzips, free nucleotides pair with each exposed base, DNA polymerase joins them. */
+  /* Part 1: one replication fork, drawn the right way round.
+     The top strand runs 5′→3′ left to right, the bottom strand the other way. Helicase opens the fork from left to
+     right. DNA polymerase only adds to a 3′ end, so on the bottom template the new strand grows towards the fork in
+     one piece (the leading strand), and on the top template it has to grow away from the fork, in short Okazaki
+     fragments that DNA ligase then joins. */
   function forkPart(api) {
     const seqTop = 'ATGGTGCATCTGACTCCTGAGGAGAAG';
-    const n = seqTop.length;
+    const n = seqTop.length, F = 6;
+    const RED = '#a30d24', BLUE = '#0b3d6e', PALE_RED = '#f0a3ae', PALE_BLUE = '#8fc3ef';
     const el = h('div');
     el.append(h('h3', { style: 'margin-top:1rem' }, 'Copying a molecule of DNA'),
-      h('p', { class: 'lab-intro' }, 'The original strands are dark; new strands are pale. Step through, or play it. Watch which strands end up in each new molecule.'));
-    const canvas = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'Animation of DNA replication' });
+      h('p', { class: 'lab-intro' }, 'The original strands are dark; the new strands are pale. Watch which way each new strand grows, and why one of them has to be made in pieces.'));
+    const canvas = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'Animation of a DNA replication fork' });
     const stage = h('div', { class: 'stage' }, canvas);
     const caption = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
     const play = h('button', { class: 'btn', type: 'button' }, 'Play');
     const step = h('button', { class: 'btn ghost', type: 'button' }, 'Step');
     const reset = h('button', { class: 'btn ghost', type: 'button' }, 'Start again');
     el.append(stage, h('div', { class: 'controls' }, play, step, reset), caption);
-    let pos = 0, filled = 0, timer = null; // pos: how far helicase has unzipped; filled: how many new bases are joined
-    const STAGES = [
-      () => 'A double helix, ready to copy. Press Step to start.',
-      () => 'DNA helicase moves along the molecule, breaking the hydrogen bonds between the bases and unwinding the two strands.',
-      () => 'Free DNA nucleotides are attracted to the exposed bases and pair up with them: A with T, C with G.',
-      () => 'DNA polymerase joins the new nucleotides together in condensation reactions, making the sugar–phosphate backbone of the new strand.',
-      () => 'Finished: two molecules, each with one original strand and one new strand. That is semi-conservative replication.'
-    ];
-    function stageText() { if (filled >= n) return STAGES[4](); if (pos === 0) return STAGES[0](); if (filled === 0) return STAGES[1](); return filled < pos - 3 ? STAGES[2]() : STAGES[3](); }
+
+    // the lagging strand's fragments, left to right: [start, end)
+    const frags = [];
+    for (let a = 0; a < n; a += F) frags.push([a, Math.min(n, a + F)]);
+    let pos, lead, lag, sealed, sealing, timer = null;
+    function init() { pos = 0; lead = 0; lag = frags.map(() => 0); sealed = frags.map(() => false); sealing = -1; }
+    init();
+    const fragDone = (k) => lag[k] >= frags[k][1] - frags[k][0];
+    // the fork runs three places past the end so that the two new molecules come fully apart
+    const allDone = () => pos >= n + 3 && lead >= n && frags.every((_, k) => fragDone(k)) && sealed.slice(1).every(Boolean);
     function tick() {
-      if (pos < n) pos += 1;
-      if (pos > 3 && filled < pos - 2) filled += 1;
-      if (pos >= n && filled < n) filled += 1;
+      sealing = -1;
+      if (pos < n + 3) pos += 1;
+      if (lead < n && (lead < pos - 2 || pos >= n)) lead += 1;
+      // one lagging fragment at a time, each started once the fork has moved past its far end
+      const k = frags.findIndex((f, i) => !fragDone(i));
+      if (k >= 0 && (pos > frags[k][1] || pos >= n)) lag[k] += 1;
+      // ligase seals one nick at a time, between two finished fragments
+      const s = frags.findIndex((f, i) => i > 0 && !sealed[i] && fragDone(i) && fragDone(i - 1));
+      if (s > 0) { sealed[s] = true; sealing = s; }
+      if (allDone()) sealing = -1;
       draw();
-      if (filled >= n) { stop(); api.emit('rep:done', 1); }
+      if (allDone()) { stop(); api.emit('rep:done', 1); }
     }
     function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; }
-    play.addEventListener('click', () => { if (timer) return stop(); if (filled >= n) { pos = 0; filled = 0; } play.textContent = 'Pause'; timer = setInterval(tick, LP.reducedMotion() ? 30 : 260); });
-    step.addEventListener('click', () => { stop(); for (let i = 0; i < 3; i++) tick(); });
-    reset.addEventListener('click', () => { stop(); pos = 0; filled = 0; draw(); });
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      if (allDone()) init();
+      play.textContent = 'Pause'; timer = setInterval(tick, LP.reducedMotion() ? 40 : 300);
+    });
+    step.addEventListener('click', () => { stop(); if (allDone()) init(); for (let i = 0; i < 3; i++) tick(); });
+    reset.addEventListener('click', () => { stop(); init(); draw(); });
+
+    function stageText() {
+      if (allDone()) return 'Finished: two molecules, each with one original strand and one new strand. That is semi-conservative replication.';
+      if (pos === 0) return 'A double helix, ready to copy. The top strand runs 5′ to 3′ from left to right and the bottom strand runs the other way: the strands are antiparallel. Press Step to start.';
+      if (lead === 0) return 'DNA helicase moves along the molecule, breaking the hydrogen bonds between the bases and unwinding the two strands.';
+      if (lag.every((v) => v === 0)) return 'Free nucleotides pair with the exposed bases, A with T and C with G, and DNA polymerase joins them. It can only add to the 3′ end, so on the bottom template the new strand grows towards the fork, in one piece: the leading strand.';
+      if (!sealed.some(Boolean)) return 'On the top template the 3′ end of the new strand points away from the fork, so polymerase has to work backwards in short pieces, each started near the fork. These are Okazaki fragments.';
+      return 'DNA ligase joins each fragment to the next, making one continuous lagging strand.';
+    }
+
     function draw() {
       const { ctx, w } = LP.fitCanvas(canvas, 300);
       ctx.clearRect(0, 0, w, 300);
-      const cw = Math.min(30, (w - 60) / n), x0 = (w - cw * n) / 2;
+      const cw = Math.min(30, (w - 92) / n), x0 = (w - cw * n) / 2;
+      const X = (i) => x0 + i * cw + cw / 2;
+      const spreadAt = (i) => (i < pos ? Math.min(1, (pos - i) / 3) : 0);
+      const yTopT = (i) => 150 - 26 - spreadAt(i) * 60;     // top template tile (points down)
+      const yBotT = (i) => 150 + 26 + spreadAt(i) * 60;     // bottom template tile (points up)
       const comp = (b) => LP.COMP[b];
+      // which lagging positions are made yet
+      const lagHas = new Array(n).fill(false);
+      frags.forEach(([a, b], k) => { for (let j = 0; j < lag[k]; j++) lagHas[b - 1 - j] = true; });
+
+      // bases and hydrogen bonds
       for (let i = 0; i < n; i++) {
-        const x = x0 + i * cw + cw / 2;
-        const open = i < pos;
-        const spread = open ? Math.min(1, (pos - i) / 3) : 0;
-        const yTop = 150 - 26 - spread * 60, yBot = 150 + 26 + spread * 60;
-        // original strands
-        base(ctx, x, yTop, seqTop[i], true, cw, 'down');
-        base(ctx, x, yBot, comp(seqTop[i]), true, cw, 'up');
-        if (!open) { hbonds(ctx, x, yTop + 12, yBot - 12, seqTop[i]); }
-        else if (i < filled) {
-          // new strands paired with each original
-          base(ctx, x, yTop + 42, comp(seqTop[i]), false, cw, 'up');
-          base(ctx, x, yBot - 42, seqTop[i], false, cw, 'down');
-          hbonds(ctx, x, yTop + 12, yTop + 30, seqTop[i]); hbonds(ctx, x, yBot - 30, yBot - 12, seqTop[i]);
-        }
+        const x = X(i), yt = yTopT(i), yb = yBotT(i);
+        tile(ctx, x, yt, seqTop[i], 1, cw, 'down');
+        tile(ctx, x, yb, comp(seqTop[i]), 1, cw, 'up');
+        if (i >= pos) { hbonds(ctx, x, yt + 12, yb - 12, seqTop[i]); continue; }
+        if (lagHas[i]) { tile(ctx, x, yt + 42, comp(seqTop[i]), 0.8, cw, 'up'); hbonds(ctx, x, yt + 12, yt + 30, seqTop[i]); }
+        if (i < lead) { tile(ctx, x, yb - 42, seqTop[i], 0.8, cw, 'down'); hbonds(ctx, x, yb - 30, yb - 12, seqTop[i]); }
       }
-      // backbones
-      backbone(ctx, x0, cw, pos, 150, -1, '#0b3d6e');
-      backbone(ctx, x0, cw, pos, 150, 1, '#7a0a1c');
-      if (filled > 0) {
-        ctx.lineWidth = 5; ctx.lineCap = 'round';
-        ctx.strokeStyle = '#8fc3ef'; line(ctx, x0 + cw / 2, 150 - 26 - 60 + 54, x0 + (filled - 0.5) * cw, 150 - 26 - 60 + 54, filled, pos, x0, cw, -1);
-        ctx.strokeStyle = '#f0a3ae'; line(ctx, x0 + cw / 2, 150 + 26 + 60 - 54, x0 + (filled - 0.5) * cw, 150 + 26 + 60 - 54, filled, pos, x0, cw, 1);
-      }
-      if (pos > 0 && pos < n) { // helicase
-        const x = x0 + pos * cw;
-        ctx.fillStyle = '#6b46c1'; ctx.beginPath(); ctx.moveTo(x + 22, 150); ctx.arc(x + 4, 150, 22, 0.55, Math.PI * 2 - 0.55); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '700 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText('helicase', x - 2, 154);
-      }
-      if (filled > 0 && filled < n) { // DNA polymerase on the top new strand
-        const x = x0 + (filled - 0.5) * cw;
-        for (const yy of [150 - 26 - 60 + 42, 150 + 26 + 60 - 42]) { ctx.fillStyle = 'rgba(23,128,58,.85)'; ctx.beginPath(); ctx.ellipse(x + 8, yy, 20, 13, 0, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = '#fff'; ctx.font = '700 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText('polymerase', x + 8, 150 - 26 - 60 + 45);
-      }
-      ctx.fillStyle = '#44546f'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
-      ctx.fillText('original strand', 6, 20); ctx.fillStyle = '#8fc3ef'; ctx.fillRect(110, 11, 18, 6); ctx.fillStyle = '#44546f'; ctx.fillText('new strand', 134, 20);
+      // backbones of the two originals
+      strand(ctx, 0, n, X, (i) => yTopT(i) - 13, RED, 6, cw);
+      strand(ctx, 0, n, X, (i) => yBotT(i) + 13, BLUE, 6, cw);
+      // leading strand: one piece, from the left
+      if (lead > 0) strand(ctx, 0, lead, X, (i) => yBotT(i) - 55, PALE_RED, 5, cw);
+      // lagging strand: a piece per fragment, with a nick between pieces until ligase seals it
+      frags.forEach(([a, b], k) => {
+        if (!lag[k]) return;
+        const from = b - lag[k];
+        const gapL = k > 0 && !sealed[k] && from === a ? 2.5 : 0;
+        const gapR = k < frags.length - 1 && !sealed[k + 1] ? 2.5 : 0;
+        strand(ctx, from, b, X, (i) => yTopT(i) + 55, PALE_BLUE, 5, cw, gapL, gapR);
+      });
+
+      // helicase at the fork
+      if (pos > 0 && pos < n) blob(ctx, x0 + pos * cw + 4, 150, 30, 17, '#6b46c1', ['helicase']);
+      // polymerase on the leading strand, at its 3′ end
+      if (lead > 0 && lead < n) blob(ctx, X(lead - 1) + 12, yBotT(lead - 1) - 48, 36, 18, 'rgba(23,128,58,.92)', ['DNA', 'polymerase']);
+      // polymerase on the lagging strand, at the 3′ end of the fragment being made
+      const kGrow = frags.findIndex((f, i) => lag[i] > 0 && !fragDone(i));
+      if (kGrow >= 0) { const i = frags[kGrow][1] - lag[kGrow]; blob(ctx, X(i) - 12, yTopT(i) + 48, 36, 18, 'rgba(23,128,58,.92)', ['DNA', 'polymerase']); }
+      // ligase, sealing a nick
+      if (sealing > 0) { const i = frags[sealing][0]; blob(ctx, x0 + i * cw, yTopT(i) + 55, 24, 13, '#e08a00', ['ligase']); }
+
+      // ends: 5′ and 3′ on every strand
+      ctx.font = '800 12px system-ui'; ctx.textBaseline = 'middle';
+      const L = x0 - 8, R = x0 + n * cw + 8;
+      endLabel(ctx, L, yTopT(0) - 13, '5′', RED, 'right'); endLabel(ctx, L, yBotT(0) + 13, '3′', BLUE, 'right');
+      endLabel(ctx, R, yTopT(n - 1) - 13, '3′', RED, 'left'); endLabel(ctx, R, yBotT(n - 1) + 13, '5′', BLUE, 'left');
+      if (lead > 0) endLabel(ctx, L, yBotT(0) - 55, '5′', '#c0606f', 'right');
+      if (lead >= n) endLabel(ctx, R, yBotT(n - 1) - 55, '3′', '#c0606f', 'left');
+      if (lagHas[0]) endLabel(ctx, L, yTopT(0) + 55, '3′', '#4f8fc4', 'right');
+      if (lagHas[n - 1]) endLabel(ctx, R, yTopT(n - 1) + 55, '5′', '#4f8fc4', 'left');
+      ctx.textBaseline = 'alphabetic';
+
+      // which new strand is which
+      // only once the fork has moved on, so the labels sit in the opened-out part and clear of the enzymes
+      ctx.font = '700 12px system-ui'; ctx.textAlign = 'left';
+      if (pos >= 12 && lagHas.some(Boolean)) { ctx.fillStyle = '#2f6fa8'; ctx.fillText(sealed.slice(1).every(Boolean) && fragDone(frags.length - 1) ? 'lagging strand, now in one piece' : 'lagging strand: Okazaki fragments', x0, 141); }
+      if (pos >= 12 && lead > 0) { ctx.fillStyle = '#b5485a'; ctx.fillText('leading strand: one piece', x0, 166); }
+
+      // key
+      ctx.font = '12px system-ui'; ctx.fillStyle = '#44546f';
+      ctx.fillRect(8, 10, 14, 6); ctx.fillStyle = RED; ctx.fillRect(8, 10, 7, 6); ctx.fillStyle = BLUE; ctx.fillRect(15, 10, 7, 6);
+      ctx.fillStyle = '#44546f'; ctx.fillText('original strands', 28, 17);
+      ctx.fillStyle = PALE_RED; ctx.fillRect(130, 10, 7, 6); ctx.fillStyle = PALE_BLUE; ctx.fillRect(137, 10, 7, 6);
+      ctx.fillStyle = '#44546f'; ctx.fillText('new strands', 150, 17);
       caption.textContent = stageText();
     }
-    function line(ctx, xa, ya, xb, yb) { ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yb); ctx.stroke(); }
-    function backbone(ctx, x0, cw, pos, mid, dir, col) {
-      ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
-      for (let i = 0; i < n; i++) { const x = x0 + i * cw + cw / 2; const spread = i < pos ? Math.min(1, (pos - i) / 3) : 0; const y = mid + dir * (26 + spread * 60) + dir * 13; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    function strand(ctx, a, b, X, yf, col, lw, cw, gapL, gapR) {
+      if (b <= a) return;
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath();
+      ctx.moveTo(X(a) - cw / 2 + lw / 2 + (gapL || 0), yf(a));
+      for (let i = a; i < b; i++) ctx.lineTo(X(i), yf(i));
+      ctx.lineTo(X(b - 1) + cw / 2 - lw / 2 - (gapR || 0), yf(b - 1));
       ctx.stroke();
     }
-    function base(ctx, x, y, b, old, cw, dir) {
+    function blob(ctx, x, y, rx, ry, fill, lines) {
+      ctx.fillStyle = fill; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '700 9.5px system-ui';
+      lines.forEach((t, j) => ctx.fillText(t, x, y + 3.5 + (j - (lines.length - 1) / 2) * 10.5));
+    }
+    function endLabel(ctx, x, y, t, col, align) { ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(t, x, y); }
+    function tile(ctx, x, y, b, alpha, cw, dir) {
       const wv = Math.max(10, cw - 6);
-      ctx.fillStyle = LP.BASE_COLOUR[b]; ctx.globalAlpha = old ? 1 : 0.75;
+      ctx.fillStyle = LP.BASE_COLOUR[b]; ctx.globalAlpha = alpha;
       ctx.fillRect(x - wv / 2, dir === 'down' ? y : y - 12, wv, 12);
       ctx.globalAlpha = 1;
       if (cw >= 18) { ctx.fillStyle = '#fff'; ctx.font = '700 10px Recursive, monospace'; ctx.textAlign = 'center'; ctx.fillText(b, x, (dir === 'down' ? y : y - 12) + 10); }

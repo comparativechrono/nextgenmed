@@ -40,15 +40,18 @@
       plot.innerHTML = '';
       add('rect', { x: 60, y: Y(16), width: 555, height: Y(DANGER) - Y(16), fill: '#fbe4e7' });
       add('rect', { x: 60, y: Y(DANGER), width: 555, height: Y(RELIEF) - Y(DANGER), fill: '#e2f3e7' });
-      add('text', { x: 66, y: Y(16) + 16, 'font-size': 12, fill: '#7d1a14' }, 'dangerous: breathing slows');
-      add('text', { x: 66, y: Y(DANGER) + 16, 'font-size': 12, fill: '#0f5a28' }, 'pain relief');
-      add('text', { x: 66, y: Y(RELIEF) + 16, 'font-size': 12, fill: '#44546f' }, 'too little to help');
       add('line', { x1: 60, x2: 615, y1: 225, y2: 225, stroke: '#44546f' });
       for (let t = 0; t <= 30; t += 6) add('text', { x: X(t), y: 242, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, String(t));
       add('text', { x: 337, y: 258, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, 'hours after the first dose');
       for (let t = 0; t < 24; t += 6) add('text', { x: X(t), y: 222, 'text-anchor': 'middle', 'font-size': 14, fill: '#6b46c1' }, '↓');
       const pts = simulate(TYPES[type].km, D), peak = Math.max(...pts.map((p) => p[1]));
       add('path', { d: 'M' + pts.filter((_, i) => i % 4 === 0).map(([t, m]) => `${X(t)} ${Y(m)}`).join(' L'), fill: 'none', stroke: '#6b46c1', 'stroke-width': 3 });
+      // the names of the zones go on top of the curve, each on a halo of its own zone's colour, so both stay readable
+      const zoneLabel = (y, text, fill, bg) => add('text', { x: 72, y, 'font-size': 12, fill, stroke: bg, 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, text);
+      zoneLabel(Y(16) + 16, 'dangerous: breathing slows', '#7d1a14', '#fbe4e7');
+      zoneLabel(Y(DANGER) + 16, 'pain relief', '#0f5a28', '#e2f3e7');
+      zoneLabel(Y(RELIEF) + 14, 'too little to help', '#44546f', '#fbfdff');   // clear of the first dose arrow
+      add('text', { x: 22, y: 125, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f', transform: 'rotate(-90 22 125)' }, 'morphine in the blood');
       const zone = peak >= DANGER ? 'reaches the danger zone' : peak >= RELIEF ? 'gives pain relief' : 'never gives real pain relief';
       say.textContent = `${TYPES[type].text} With ${D} mg every 6 hours, the morphine level ${zone}. Arrows mark the doses.`;
       api.emit('pgx:dose', D);

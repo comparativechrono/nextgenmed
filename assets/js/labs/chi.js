@@ -79,10 +79,14 @@
     }
     function draw(chi, df, crit) {
       chart.innerHTML = '';
-      const xmax = Math.max(crit * 1.8, chi * 1.15, 8), X = (x) => 40 + x * 580 / xmax;
-      let ymax = 0; const pts = [];
+      // a very large χ² would squash the curve into a spike, so past a point it is marked off the scale instead
+      const base = Math.max(crit * 1.8, 8), off = chi * 1.15 > base * 2.5;
+      const xmax = off ? base * 2.5 : Math.max(base, chi * 1.15), X = (x) => 40 + x * 580 / xmax, xc = off ? xmax : chi;
+      // the curve starts at x = 0: from zero height for 3 or more degrees of freedom, from its highest point (0.5)
+      // for 2, and from infinitely high (drawn at the top) for 1
+      let ymax = 0; const pts = [[0, df >= 3 ? 0 : df === 2 ? 0.5 : Infinity]];
       for (let i = 1; i <= 200; i++) { const x = i * xmax / 200, y = pdf(x, df); pts.push([x, y]); }
-      ymax = Math.max(...pts.map((q) => (Number.isFinite(q[1]) ? q[1] : 0)).slice(df === 1 ? 4 : 0)) || 1;
+      ymax = Math.max(...pts.map((q) => (Number.isFinite(q[1]) ? q[1] : 0)).slice(df === 1 ? 5 : 0)) || 1;
       const Y = (y) => 165 - Math.min(1, y / ymax) * 140;
       const add = (t, a, txt) => { const e = S(t, a); if (txt != null) e.textContent = txt; chart.append(e); return e; };
       const tail = pts.filter((q) => q[0] >= crit);
@@ -90,10 +94,14 @@
       add('path', { d: 'M' + pts.map((q) => `${X(q[0])} ${Y(q[1])}`).join(' L'), fill: 'none', stroke: '#13223b', 'stroke-width': 2 });
       add('line', { x1: 40, x2: 620, y1: 165, y2: 165, stroke: '#44546f' });
       add('line', { x1: X(crit), x2: X(crit), y1: 25, y2: 165, stroke: '#c8102e', 'stroke-dasharray': '4 3' });
-      add('text', { x: X(crit) + 4, y: 36, 'font-size': 11, fill: '#c8102e' }, `critical value ${crit} (5% in the tail)`);
-      add('line', { x1: X(chi), x2: X(chi), y1: 45, y2: 165, stroke: '#0b5fa5', 'stroke-width': 3 });
-      add('text', { x: X(chi) + 4, y: 58, 'font-size': 12, 'font-weight': 700, fill: '#0b5fa5' }, `your χ² = ${chi.toFixed(2)}`);
-      for (let t = 0; t <= xmax; t += xmax > 20 ? 5 : 2) add('text', { x: X(t), y: 182, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, String(t));
+      // labels sit on a white halo so the curve never runs through the words; near the right edge they go to the left
+      const halo = { stroke: '#fbfdff', 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' };
+      const side = (x) => (x > 470 ? { x: x - 6, 'text-anchor': 'end' } : { x: x + 6 });
+      add('line', { x1: X(xc), x2: X(xc), y1: 45, y2: 165, stroke: '#0b5fa5', 'stroke-width': 3, 'stroke-dasharray': off ? '6 4' : 'none' });
+      add('text', Object.assign({ y: 36, 'font-size': 11, fill: '#c8102e' }, halo, side(X(crit))), `critical value ${crit} (5% in the tail)`);
+      add('text', Object.assign({ y: 58, 'font-size': 12, 'font-weight': 700, fill: '#0b5fa5' }, halo, side(X(xc))), off ? `your χ² = ${chi.toFixed(2)}, far off the scale →` : `your χ² = ${chi.toFixed(2)}`);
+      const tick = [1, 2, 5, 10, 20, 50].find((st) => xmax / st <= 10) || 100;
+      for (let t = 0; t <= xmax; t += tick) add('text', { x: X(t), y: 182, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, String(t));
       add('text', { x: 330, y: 198, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, `the chi-squared distribution with ${df} degree${df === 1 ? '' : 's'} of freedom`);
     }
     build();

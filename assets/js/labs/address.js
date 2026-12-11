@@ -33,11 +33,11 @@
       chart.innerHTML = '';
       const X = (m) => 70 + m * 130, lo = -4, hi = 7, Y = (v) => 190 - (Math.max(lo, Math.min(hi, Math.log10(Math.max(v, 1e-9)))) - lo) * 160 / (hi - lo);
       add('line', { x1: 60, x2: 620, y1: Y(1), y2: Y(1), stroke: '#c8102e', 'stroke-dasharray': '4 4' });
-      add('text', { x: 624, y: Y(1) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#c8102e' }, 'one place');
       for (let e = lo; e <= hi; e += 2) add('text', { x: 54, y: Y(Math.pow(10, e)) + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#44546f' }, '10' + LP.sup(e));
       add('path', { d: 'M' + rows.map((r) => `${X(r.m)} ${Y(r.exp)}`).join(' L'), fill: 'none', stroke: '#6b46c1', 'stroke-width': 3 });
       rows.forEach((r) => { add('circle', { cx: X(r.m), cy: Y(r.exp), r: 5, fill: '#6b46c1' }); add('text', { x: X(r.m), y: 212, 'text-anchor': 'middle', 'font-size': 12, fill: '#44546f' }, String(r.m)); });
       add('text', { x: 340, y: 226, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, 'mismatches allowed');
+      add('text', { x: 618, y: Y(1) - 7, 'text-anchor': 'end', 'font-size': 11, fill: '#c8102e', stroke: '#fbfdff', 'stroke-width': 4, 'paint-order': 'stroke' }, 'one place');   // above the line, on top of the curve
       add('text', { x: 14, y: 110, 'font-size': 11, fill: '#44546f', transform: 'rotate(-90 14 110)', 'text-anchor': 'middle' }, 'expected places (log scale)');
       api.emit('address:k', k);
       if (rows[3].exp > 1 && rows[0].exp < 1) api.emit('address:offtarget', 1);

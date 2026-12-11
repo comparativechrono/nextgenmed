@@ -27,13 +27,18 @@
       let coding = 0;
       svg.innerHTML = '';
       add('rect', { x: 20, y: 40, width: 600, height: 26, rx: 13, fill: '#eef4fa', stroke: '#d3dfeb' });
-      for (let k = 0; k < 24; k++) { const x = 20 + Math.random() * 600; add('rect', { x, y: 40, width: 4, height: 26, fill: '#c9e7d2' }); }
+      // the protein-coding parts, to scale: 12 stretches of 0.75 units, 9 of the 600, or 1.5% of the genome
+      const exons = Array.from({ length: 12 }, (_, k) => 24 + k * 50 + Math.random() * 40);
+      for (const x of exons) add('rect', { x, y: 40, width: 0.75, height: 26, fill: '#17803a' });
       const ticks = [];
-      for (let i = 0; i < n; i++) { const fromDad = i < nF, isCoding = Math.random() < 0.015; if (isCoding) coding++; ticks.push({ x: 22 + Math.random() * 596, c: fromDad ? '#1f5fd1' : '#c8102e', coding: isCoding }); }
+      for (let i = 0; i < n; i++) {
+        const fromDad = i < nF, isCoding = Math.random() < 0.015; if (isCoding) coding++;
+        ticks.push({ x: isCoding ? exons[Math.floor(Math.random() * exons.length)] + 0.4 : 22 + Math.random() * 596, c: fromDad ? '#1f5fd1' : '#c8102e', coding: isCoding });
+      }
       for (const t of ticks) { add('line', { x1: t.x, x2: t.x, y1: t.coding ? 24 : 34, y2: t.coding ? 82 : 72, stroke: t.c, 'stroke-width': t.coding ? 3 : 1.5 }); if (t.coding) add('circle', { cx: t.x, cy: 20, r: 5, fill: '#ffe18a', stroke: '#13223b' }); }
       add('text', { x: 20, y: 104, 'font-size': 12, fill: '#1f5fd1' }, `from the father: ${nF}`);
       add('text', { x: 170, y: 104, 'font-size': 12, fill: '#c8102e' }, `from the mother: ${nM}`);
-      add('text', { x: 330, y: 104, 'font-size': 12, fill: '#17803a' }, 'green: protein-coding parts (about 1.5%)');
+      add('text', { x: 330, y: 104, 'font-size': 12, fill: '#17803a' }, 'green: protein-coding parts, to scale (1.5%)');
       out.textContent = `This child has ${n} new mutations: ${nF} from the father (aged ${fa}) and ${nM} from the mother (aged ${ma}). ${coding === 0 ? 'None' : coding === 1 ? 'One' : coding} landed in a protein-coding part of a gene (marked with a yellow dot). Expected on average: ${Math.round(mF + mM)} in total, about ${(0.015 * (mF + mM)).toFixed(1)} in coding sequence. Most new mutations are harmless; occasionally one hits an important gene.`;
       api.emit('denovo:sim', 1); if (fa >= 45) api.emit('denovo:olddad', 1);
     }

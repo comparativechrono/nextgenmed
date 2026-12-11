@@ -65,6 +65,7 @@
     reset.addEventListener('click', async () => { if (current >= 0) { const sc = cfg.scenes[current]; (await structure(sc.structure)).autoView(sc.focus || undefined, 600); } });
     window.addEventListener('resize', () => stage.handleResize());
     await scene(0);
-    return { onShow() { setTimeout(() => stage.handleResize(), 30); } };
+    // when the bench is shown the viewer may have changed size: fit the molecule to the new size again
+    return { onShow() { setTimeout(async () => { stage.handleResize(); if (current >= 0) { const sc = cfg.scenes[current]; (await structure(sc.structure)).autoView(sc.focus || undefined, 0); } }, 30); } };
   });
 })();

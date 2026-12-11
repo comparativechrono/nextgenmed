@@ -172,7 +172,7 @@ table.punnett td span { font-size: .85rem; color: var(--ink-2); }
 .given.carrier { border-color: var(--cs-bright); } .given.affected { border-color: var(--maths); }
 .given.ruled-out { opacity: .25; text-decoration: line-through; }
 table.chi-table { border-collapse: collapse; margin: .4rem 0 .6rem; font-size: .9rem; }
-table.chi-table th, table.chi-table td { border: 1px solid var(--line); padding: .3rem .5rem; text-align: right; background: #fff; }
+table.chi-table th, table.chi-table td { border: 1px solid var(--line); padding: .3rem .5rem; text-align: right; background: #fff; vertical-align: middle; }
 table.chi-table th { background: var(--panel); text-align: left; }
 table.chi-table input { width: 5.5rem; font: inherit; padding: .2rem .3rem; border: 1px solid var(--line); border-radius: 4px; text-align: right; }
 table.chi-table tr.total td, table.chi-table tr.total th { font-weight: 800; background: var(--panel); }

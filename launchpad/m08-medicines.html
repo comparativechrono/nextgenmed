@@ -236,9 +236,9 @@
   { "title": "The ABL kinase with imatinib",
     "intro": "A real structure from X-ray crystallography: the kinase part of the ABL protein, with the medicine imatinib bound in its ATP pocket. Drag to turn, scroll or pinch to zoom.",
     "credit": "Structure 1IEP (Nagar and colleagues, 2002) from the Protein Data Bank.",
-    "structures": [ { "key": "abl", "file": "pdb/1IEP.pdb.gz", "label": "ABL kinase with imatinib (1IEP)" } ],
+    "structures": [ { "key": "abl", "file": "pdb/1IEP.pdb.gz", "label": "ABL kinase with imatinib (1IEP)", "turn": [0.7025, 0.5673, -0.4297, 135.5] } ],
     "scenes": [
-      { "label": "The kinase", "structure": "abl", "event": "kin3d:whole",
+      { "focus": ":A", "label": "The kinase", "structure": "abl", "event": "kin3d:whole",
         "reps": [ { "type": "cartoon", "sele": ":A", "color": "sstruc" }, { "type": "ball+stick", "sele": "STI and :A", "color": "element" } ],
         "text": "The kinase domain of ABL: β-sheets (yellow) in the smaller lobe, mostly α-helices (pink) in the larger one. The ATP pocket lies in the cleft between the two lobes, and imatinib (sticks) sits in it." },
       { "label": "Imatinib in its pocket", "structure": "abl", "event": "kin3d:drug", "focus": "STI and :A",

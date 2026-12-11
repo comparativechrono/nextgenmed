@@ -1,96 +1,137 @@
-/* Lab "resistance": natural selection in a dish. A population of bacteria, a few of them resistant by chance.
-   Give an antibiotic and watch what happens; stop early and watch what happens then. */
+/* Lab "resistance": natural selection in a patient. An infection of about a hundred million bacteria, a few of them
+   resistant by chance. The numbers follow a simple model of growth, killing by the antibiotic and clearance by the
+   immune system; the dish shows the infection as dots, the chart shows the numbers on a log scale. */
 (function () {
   'use strict';
-  const LP = window.LP, h = LP.h;
+  const LP = window.LP, h = LP.h, S = LP.svg;
+  // The model, one step = 2 hours (12 a day). Without the antibiotic both kinds grow, up to a limit K; resistance
+  // costs a little (rR < rS). With it, sensitive bacteria are killed fast and resistant ones slowly. The immune system
+  // clears bacteria at a rate that only matters when there are few of them (below about a thousand).
+  const M = { K: 1e9, N0: 1e8, rS: 0.3, rR: 0.27, dS: 0.5, dR: 0.04, imax: 0.6, h: 1e3, mu: 1e-8, start: 24, end: 240 };
+  const PLANS = { full: 144, short: 60, none: 0 };   // the step at which the antibiotic stops
+  const DOTS = 400;                                    // the dish holds 400 dots when the infection is at its limit
+  const sig2 = (x) => +x.toPrecision(2);
+  const word = (n) => { const v = sig2(n); return v >= 1e9 ? `${sig2(v / 1e9)} billion` : v >= 1e6 ? `${sig2(v / 1e6)} million` : v.toLocaleString('en-GB'); };
+  const oneIn = (e) => '1 in ' + Math.pow(10, e).toLocaleString('en-GB');
 
   LP.Labs.register('resistance', function (el, cfg, api) {
     el.append(h('h3', null, cfg.title || 'Why antibiotics stop working'),
-      h('p', { class: 'lab-intro' }, cfg.intro || 'A population of bacteria. A few already carry a chance mutation that makes them resistant: the mutation was there before any antibiotic arrived. Choose a course of treatment and watch.'));
-    const startRes = h('input', { type: 'range', min: 0, max: 30, step: 1, value: 3, 'aria-label': 'Resistant bacteria at the start, in 1000' });
+      h('p', { class: 'lab-intro' }, cfg.intro || 'An infection of about a hundred million bacteria. A few of them already carry a chance mutation that makes them harder to kill with this antibiotic: the mutation was there before any antibiotic arrived. Choose a course of treatment and watch.'));
+    const startRes = h('input', { type: 'range', min: 2, max: 7, step: 1, value: 4, 'aria-label': 'How many bacteria are resistant at the start: 1 in 10 to the power of this' });
+    startRes.style.direction = 'rtl';   // left is rarer, right is commoner
     const rOut = h('b');
-    const canvas = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'Animated population of sensitive and resistant bacteria' });
-    const chartC = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'Numbers of sensitive and resistant bacteria over time' });
+    const canvas = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'The infection as dots: blue for sensitive bacteria, red for resistant ones' });
+    const chart = S('svg', { class: 'plot', role: 'img', 'aria-label': 'Numbers of sensitive and resistant bacteria over 20 days, on a log scale' });
     const full = h('button', { class: 'btn', type: 'button' }, 'Give the full course');
     const short = h('button', { class: 'btn ghost', type: 'button' }, 'Stop the antibiotic early');
     const none = h('button', { class: 'btn ghost', type: 'button' }, 'Give no antibiotic');
     const say = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' }, 'Choose a treatment.');
     const stats = h('div', { class: 'readout' });
-    el.append(h('div', { class: 'controls' }, h('label', null, 'Resistant at the start ', startRes, rOut)),
+    el.append(h('div', { class: 'controls' }, h('label', null, 'Resistant at the start: rarer ', startRes, ' commoner'), rOut),
       h('div', { class: 'stage' }, canvas), h('div', { class: 'controls' }, full, short, none), stats, say,
-      h('div', { class: 'stage', style: 'margin-top:.6rem' }, chartC));
-    const CAP = 900;
-    let cells = [], hist = [], t = 0, drug = 0, plan = null, raf = 0, fit = null, fitC = null;
-    function size() { const w = canvas.parentElement.clientWidth || 600; fit = LP.fitCanvas(canvas, Math.round(w * 0.42)); fitC = LP.fitCanvas(chartC, 150); }
+      h('div', { class: 'stage', style: 'margin-top:.6rem' }, chart, h('p', { class: 'small muted', style: 'margin:.2rem 0 0' }, 'Blue: sensitive bacteria. Red: resistant bacteria. Shaded: the days the antibiotic is given. The scale is logarithmic: each step up is a thousand times more.')));
+
+    let Sn = 0, Rn = 0, t = 0, plan = null, hist = [], dots = [], raf = 0, last = 0, acc = 0, fit = null;
+    const f = () => Math.pow(10, -startRes.value);
+    function size() { const w = canvas.parentElement.clientWidth || 600; fit = LP.fitCanvas(canvas, Math.round(Math.min(300, w * 0.42))); }
     function reset() {
-      const res = +startRes.value; rOut.textContent = ` ${res} in 1,000`;
-      cells = []; hist = []; t = 0; drug = 0;
-      for (let i = 0; i < 400; i++) cells.push({ x: Math.random(), y: Math.random(), r: Math.random() < res / 1000 });
-      draw();
+      rOut.textContent = ' ' + oneIn(+startRes.value);
+      Sn = M.N0 * (1 - f()); Rn = M.N0 * f(); t = 0; hist = [[0, Sn, Rn, false]]; dots = []; plan = null;
+      syncDots(true); draw();
     }
+    const drugOn = (s) => !!plan && s >= M.start && s < PLANS[plan];
     function step() {
       t++;
-      if (plan) drug = plan(t);
-      const next = [];
-      for (const c of cells) {
-        if (drug && !c.r && Math.random() < 0.22) continue;             // killed by the antibiotic
-        if (drug && c.r && Math.random() < 0.004) continue;             // resistant cells are not immortal
-        if (!drug && c.r && Math.random() < 0.012) continue;            // resistance has a small cost
-        next.push(c);
-        if (cells.length < CAP && Math.random() < (drug ? 0.1 : 0.14)) {
-          const kid = { x: Math.min(1, Math.max(0, c.x + (Math.random() - 0.5) * 0.06)), y: Math.min(1, Math.max(0, c.y + (Math.random() - 0.5) * 0.06)), r: c.r };
-          if (!kid.r && Math.random() < 0.0004) kid.r = true;           // a new mutation, rarely
-          next.push(kid);
+      const drug = drugOn(t), N = Sn + Rn, room = Math.max(0, 1 - N / M.K), imm = M.imax * M.h / (N + M.h);
+      if (drug) { Sn *= Math.exp(-M.dS - imm); Rn *= Math.exp(-M.dR - imm); }
+      else { const bS = M.rS * Sn * room; Sn += bS - Sn * imm - M.mu * bS; Rn += M.rR * Rn * room + M.mu * bS - Rn * imm; }
+      if (Sn < 1) Sn = 0; if (Rn < 1) Rn = 0;
+      hist.push([t, Sn, Rn, drug]);
+      syncDots(false);
+    }
+    // the dish: one dot for every 2.5 million bacteria. New dots appear beside one of their own kind, as a colony grows.
+    function syncDots(fresh) {
+      for (const [kind, n] of [[false, Sn], [true, Rn]]) {
+        const want = Math.round(DOTS * n / M.K), have = dots.filter((d) => d.r === kind);
+        for (let i = have.length; i < want; i++) {
+          const near = have.length && !fresh && Math.random() < 0.8 ? have[Math.floor(Math.random() * have.length)] : null;
+          const d = near ? { x: near.x + (Math.random() - 0.5) * 0.12, y: near.y + (Math.random() - 0.5) * 0.12, r: kind } : { x: Math.random(), y: Math.random(), r: kind };
+          d.x = Math.min(1, Math.max(0, d.x)); d.y = Math.min(1, Math.max(0, d.y)); dots.push(d); have.push(d);
         }
+        for (let i = want; i < have.length; i++) dots.splice(dots.indexOf(have[i]), 1);
       }
-      cells = next.slice(0, CAP);
-      hist.push([cells.filter((c) => !c.r).length, cells.filter((c) => c.r).length, drug]);
-      if (hist.length > 320) hist.shift();
+      for (const d of dots) { d.x = Math.min(1, Math.max(0, d.x + (Math.random() - 0.5) * 0.004)); d.y = Math.min(1, Math.max(0, d.y + (Math.random() - 0.5) * 0.004)); }
     }
     function draw() {
       if (!fit) return;
-      const { ctx, w, h: hh } = fit;
+      const { ctx, w, h: hh } = fit, drug = drugOn(t);
       ctx.clearRect(0, 0, w, hh);
       ctx.fillStyle = drug ? '#fff3d6' : '#fbfdff'; ctx.fillRect(0, 0, w, hh);
-      for (const c of cells) { ctx.fillStyle = c.r ? '#c8102e' : '#1f5fd1'; ctx.beginPath(); ctx.ellipse(8 + c.x * (w - 16), 8 + c.y * (hh - 16), 4.5, 3, 0, 0, 7); ctx.fill(); }
-      ctx.fillStyle = '#13223b'; ctx.font = '600 13px system-ui, sans-serif';
-      if (drug) ctx.fillText('antibiotic', 12, 20);
-      const res = cells.filter((c) => c.r).length;
-      stats.textContent = `Day ${(t / 12).toFixed(1)}: ${cells.length} bacteria, ${res} resistant (${cells.length ? Math.round(100 * res / cells.length) : 0}%).`;
-      // the chart below
-      const c2 = fitC.ctx, w2 = fitC.w, h2 = fitC.h;
-      c2.clearRect(0, 0, w2, h2); c2.fillStyle = '#fff'; c2.fillRect(0, 0, w2, h2);
-      const X = (i) => 30 + i * (w2 - 40) / 320, Y = (v) => h2 - 18 - (v / CAP) * (h2 - 30);
-      for (let i = 0; i < hist.length; i++) if (hist[i][2]) { c2.fillStyle = '#fff3d6'; c2.fillRect(X(i), 4, (w2 - 40) / 320 + 1, h2 - 22); }
-      for (const [k, col] of [[0, '#1f5fd1'], [1, '#c8102e']]) {
-        c2.beginPath(); hist.forEach((p, i) => (i ? c2.lineTo(X(i), Y(p[k])) : c2.moveTo(X(i), Y(p[k]))));
-        c2.strokeStyle = col; c2.lineWidth = 2; c2.stroke();
-      }
-      c2.fillStyle = '#44546f'; c2.font = '11px system-ui, sans-serif';
-      c2.fillText('sensitive', 34, 14); c2.fillStyle = '#c8102e'; c2.fillText('resistant', 100, 14);
-      c2.fillStyle = '#44546f'; c2.fillText('time', w2 / 2, h2 - 4);
+      const dh = hh - 26;   // the dots keep clear of the key along the bottom
+      for (const d of dots) { ctx.fillStyle = d.r ? '#c8102e' : '#1f5fd1'; ctx.beginPath(); ctx.ellipse(10 + d.x * (w - 20), 10 + d.y * (dh - 16), 4.5, 3, (d.x * 7) % 3, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, dh, w, hh - dh); ctx.fillStyle = '#e2ecf6'; ctx.fillRect(0, dh, w, 1);
+      ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = '#13223b';
+      if (drug) ctx.fillText('antibiotic', 12, 22);
+      if (!dots.length && t > M.start) { ctx.textAlign = 'center'; ctx.fillText(Sn + Rn > 0 ? 'too few bacteria to show as dots' : 'the infection has been cleared', w / 2, dh / 2); ctx.textAlign = 'left'; }
+      ctx.font = '12px system-ui, sans-serif'; ctx.fillStyle = '#44546f'; ctx.textAlign = 'right';
+      ctx.fillText('one dot: 2.5 million bacteria', w - 10, hh - 10); ctx.textAlign = 'left';
+      ctx.fillStyle = '#1f5fd1'; ctx.fillText('● sensitive', 12, hh - 10); ctx.fillStyle = '#c8102e'; ctx.fillText('● resistant', 92, hh - 10);
+      const N = Sn + Rn;
+      stats.textContent = `Day ${(t / 12).toFixed(1)}: ${N ? 'about ' + word(N) + ' bacteria, ' + (Rn / N < 0.001 && Rn > 0 ? 'fewer than 0.1%' : Math.round(100 * Rn / N) + '%') + ' resistant' : 'no bacteria left'}.`;
+      drawChart();
     }
-    function loop() { if (plan) { step(); step(); } draw(); raf = requestAnimationFrame(loop); }
-    function go(name, fn, msg) {
-      reset(); plan = fn;
+    function drawChart() {
+      const series = (k) => { const pts = []; for (const p of hist) { if (p[k] > 0) pts.push([p[0] / 12, p[k]]); else { if (pts.length && pts[pts.length - 1][1] > 1) pts.push([p[0] / 12, 1]); break; } } return pts; };
+      LP.chart(chart, { width: 640, height: 260, margin: { l: 78 }, x: { min: 0, max: 20, label: 'days', ticks: [0, 5, 10, 15, 20], fmt: String },
+        y: { min: 1, max: 2e9, log: true, label: 'bacteria', ticks: [1, 1e3, 1e6, 1e9], fmt: (v) => ({ 1: '1', 1000: '1,000', 1000000: '1 million', 1000000000: '1 billion' })[v] },
+        series: [{ points: series(1), colour: '#1f5fd1' }, { points: series(2), colour: '#c8102e' }],
+        hlines: [{ y: 1.2e3, label: 'the immune system can clear fewer than this', colour: '#17803a', dash: '3 4' }] });
+      // the days the antibiotic was given, shaded behind the lines
+      const days = hist.filter((p) => p[3]);
+      if (days.length) {
+        const x0 = 78 + (days[0][0] / 12) * (640 - 78 - 16) / 20, x1 = 78 + (days[days.length - 1][0] / 12) * (640 - 78 - 16) / 20;
+        const band = S('rect', { x: x0, y: 16, width: Math.max(1, x1 - x0), height: 260 - 16 - 46, fill: '#fff3d6' });
+        const tag = S('text', { x: x0 + 4, y: 260 - 46 - 6, 'font-size': 12, fill: '#9a5300', 'font-weight': 700, stroke: '#fff3d6', 'stroke-width': 4, 'paint-order': 'stroke' }); tag.textContent = 'antibiotic';
+        chart.firstChild.after(band); band.after(tag);
+      }
+    }
+    function loop(now) {
+      if (plan && t < M.end) {
+        acc += Math.min(200, now - (last || now)) * 18 / 1000;
+        while (acc >= 1 && t < M.end) { step(); acc--; }
+        if (t >= M.end) verdict();
+      }
+      last = now; draw(); raf = requestAnimationFrame(loop);
+    }
+    function go(name, msg) {
+      reset(); plan = name; acc = 0; last = 0;
       say.className = 'msg'; say.textContent = msg;
       api.emit('res:' + name, 1);
-      setTimeout(() => { plan = null; verdict(name); }, 14000);
+      if (LP.reducedMotion()) { while (t < M.end) step(); verdict(); }
     }
-    function verdict(name) {
-      const res = cells.filter((c) => c.r).length, pct = cells.length ? Math.round(100 * res / cells.length) : 0;
-      say.className = 'msg ' + (pct > 50 ? 'no' : 'ok');
-      say.textContent = ({
-        full: `The antibiotic killed the sensitive bacteria quickly. ${pct > 50 ? `The resistant ones survived and now make up ${pct}% of what is left, but the number of bacteria is small enough for the immune system to finish the job.` : 'Few bacteria are left.'} The antibiotic did not create resistance: it removed the competition, so the resistant bacteria could multiply. That is natural selection.`,
-        short: `Stopping early left a population that is ${pct}% resistant, and it is growing again. Next time, this antibiotic will work less well. Always finish the course your doctor prescribes.`,
-        none: `Without the antibiotic, the sensitive bacteria grew back and the resistant ones stayed rare: ${pct}%. Resistance costs the bacteria a little, so it does not spread unless an antibiotic gives it an advantage.`
-      })[name];
+    function verdict() {
+      const name = plan, N = Sn + Rn, pct = N ? Math.round(100 * Rn / N) : 0, start = oneIn(+startRes.value);
+      plan = name + ':done';
+      let text, good;
+      if (name === 'none') { good = false; text = `Untreated, the infection stays at its peak. The resistant bacteria stay rare (${Rn / N < 0.001 ? 'fewer than 0.1%' : pct + '%'}): resistance costs them a little, so it does not spread unless an antibiotic gives it an advantage.`; }
+      else if (!N) {
+        good = true;
+        text = name === 'full'
+          ? `The full course cleared the infection. The sensitive bacteria were gone within a few days. The resistant ones (${start} at the start) are harder to kill, but not impossible: by the end of the course too few were left to grow back, and the immune system cleared the rest.`
+          : `This time even stopping early cleared the infection: with resistance as rare as ${start}, too few resistant bacteria were left to grow back. Try it with resistance commoner at the start.`;
+      } else {
+        good = false;
+        text = name === 'short'
+          ? `Stopping early killed the sensitive bacteria but left the resistant ones, which are harder to kill. With no competition they grew back: the infection has returned, and now ${pct}% of it is resistant. The antibiotic did not create the resistance; it selected it. Next time, this antibiotic will work less well.`
+          : `Even the full course failed: with ${start} resistant at the start, too many survived it, and they grew back. Doctors would test which antibiotics still work on these bacteria, and switch to another one.`;
+      }
+      say.className = 'msg ' + (good ? 'ok' : 'no'); say.textContent = text;
     }
-    full.addEventListener('click', () => go('full', (x) => (x > 36 && x < 170 ? 1 : 0), 'The antibiotic is given for the full course.'));
-    short.addEventListener('click', () => go('short', (x) => (x > 36 && x < 90 ? 1 : 0), 'The antibiotic is stopped as soon as the patient feels better.'));
-    none.addEventListener('click', () => go('none', () => 0, 'No antibiotic.'));
-    startRes.addEventListener('input', () => { plan = null; reset(); });
-    window.addEventListener('resize', size);
-    return { onShow() { size(); if (!raf) { reset(); loop(); } } };
+    full.addEventListener('click', () => go('full', 'The antibiotic is given for the full course: ten days.'));
+    short.addEventListener('click', () => go('short', 'The antibiotic is stopped after three days, as soon as the patient feels better.'));
+    none.addEventListener('click', () => go('none', 'No antibiotic.'));
+    startRes.addEventListener('input', () => reset());
+    window.addEventListener('resize', () => { size(); draw(); });
+    return { onShow() { size(); if (!raf) { reset(); raf = requestAnimationFrame(loop); } else draw(); } };
   });
 })();

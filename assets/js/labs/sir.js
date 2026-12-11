@@ -57,7 +57,7 @@
       series.forEach(([, col, name], j) => { add('rect', { x: left + j * 150, y: 4, width: 11, height: 11, fill: col }); add('text', { x: left + j * 150 + 16, y: 14, 'font-size': 11, fill: '#44546f' }, name); });
       if (m.peak.i > 20) {
         add('line', { x1: X(m.peak.t), x2: X(m.peak.t), y1: Y(m.peak.i), y2: bot, stroke: '#c8102e', 'stroke-dasharray': '4 3' });
-        add('text', { x: X(m.peak.t) + 5, y: Y(m.peak.i) - 6, 'font-size': 11, fill: '#c8102e' }, `peak: ${LP.sf(m.peak.i, 3)} on day ${Math.round(m.peak.t)}`);
+        add('text', { x: X(m.peak.t) + 6, y: Y(m.peak.i) - 7, 'font-size': 11, 'font-weight': 700, fill: '#c8102e', stroke: '#fbfdff', 'stroke-width': 4, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, `peak: ${LP.sf(m.peak.i, 3)} on day ${Math.round(m.peak.t)}`);
       }
       const Reff = m.R0 * (1 - m.v);
       out.className = 'msg ' + (Reff > 1 ? 'no' : 'ok');

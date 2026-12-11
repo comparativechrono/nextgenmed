@@ -60,8 +60,10 @@
     g.append(s('line', { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, stroke: '#6b7a92' }));
     if (opt.x.label) { const lx = s('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle', fill: '#13223b', 'font-weight': '700' }); lx.textContent = opt.x.label; g.append(lx); }
     if (opt.y.label) { const ly = s('text', { x: 14, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', fill: '#13223b', 'font-weight': '700', transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }); ly.textContent = opt.y.label; g.append(ly); }
-    for (const v of opt.vlines || []) { g.append(s('line', { x1: X(v.x), x2: X(v.x), y1: m.t, y2: H - m.b, stroke: v.colour || '#6b7a92', 'stroke-dasharray': v.dash || '4 4', 'stroke-width': v.width || 1.5 })); if (v.label) { const t = s('text', { x: X(v.x) + 4, y: v.bottom ? H - m.b - 8 : m.t + 12, fill: v.colour || '#44546f' }); t.textContent = v.label; g.append(t); } }
-    for (const v of opt.hlines || []) { g.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v.y), y2: Y(v.y), stroke: v.colour || '#6b7a92', 'stroke-dasharray': v.dash || '4 4', 'stroke-width': v.width || 1.5 })); if (v.label) { const t = s('text', { x: W - m.r - 4, y: Y(v.y) - 5, 'text-anchor': 'end', fill: v.colour || '#44546f' }); t.textContent = v.label; g.append(t); } }
+    // labels of reference lines are drawn last, on a white halo, so no data line runs through the words
+    const top = s('g', { 'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif', 'font-size': '12', stroke: '#fff', 'stroke-width': 4, 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
+    for (const v of opt.vlines || []) { g.append(s('line', { x1: X(v.x), x2: X(v.x), y1: m.t, y2: H - m.b, stroke: v.colour || '#6b7a92', 'stroke-dasharray': v.dash || '4 4', 'stroke-width': v.width || 1.5 })); if (v.label) { const t = s('text', { x: X(v.x) + 5, y: v.bottom ? H - m.b - 8 : m.t + 12, fill: v.colour || '#44546f' }); t.textContent = v.label; top.append(t); } }
+    for (const v of opt.hlines || []) { g.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v.y), y2: Y(v.y), stroke: v.colour || '#6b7a92', 'stroke-dasharray': v.dash || '4 4', 'stroke-width': v.width || 1.5 })); if (v.label) { const t = s('text', { x: W - m.r - 4, y: Y(v.y) - 6, 'text-anchor': 'end', fill: v.colour || '#44546f' }); t.textContent = v.label; top.append(t); } }
     const clip = 'clip' + Math.random().toString(36).slice(2);
     const defs = s('defs', {}); const cp = s('clipPath', { id: clip }); cp.append(s('rect', { x: m.l, y: m.t - 4, width: W - m.l - m.r, height: H - m.t - m.b + 8 })); defs.append(cp); svg.append(defs);
     for (const se of opt.series || []) {
@@ -70,11 +72,18 @@
       if (se.dots) for (const p of pts) svg.append(s('circle', { cx: X(p[0]), cy: Y(p[1]), r: se.r || 4, fill: se.fill || se.colour || '#0b5fa5', stroke: '#fff', 'stroke-width': 1.2 }));
       if (se.labels) for (const p of pts) if (p[2]) { const t = s('text', { x: X(p[0]) + 6, y: Y(p[1]) - 6, 'font-size': '11', fill: '#13223b' }); t.textContent = p[2]; svg.append(t); }
     }
+    svg.append(top);
+    // the key sits on a pale card: in a row at the top left, or (legend: 'right') stacked at the top right
     if (opt.legend) {
-      let lx = m.l + 10; const ly = m.t + 6;
-      for (const se of opt.series) if (se.label) {
+      const items = opt.series.filter((se) => se.label), wOf = (se) => 32 + se.label.length * 6.4, stacked = opt.legend === 'right';
+      const bw = stacked ? Math.max(...items.map(wOf)) + 6 : items.reduce((a, se) => a + wOf(se), 0) + 2, bh = stacked ? items.length * 18 + 6 : 22;
+      const bx = stacked ? W - m.r - bw - 4 : m.l + 4, by = m.t;
+      svg.append(s('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: '#fff', 'fill-opacity': 0.92, stroke: '#e2ecf6' }));
+      let lx = bx + 8, ly = by + 11;
+      for (const se of items) {
         svg.append(s('line', { x1: lx, x2: lx + 18, y1: ly, y2: ly, stroke: se.colour, 'stroke-width': 3, 'stroke-dasharray': se.dash || '' }));
-        const t = s('text', { x: lx + 23, y: ly + 4, 'font-size': '12', fill: '#13223b' }); t.textContent = se.label; svg.append(t); lx += 32 + se.label.length * 6.4;
+        const t = s('text', { x: lx + 23, y: ly + 4, 'font-size': '12', fill: '#13223b' }); t.textContent = se.label; svg.append(t);
+        if (stacked) ly += 18; else lx += wOf(se);
       }
     }
     return { X, Y };

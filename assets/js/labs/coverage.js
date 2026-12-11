@@ -19,7 +19,7 @@
     const L = 2000, R = 100;
     const el = h('div');
     el.append(h('h3', { style: 'margin-top:1rem' }, 'Sequence a small genome'),
-      h('p', { class: 'lab-intro' }, 'This "genome" is a circle of 2,000 bases, like a tiny bacterial chromosome. Each read is 100 bases from a random place. Add reads and watch the depth (how many reads cover each base) build up. Red shows bases that no read has covered yet.'));
+      h('p', { class: 'lab-intro' }, 'This "genome" is a circle of 2,000 bases, like a tiny bacterial chromosome. Each read is 100 bases from a random place. Add reads and watch the depth (how many reads cover each base) build up. A red mark under the line shows bases that no read has covered yet.'));
     const canvas = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'Reads and depth of coverage' });
     const stats = h('div', { class: 'readout', role: 'status', 'aria-live': 'polite' });
     const add = (n) => h('button', { class: n === 10 ? 'btn' : 'btn ghost', type: 'button', onclick: () => addReads(n) }, 'Add ' + n + ' reads');
@@ -29,21 +29,44 @@
     const reads = [];
     function addReads(n) { for (let i = 0; i < n; i++) reads.push(Math.floor(Math.random() * L)); draw(); api.emit('cov:reads', reads.length); const d = reads.length * R / L; api.emit('cov:depth', d); }
     function draw() {
-      const { ctx, w } = LP.fitCanvas(canvas, 260);
-      ctx.clearRect(0, 0, w, 260);
+      const narrow = (canvas.parentElement.clientWidth || 600) < 560, H = narrow ? 290 : 270, { ctx, w } = LP.fitCanvas(canvas, H);
+      ctx.clearRect(0, 0, w, H);
       const depth = new Array(L).fill(0);
       for (const s of reads) for (let i = s; i < s + R; i++) depth[i % L]++;
-      const sx = (w - 20) / L;
-      // reads, stacked (show the first 60)
-      const lanes = [];
-      reads.slice(0, 60).forEach((s) => { let lane = lanes.findIndex((end) => end < s - 4); if (lane < 0) { lane = lanes.length; lanes.push(0); } lanes[lane] = s + R; if (lane < 12) { ctx.fillStyle = '#0b5fa5'; ctx.fillRect(10 + s * sx, 10 + lane * 8, Math.min(R, L - s) * sx, 5); if (s + R > L) ctx.fillRect(10, 10 + lane * 8, (s + R - L) * sx, 5); } });
-      // depth
-      const maxD = Math.max(5, ...depth);
-      const base = 245, hgt = 120;
-      for (let i = 0; i < L; i++) { const x = 10 + i * sx; if (depth[i] === 0) { ctx.fillStyle = 'rgba(200,16,46,.55)'; ctx.fillRect(x, base - hgt, Math.max(1, sx), hgt); } else { ctx.fillStyle = '#17803a'; const y = (depth[i] / maxD) * hgt; ctx.fillRect(x, base - y, Math.max(1, sx), y); } }
-      ctx.fillStyle = '#44546f'; ctx.font = '12px system-ui'; ctx.fillText('depth', 12, base - hgt - 4); ctx.fillText('max ' + maxD, w - 60, base - hgt - 4);
-      ctx.strokeStyle = '#9fb2c8'; ctx.beginPath(); ctx.moveTo(10, base); ctx.lineTo(w - 10, base); ctx.stroke();
+      const x0 = 14, sx = (w - 28) / L, X = (i) => x0 + i * sx;
+      ctx.font = '12px system-ui, sans-serif'; ctx.textBaseline = 'alphabetic';
+      // the reads, piled up in rows: sorted by where they start and packed into the first row with room. A read that
+      // runs past base 2,000 carries on from base 1, because the genome is a circle.
+      const LANES = 11, laneEnd = new Array(LANES).fill(-1e9), firstStart = new Array(LANES).fill(1e9);
+      let drawn = 0;
+      ctx.fillStyle = '#0b5fa5';
+      for (const s of reads.slice().sort((a, b) => a - b)) {
+        const wrap = s + R - L;
+        const lane = laneEnd.findIndex((end, k) => end < s - 3 && (wrap <= 0 || wrap < firstStart[k] - 3));
+        if (lane < 0) continue;
+        laneEnd[lane] = s + R; firstStart[lane] = Math.min(firstStart[lane], s); drawn++;
+        const y = 22 + lane * 8;
+        ctx.fillRect(X(s), y, Math.min(R, L - s) * sx, 5);
+        if (wrap > 0) { ctx.fillRect(X(0), y, wrap * sx, 5); firstStart[lane] = Math.min(firstStart[lane], 0); }
+      }
+      ctx.fillStyle = '#44546f';
+      ctx.fillText(reads.length ? (drawn < reads.length ? `reads, 100 bases each (${drawn} of ${reads.length} drawn)` : 'reads, 100 bases each') : 'no reads yet: add some', x0, 14);
+      // depth of coverage, with bases no read has covered marked by a red strip under the line
+      const maxD = Math.max(5, ...depth), base = 222, hgt = 92;
+      for (let i = 0; i < L; i++) {
+        if (depth[i] === 0) { ctx.fillStyle = 'rgba(200,16,46,.08)'; ctx.fillRect(X(i), base - hgt, Math.max(1, sx), hgt); ctx.fillStyle = '#c8102e'; ctx.fillRect(X(i), base + 2, Math.max(1, sx), 8); }
+        else { ctx.fillStyle = '#17803a'; const y = (depth[i] / maxD) * hgt; ctx.fillRect(X(i), base - y, Math.max(1, sx), y); }
+      }
+      ctx.strokeStyle = '#9fb2c8'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x0, base + .5); ctx.lineTo(w - 14, base + .5); ctx.moveTo(x0, base - hgt + .5); ctx.lineTo(w - 14, base - hgt + .5); ctx.stroke();
+      ctx.fillStyle = '#44546f';
+      ctx.fillText('depth of coverage', x0, base - hgt - 6);
+      ctx.textAlign = 'right'; ctx.fillText(maxD + ' reads deep', w - 14, base - hgt - 6); ctx.textAlign = 'left';
+      // the genome, cut open and laid flat: base numbers along the bottom
+      for (const t of [0, 500, 1000, 1500, 2000]) { ctx.textAlign = t === 0 ? 'left' : t === 2000 ? 'right' : 'center'; ctx.fillText(t.toLocaleString('en-GB'), X(t), base + 26); }
+      ctx.textAlign = 'center'; ctx.fillText('position in the circular genome, opened out', w / 2, base + 44); ctx.textAlign = 'left';
       const missed = depth.filter((d) => d === 0).length, mean = reads.length * R / L;
+      if (missed) { ctx.fillStyle = '#c8102e'; ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = narrow ? 'center' : 'right'; ctx.fillText('red: not read yet', narrow ? w / 2 : w - 14, base + (narrow ? 62 : 44)); ctx.textAlign = 'left'; }
       stats.textContent = `${reads.length} reads   mean depth ${mean.toFixed(1)}×   bases not covered: ${missed} of ${L} (${(100 * missed / L).toFixed(1)}%)   e^(−depth) predicts ${(100 * Math.exp(-mean)).toFixed(1)}%`;
     }
     return { el, draw };
@@ -100,8 +123,8 @@
     function draw() {
       ax = LP.chart(svg, { width: 680, height: 330, x: { min: 2000.5, max: 2022.5, label: 'year', ticks: [2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022], fmt: String },
         y: log ? { min: 100, max: 1e9, log: true, label: 'US dollars per genome (log scale)' } : { min: 0, max: 1e8, label: 'US dollars per genome', fmt: (v) => v ? '$' + (v / 1e6) + 'm' : '0' },
-        series: [{ points: moore, colour: '#9fb2c8', dash: '6 5', width: 2, label: "Moore's law" }, { points: NHGRI, colour: '#c8102e', dots: true, label: 'Cost per genome' }], legend: true,
-        vlines: [{ x: 2008, label: 'short-read machines arrive', colour: '#6b46c1', bottom: true }] });
+        series: [{ points: moore, colour: '#9fb2c8', dash: '6 5', width: 2, label: "Moore's law" }, { points: NHGRI, colour: '#c8102e', dots: true, label: 'Cost per genome' }], legend: 'right',
+        vlines: [{ x: 2008, label: 'short-read machines arrive', colour: '#6b46c1' }] });
     }
     svg.addEventListener('mousemove', (e) => {
       if (!ax) return;

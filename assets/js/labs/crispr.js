@@ -32,58 +32,92 @@
     const next = h('button', { class: 'btn', type: 'button' }, 'Next step');
     const back = h('button', { class: 'btn ghost', type: 'button' }, 'Back');
     const mismatch = h('input', { type: 'checkbox' });
-    el.append(h('div', { class: 'stage' }, svg), h('div', { class: 'controls' }, back, next, h('label', { class: 'small' }, mismatch, ' put three mismatches in the guide')), bar, say);
+    svg.style.cssText = 'display:block;min-width:560px;width:100%';   // readable on a phone: scrolls sideways
+    el.append(h('div', { class: 'stage' }, h('div', { style: 'overflow-x:auto' }, svg)), h('div', { class: 'controls' }, back, next, h('label', { class: 'small' }, mismatch, ' put three mismatches in the guide')), bar, say);
     let step = 0;
     const add = (p, t, a, txt) => { const e = S(t, a); if (txt != null) e.textContent = txt; p.append(e); return e; };
     const X = (i) => 22 + i * 14;
     function guideSeq() { const g = [...GUIDE]; if (mismatch.checked) { g[3] = 'A'; g[14] = 'C'; g[18] = 'G'; } return g.join(''); }
+    /* Only the target opens: the guide pairs with the lower strand there and the upper strand bulges away from it,
+       making an R-loop. Outside the target the DNA stays an ordinary double helix. */
     function draw() {
       svg.innerHTML = '';
-      const cut = step >= 3, open = step >= 2, g = guideSeq();
-      const bad = mismatch.checked;
-      const pamStart = LEFT.length + TARGET.length;
-      // the two DNA strands
-      const ty = open ? 96 : 120, by = open ? 184 : 150;
-      for (let i = 0; i < TOP.length; i++) {
-        const inPam = i >= pamStart && i < pamStart + 3, inT = i >= LEFT.length && i < pamStart;
-        const gap = cut && i >= pamStart - 3 ? 12 : 0;
-        if (inPam) { add(svg, 'rect', { x: X(i) - 7 + gap, y: ty - 12, width: 14, height: 16, fill: '#ffe18a' }); add(svg, 'rect', { x: X(i) - 7 + gap, y: by - 12, width: 14, height: 16, fill: '#fff6d8' }); }
-        add(svg, 'text', { x: X(i) + gap, y: ty, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: COL[TOP[i]] }, TOP[i]);
-        add(svg, 'text', { x: X(i) + gap, y: by, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: COL[BOT[i]] }, BOT[i]);
-        if (!open || !inT) add(svg, 'line', { x1: X(i) + gap, x2: X(i) + gap, y1: ty + 5, y2: by - 12, stroke: '#c7d3e0', 'stroke-width': 2 });
+      const g = guideSeq(), bad = mismatch.checked;
+      const a = LEFT.length, pamStart = a + TARGET.length, n = TOP.length;
+      const open = step >= 2, cut = step >= 3 && !bad;
+      const f = (i) => (!open ? 0 : i >= a && i < pamStart ? 1 : i === a - 1 ? 0.45 : 0);
+      const ty = (i) => 122 - 50 * f(i), by = (i) => 152 + 26 * f(i);
+      const gap = () => 0, cutAt = pamStart - 3;
+      const cx = X(pamStart - 9);
+      // Cas9, drawn first so the DNA reads through it
+      const cas = (cy, ry) => {
+        add(svg, 'path', { d: `M${cx - 150} ${cy} C${cx - 150} ${cy - ry} ${cx - 40} ${cy - ry - 8} ${cx + 10} ${cy - ry + 6} C${cx + 60} ${cy - ry - 10} ${cx + 150} ${cy - ry + 4} ${cx + 150} ${cy} C${cx + 150} ${cy + ry} ${cx + 40} ${cy + ry + 6} ${cx} ${cy + ry} C${cx - 60} ${cy + ry + 8} ${cx - 150} ${cy + ry} ${cx - 150} ${cy} Z`,
+          fill: '#dcf2ff', stroke: '#65c9ff', 'stroke-width': 2, opacity: 0.55 });
+      };
+      if (step === 0) cas(46, 34);
+      if (step >= 1) cas(138, 84);
+      // the DNA
+      for (let i = 0; i < n; i++) {
+        const x = X(i) + gap(i), inPam = i >= pamStart && i < pamStart + 3;
+        if (inPam) { add(svg, 'rect', { x: x - 7, y: ty(i) - 12, width: 14, height: 16, fill: '#ffe18a' }); add(svg, 'rect', { x: x - 7, y: by(i) - 12, width: 14, height: 16, fill: '#fff6d8' }); }
+        add(svg, 'text', { x, y: ty(i), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: COL[TOP[i]] }, TOP[i]);
+        add(svg, 'text', { x, y: by(i), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: COL[BOT[i]] }, BOT[i]);
+        if (f(i) === 0) add(svg, 'line', { x1: x, x2: x, y1: ty(i) + 4, y2: by(i) - 12, stroke: '#c7d3e0', 'stroke-width': 2 });
       }
-      add(svg, 'text', { x: 2, y: ty, 'font-size': 11, fill: '#44546f' }, '5′'); add(svg, 'text', { x: 2, y: by, 'font-size': 11, fill: '#44546f' }, '3′');
-      add(svg, 'text', { x: X(pamStart + 1), y: open ? 74 : 98, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#8a5a00' }, 'PAM');
-      // Cas9
-      if (step >= 1) {
-        add(svg, 'ellipse', { cx: X(pamStart - 8), cy: 140, rx: 135, ry: 76, fill: '#dcf2ff', stroke: '#65c9ff', 'stroke-width': 2, opacity: 0.45 });
-        add(svg, 'text', { x: X(pamStart - 8), y: 234, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#0b5fa5' }, 'Cas9');
-      }
-      // the guide RNA, pairing with the bottom strand inside the bubble
-      if (step >= 2) {
-        let bonds = 0;
-        for (let i = 0; i < 20; i++) {
-          const k = LEFT.length + i, ok = g[i] === TOP[k].replace('T', 'U');
-          if (ok) bonds++;
-          add(svg, 'text', { x: X(k), y: 140, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: ok ? COL[g[i]] : '#b3261e' }, g[i]);
-          add(svg, 'line', { x1: X(k), x2: X(k), y1: 146, y2: 174, stroke: ok ? '#9aa8bb' : '#b3261e', 'stroke-width': ok ? 1.5 : 2.5, 'stroke-dasharray': ok ? '' : '2 2' });
+      // backbones, so each strand reads as one chain
+      const chain = (yf, col, from, to, dna = true) => {   // only the DNA is cut: the guide RNA stays whole
+        let d = 'M' + (X(from) - 7) + ' ' + yf(from);
+        for (let i = from; i < to; i++) {
+          if (dna && cut && i === cutAt && i > from) { d += ' L' + (X(i) - 10) + ' ' + yf(i - 1) + ' M' + (X(i) - 4) + ' ' + yf(i); }
+          d += ' L' + X(i) + ' ' + yf(i);
         }
-        add(svg, 'text', { x: 2, y: 140, 'font-size': 11, fill: '#6b46c1' }, 'guide');
-        add(svg, 'text', { x: X(LEFT.length + 10), y: 214, 'text-anchor': 'middle', 'font-size': 10, fill: '#6b46c1' }, 'the guide pairs with the lower strand and pushes the upper one aside');
-        add(svg, 'text', { x: X(pamStart - 8), y: 252, 'text-anchor': 'middle', 'font-size': 12, fill: bad ? '#b3261e' : '#0f5a28' }, `${bonds} of 20 bases pair${bad ? ': Cas9 lets go, and no cut is made here' : ''}`);
+        d += ' L' + (X(to - 1) + 7) + ' ' + yf(to - 1);
+        add(svg, 'path', { d, fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.6 });
+      };
+      chain((i) => ty(i) - 15, '#c8102e', 0, n);
+      chain((i) => by(i) + 5, '#0b5fa5', 0, n);
+      add(svg, 'text', { x: 4, y: ty(0), 'font-size': 11, 'font-weight': 700, fill: '#c8102e' }, '5′');
+      add(svg, 'text', { x: 4, y: by(0), 'font-size': 11, 'font-weight': 700, fill: '#0b5fa5' }, '3′');
+      add(svg, 'text', { x: X(n - 1) + 12, y: ty(n - 1), 'font-size': 11, 'font-weight': 700, fill: '#c8102e' }, '3′');
+      add(svg, 'text', { x: X(n - 1) + 12, y: by(n - 1), 'font-size': 11, 'font-weight': 700, fill: '#0b5fa5' }, '5′');
+      add(svg, 'text', { x: X(pamStart + 1), y: 100, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#8a5a00' }, 'PAM');
+      // the guide RNA: carried by Cas9, then paired with the lower strand
+      const gy = step === 0 ? 50 : step === 1 ? 84 : null;
+      for (let i = 0; i < 20; i++) {
+        const k = a + i, ok = g[i] === TOP[k].replace('T', 'U');
+        if (gy !== null) { add(svg, 'text', { x: X(k), y: gy, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: '#6b46c1', opacity: 0.85 }, g[i]); continue; }
+        const y = by(k) - 30;
+        add(svg, 'text', { x: X(k) + gap(k), y, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, class: 'mono', fill: ok ? COL[g[i]] : '#b3261e' }, g[i]);
+        add(svg, 'line', { x1: X(k) + gap(k), x2: X(k) + gap(k), y1: y + 5, y2: by(k) - 12, stroke: ok ? '#9aa8bb' : '#b3261e', 'stroke-width': ok ? 1.5 : 2.5, 'stroke-dasharray': ok ? '' : '2 2' });
       }
-      // the cut
-      if (cut && !bad) {
-        add(svg, 'line', { x1: X(pamStart - 3) - 7, x2: X(pamStart - 3) - 7, y1: 76, y2: 204, stroke: '#c8102e', 'stroke-width': 3, 'stroke-dasharray': '7 5' });
-        add(svg, 'text', { x: X(pamStart - 3) - 7, y: 70, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#c8102e' }, 'cut');
+      const gyL = gy !== null ? gy : by(a) - 30;
+      // once paired, the guide's ends are labelled just above it, clear of the DNA letters beside it
+      const lift = gy === null ? 14 : 0;
+      add(svg, 'text', { x: X(a) - (lift ? 4 : 12), y: gyL - lift, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: '#6b46c1' }, '5′');
+      add(svg, 'text', { x: X(a + 19) + (lift ? 4 : 12), y: gyL - lift, 'font-size': 11, 'font-weight': 700, fill: '#6b46c1' }, '3′');
+      if (step <= 1) add(svg, 'text', { x: X(a) - 26, y: gyL, 'text-anchor': 'end', 'font-size': 11, fill: '#6b46c1' }, 'guide RNA');
+      if (gy === null) chain((i) => by(i) - 25, '#6b46c1', a, a + 20, false);
+      // what each picture is showing
+      if (step === 0) add(svg, 'text', { x: cx + 160, y: 50, 'font-size': 13, 'font-weight': 700, fill: '#0b5fa5' }, 'Cas9');
+      if (step >= 1) add(svg, 'text', { x: cx, y: 240, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#0b5fa5' }, 'Cas9');
+      if (step >= 2) {
+        let bonds = 0; for (let i = 0; i < 20; i++) if (g[i] === TOP[a + i].replace('T', 'U')) bonds++;
+        if (step === 2) add(svg, 'text', { x: X(a + 10), y: 38, 'text-anchor': 'middle', 'font-size': 11, fill: '#44546f' }, 'the upper strand is pushed aside');
+        add(svg, 'text', { x: X(a) + 2, y: 126, 'font-size': 11, 'font-weight': 700, fill: '#6b46c1' }, 'guide RNA, paired with the lower strand');
+        add(svg, 'text', { x: cx, y: 258, 'text-anchor': 'middle', 'font-size': 12, fill: bad ? '#b3261e' : '#0f5a28' }, `${bonds} of 20 bases pair${bad ? ': Cas9 lets go, and no cut is made here' : ''}`);
       }
-      // repair
+      if (cut) {
+        const xc = X(cutAt) - 7;
+        add(svg, 'line', { x1: xc, x2: xc, y1: 44, y2: 50, stroke: '#c8102e', 'stroke-width': 3 });
+        for (const yy of [ty(cutAt) - 15, by(cutAt) + 5]) add(svg, 'path', { d: `M${xc - 6} ${yy - 6} L${xc + 6} ${yy + 6} M${xc + 6} ${yy - 6} L${xc - 6} ${yy + 6}`, stroke: '#c8102e', 'stroke-width': 3 });
+        add(svg, 'text', { x: xc, y: 38, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#c8102e' }, 'both strands cut, 3 bases from the PAM');
+      }
       if (step >= 4) {
         const nhej = step === 4;
         const before = TOP.slice(0, pamStart - 3), after = TOP.slice(pamStart - 3);
         const repaired = nhej ? before.slice(0, -2) + after : before + 'GAT' + after;
-        add(svg, 'text', { x: 22, y: 284, 'font-size': 12, class: 'mono', fill: '#13223b' }, repaired);
-        add(svg, 'text', { x: 22, y: 268, 'font-size': 11, 'font-weight': 700, fill: nhej ? '#c8102e' : '#17803a' }, nhej ? 'after NHEJ: 2 bases lost, the reading frame is shifted' : 'after HDR with a template: 3 bases written in exactly where we wanted them');
+        add(svg, 'text', { x: 22, y: 278, 'font-size': 11, 'font-weight': 700, fill: nhej ? '#c8102e' : '#17803a' }, nhej ? 'after NHEJ: 2 bases lost, the reading frame is shifted' : 'after HDR with a template: 3 bases written in exactly where we wanted them');
+        add(svg, 'text', { x: 22, y: 294, 'font-size': 12, class: 'mono', fill: '#13223b' }, repaired);
       }
     }
     function show() {

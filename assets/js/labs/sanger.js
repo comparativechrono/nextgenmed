@@ -83,9 +83,10 @@
         for (let x = 0; x <= W - 30; x += 2) {
           let y = 0;
           for (let k = 0; k < n; k++) {
-            const c = 15 + dx * (k + 0.5), hgt = heights[k] * 95;
-            let amp = seq[k] === b ? hgt : 0;
-            if (carrier && k === het) amp = (b === 'A' || b === 'T') ? hgt * 0.55 : 0;
+            let c = 15 + dx * (k + 0.5), amp = seq[k] === b ? heights[k] * 95 : 0;
+            // a carrier's two bases give two smaller peaks in the same place; as in a real trace, they are not quite
+            // the same height, and not quite on top of each other, so both colours show
+            if (carrier && k === het) { amp = b === 'A' ? 95 * 0.56 : b === 'T' ? 95 * 0.46 : 0; c += b === 'A' ? -dx * 0.07 : dx * 0.07; }
             if (amp) y += amp * Math.exp(-((x + 15 - c) ** 2) / (2 * (dx / 5.2) ** 2));
           }
           d += (x ? 'L' : 'M') + (x + 15) + ' ' + (base - y).toFixed(1);
@@ -104,7 +105,7 @@
     }
     function clicked(carrier, k) {
       if (!carrier) { msg.className = 'msg'; msg.textContent = 'Sample 1 has a single, clean peak at every position. Look at sample 2.'; return; }
-      if (k === het) { msg.className = 'msg ok'; msg.innerHTML = 'Yes: position ' + (k + 1) + ' has two peaks of half the height, green (A) and red (T). The software calls it <b>W</b>, the code for "A or T". This person has one allele with A and one with T: in this gene (beta-globin), that T is the sickle cell variant. They are a carrier. Module 5 shows what that one letter does to the protein.'; api.emit('sanger:het', 1); }
+      if (k === het) { msg.className = 'msg ok'; msg.innerHTML = 'Yes: position ' + (k + 1) + ' has two peaks in the same place, each about half the usual height: green (A) and red (T). The software calls it <b>W</b>, the code for "A or T". This person has one allele with A and one with T: in this gene (beta-globin), that T is the sickle cell variant. They are a carrier. Module 5 shows what that one letter does to the protein.'; api.emit('sanger:het', 1); }
       else { msg.className = 'msg no'; msg.textContent = 'Position ' + (k + 1) + ' has one clean peak (' + seq[k] + '), the same as sample 1. Look for a position with two smaller peaks on top of each other.'; }
     }
     function draw() { trace(svgA, false); trace(svgB, true); }

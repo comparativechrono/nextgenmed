@@ -1,12 +1,15 @@
-/* Lab "outbreak": sequencing an outbreak. An invented virus spreads through three places; each time it is passed
-   on, a few letters change. Sequencing the samples and building a tree shows who caught it from whom. The real
-   programs are used: Kalign to align the genomes and FastTree to build the tree, running in the browser. */
+/* Lab "outbreak": sequencing an outbreak. An invented virus is brought into a town twice and spreads through three
+   places; each time it is passed on, a few letters change. Sequencing the samples and building a tree shows which
+   genomes are most alike, which points to how it spread; because this is a model, the true chain can then be shown
+   to check the tree against. The real programs are used: Kalign to align the genomes and FastTree to build the tree,
+   running in the browser. */
 (function () {
   'use strict';
   const LP = window.LP, h = LP.h;
   const B = 'ACGT', L = 900;
   function rng(seed) { let x = seed >>> 0; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
-  /* who caught it from whom: [case, source, place, day] */
+  /* the true chain in the model: [case, source, place, day]. Two introductions (Cases 1 and 5); the café has none
+     of its own: Case 9 brings the school's virus there, and Case 11 the ward's. */
   const CHAIN = [
     ['Case 1', null, 'Hillcrest School', 1], ['Case 2', 'Case 1', 'Hillcrest School', 4], ['Case 3', 'Case 1', 'Hillcrest School', 5],
     ['Case 4', 'Case 2', 'Hillcrest School', 8], ['Case 5', null, 'Beech Ward', 3], ['Case 6', 'Case 5', 'Beech Ward', 7],
@@ -21,7 +24,7 @@
     const seedB = h('button', { class: 'btn ghost small', type: 'button' }, 'A different outbreak');
     const seqB = h('button', { class: 'btn', type: 'button' }, 'Sequence the eleven samples');
     const treeB = h('button', { class: 'btn', type: 'button', disabled: true }, 'Align and build a tree');
-    const revealB = h('button', { class: 'btn ghost', type: 'button', disabled: true }, 'Show who infected whom');
+    const revealB = h('button', { class: 'btn ghost', type: 'button', disabled: true }, 'Show what really happened');
     const list = h('div', { class: 'case-list' });
     const log = h('pre', { class: 'py-out', hidden: true });
     const treeSvg = LP.svg('svg', { class: 'plot', role: 'img', 'aria-label': 'Tree of the eleven virus genomes' });
@@ -69,7 +72,7 @@
         treeBox.hidden = false;
         const place = {}; for (const [n, , p] of CHAIN) place[n.replace(/\s+/g, '_')] = p;
         LP.drawTree(treeSvg, LP.parseNewick(nwk), { label: (n) => n.replace(/_/g, ' '), colour: (n) => COL[place[n]] || '#13223b', scale: { len: 0.005, text: '0.005 changes per letter' } });
-        say.textContent = 'The tree groups the cases into three clusters, and the colours show that each cluster is one place. The virus came into the town three times; most people caught it from someone in the same place. Two cases do not sit with their own colour: look at Cases 9 and 11.';
+        say.textContent = 'The tree has two groups, far apart: the virus came into the town twice, once at the school (blue) and once at the ward (red). The café (brown) has no group of its own. Cases 9 and 10 sit among the school\u2019s genomes, and Case 11 among the ward\u2019s. What might explain that?';
         revealB.disabled = false;
         api.emit('outbreak:tree', 1);
       } catch (e) { log.textContent = 'The programs could not be run: ' + e.message; treeB.disabled = false; }
@@ -77,7 +80,7 @@
     revealB.addEventListener('click', () => {
       list.innerHTML = '';
       for (const [name, from, place, day] of CHAIN) list.append(h('div', { class: 'case', style: `--c:${COL[place]}` }, h('b', null, name), h('span', null, place), h('em', null, 'day ' + day), h('i', null, from ? 'caught it from ' + from : 'brought it into the town')));
-      say.textContent = 'Cases 9 and 11 were at the café, but their genomes sit with the school and the ward: they caught it from Case 3 and Case 7, and took it to the café. Public health teams used exactly this reasoning during the COVID-19 pandemic, when more than two million genomes of the virus were sequenced in the UK.';
+      say.textContent = 'Because this is a model, we know what really happened, so we can check the tree. Case 9 caught the virus from Case 3 at the school and took it to the café, where Case 10 caught it from Case 9. Case 11 caught it from Case 7 on the ward. The tree pointed the right way, but it could not prove any of these links on its own: genomes this alike also fit other chains, such as one through a person who was never tested. Public health teams put genomes together with who met whom, and when. They worked this way during the COVID-19 pandemic, when more than two million genomes of the virus were sequenced in the UK.';
       api.emit('outbreak:reveal', 1);
     });
     seedB.addEventListener('click', () => { seed = Math.floor(Math.random() * 1e9); build(); say.textContent = 'A new outbreak, with different random mutations. Sequence the samples again.'; });
