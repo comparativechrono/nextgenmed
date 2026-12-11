@@ -97,7 +97,7 @@ code { background: var(--panel); border-radius: 4px; padding: .08em .3em; }
 .site-nav a:hover { background: var(--panel); }
 .site-nav a[aria-current="page"] { background: var(--ink); color: #fff; }
 .nav-toggle { display: none; margin-left: auto; }
-@media (max-width: 860px) {
+@media (max-width: 940px) {   /* below this the six menu links no longer fit on one line */
   .wordmark .sub { display: none; }
   .nav-toggle { display: inline-flex; }
   .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem 1rem 1rem; flex-direction: column; }

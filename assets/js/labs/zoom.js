@@ -219,13 +219,16 @@
   }
 
   /* 4. The double helix from the side. The two backbones sit 140 degrees apart around the axis, not opposite,
-        so the twist leaves a wide major groove and a narrow minor groove. To scale: 2 nm across, 3.4 nm a turn. */
+        so the twist leaves a wide major groove and a narrow minor groove. To scale: 2 nm across, 3.4 nm a turn.
+        Right-handed, like B-DNA: the axis runs across the page, the angle grows to the right, a strand is nearest
+        you where cos = 1, and y = cy + R sin(a), so a strand in front falls as it goes right (from upper left to
+        lower right), which is how a right-handed helix looks lying on its side. */
   function helix(svg) {
     add(svg, 'rect', { x: 0, y: 0, width: 400, height: 300, fill: '#eef4fa' });
     const seq = 'ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCC', comp = { A: 'T', T: 'A', C: 'G', G: 'C' };
     const X0 = 46, X1 = 384, cy = 134, R = 56, P = 190, k = 2 * Math.PI / P, PHI = 2.44;
     const a1 = (x) => k * (x - X0), a2 = (x) => k * (x - X0) + PHI;
-    const yOf = (a) => cy - R * Math.sin(a), front = (a) => Math.cos(a) >= 0;
+    const yOf = (a) => cy + R * Math.sin(a), front = (a) => Math.cos(a) >= 0;
     const seg = (af, wantFront) => {
       let d = '', on = false;
       for (let x = X0; x <= X1 + 0.01; x += 1) {

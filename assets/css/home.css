@@ -11,7 +11,7 @@
 .hero .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.6rem 0 1rem; }
 .hero .reassure { color: var(--ink-2); font-size: .98rem; }
 
-.helix-wrap { position: relative; height: min(78vh, 680px); }
+.helix-wrap { position: relative; height: min(78vh, 680px); isolation: isolate; }   /* keeps the riders under the open menu */
 .helix-wrap::before { content: ''; position: absolute; inset: 6% 2%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, var(--disc-soft) 0 58%, rgba(220, 242, 255, 0) 70%); }
 .helix { position: absolute; inset: 0; }
 .helix canvas { position: absolute; inset: 0; }
@@ -79,6 +79,11 @@
 .why .figure { font-family: var(--display); font-variation-settings: 'CASL' .6; }
 @media (max-width: 900px) { .why { grid-template-columns: 1fr; } }
 
+.game-band .in { display: flex; gap: 1rem 2.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.game-band .in > div { max-width: 760px; }
+.game-band .in > div p { color: var(--ink-2); font-size: 1.05rem; }
+.game-go { margin: 0; }
+section.block.game-band { padding: clamp(2rem, 4.5vw, 3.25rem) 0; }
 .teachers-band { background: var(--panel); }
 .teachers-band .in { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: center; }
 .spec-sample { background: #fff; border-radius: var(--r-m); padding: 1rem 1.1rem; border: 1px solid var(--line); font-size: .95rem; }

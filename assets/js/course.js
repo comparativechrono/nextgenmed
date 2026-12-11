@@ -33,7 +33,7 @@
   function shuffle(arr, key) { const r = seeded(key); const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   const ICON = {
-    home: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#65c9ff"/><path d="M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27" fill="none" stroke="#c8102e" stroke-width="2.8" stroke-linecap="round"/><path d="M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27" fill="none" stroke="#0b5fa5" stroke-width="2.8" stroke-linecap="round"/></svg>',
+    home: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#65c9ff"/><path d="M10.5 5C21.5 9.5 21.5 12 16 16S10.5 22.5 21.5 27" fill="none" stroke="#c8102e" stroke-width="2.8" stroke-linecap="round"/><path d="M21.5 5C10.5 9.5 10.5 12 16 16S21.5 22.5 10.5 27" fill="none" stroke="#0b5fa5" stroke-width="2.8" stroke-linecap="round"/><path d="M19.44 10.69C20.13 12.38 18.75 14 16 16S11.88 19.63 12.56 21.31" fill="none" stroke="#c8102e" stroke-width="2.8" stroke-linecap="round"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
     help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.6-2.8 4M12 17.5h.01"/></svg>',
     map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>'

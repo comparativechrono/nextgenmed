@@ -25,7 +25,10 @@
   }
 
   /* The double helix. The two strands are red and blue, like the helix of the 2020 Launchpad syllabus. The bases
-     are the start of the human beta-globin gene (HBB), the gene behind sickle cell disease (module 5). */
+     are the start of the human beta-globin gene (HBB), the gene behind sickle cell disease (module 5).
+     It is right-handed, like B-DNA. The angle a grows down the page and a strand is nearest you where cos(a) = 1, so
+     with x = cx - R sin(a) a strand in front moves left as it goes down: the strands in front rise from lower left
+     to upper right. (With + instead of -, the helix would be left-handed.) */
   const HBB = 'ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGG';
   const PAIR = { A: 'T', T: 'A', C: 'G', G: 'C' };
   const BASE_COLOUR = { A: '#17803a', C: '#1f5fd1', G: '#e08a00', T: '#c8102e' };
@@ -70,14 +73,14 @@
         for (let s = 0; s < 2; s++) {
           const a0 = angleAt(g, y) + s * Math.PI, a1 = angleAt(g, y + step) + s * Math.PI;
           const z = Math.cos((a0 + a1) / 2);
-          prims.push({ z, kind: 'seg', s, x0: g.cx + g.R * Math.sin(a0), y0: y, x1: g.cx + g.R * Math.sin(a1), y1: y + step });
+          prims.push({ z, kind: 'seg', s, x0: g.cx - g.R * Math.sin(a0), y0: y, x1: g.cx - g.R * Math.sin(a1), y1: y + step });
         }
       }
       const rungGap = 15, n = Math.floor((g.bottom - g.top) / rungGap);
       for (let k = 0; k <= n; k++) {
         const y = g.top + k * rungGap, a = angleAt(g, y);
         const b = HBB[k % HBB.length];
-        prims.push({ z: Math.cos(a) * 0.2 + Math.cos(a + Math.PI) * 0.2 - 0.05, kind: 'rung', y, xa: g.cx + g.R * Math.sin(a), xb: g.cx + g.R * Math.sin(a + Math.PI), za: Math.cos(a), ba: b, bb: PAIR[b] });
+        prims.push({ z: Math.cos(a) * 0.2 + Math.cos(a + Math.PI) * 0.2 - 0.05, kind: 'rung', y, xa: g.cx - g.R * Math.sin(a), xb: g.cx - g.R * Math.sin(a + Math.PI), za: Math.cos(a), ba: b, bb: PAIR[b] });
       }
       prims.sort((p, q) => p.z - q.z);
       ctx.lineCap = 'round';
@@ -101,7 +104,7 @@
         const y = g.top + b.frac * (g.bottom - g.top);
         const a = angleAt(g, y) + b.strand * Math.PI;
         const z = Math.cos(a), depth = (z + 1) / 2;
-        const x = g.cx + (g.R + size * 0.18) * Math.sin(a);
+        const x = g.cx - (g.R + size * 0.18) * Math.sin(a);
         const sc = 0.62 + 0.42 * depth;
         b.el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px) scale(${sc})`;
         b.el.style.width = b.el.style.height = size + 'px';
