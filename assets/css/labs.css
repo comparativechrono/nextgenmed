@@ -260,3 +260,38 @@ table.xl td, table.xl th { text-align: left; }
 .scope-over .region { fill: rgba(11, 95, 165, .08); stroke: rgba(11, 95, 165, .65); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .scope-over .hint { fill: rgba(255, 212, 59, .14); stroke: #ffd43b; stroke-width: 3.5; stroke-dasharray: 9 5; }
 @media (max-width: 600px) { .scope-view { height: 52vh; min-height: 260px; } .scope-readout { font-size: .7rem; } }
+
+/* organbath: the organ bath */
+.ob-top { display: grid; grid-template-columns: 130px 1fr; gap: .6rem 1.2rem; align-items: start; }
+.ob-bath { width: 130px; height: auto; display: block; }
+.ob-bath .ob-trans { fill: #e2ecf6; stroke: var(--ink-3); }
+.ob-bath .ob-tt { font: 600 7px/1 var(--body); fill: var(--ink-2); text-anchor: middle; text-transform: none; }
+.ob-bath .ob-read { font: 700 10px/1 var(--mono); fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.ob-bath .ob-thread { stroke: var(--ink-2); stroke-width: 1.2; }
+.ob-bath .ob-jacket { fill: #f3f8fc; stroke: #b9cde0; stroke-width: 1.5; }
+.ob-bath .ob-glass { fill: #fff; stroke: #9db6cf; stroke-width: 1.5; }
+.ob-bath .ob-fluid { fill: #d6ecf8; }
+.ob-bath .ob-tube { fill: none; stroke: #8aa3bb; stroke-width: 2; }
+.ob-bath .ob-bubbles circle { fill: #fff; stroke: #8fb3cf; stroke-width: .8; animation: ob-rise 2.4s linear infinite; }
+.ob-bath .ob-bubbles circle:nth-child(2) { animation-delay: .8s; } .ob-bath .ob-bubbles circle:nth-child(3) { animation-delay: 1.6s; }
+@keyframes ob-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-110px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ob-bath .ob-bubbles circle { animation: none; } }
+.ob-bath .ob-tissue { fill: #e9a6a0; stroke: #b25f58; stroke-width: 1.2; transition: height .15s linear; }
+.ob-bath .ob-lbl { font: 600 8px/1 var(--body); fill: var(--ink-2); }
+.ob-field { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin: .1rem 0 .55rem; }
+.ob-concs { display: flex; flex-wrap: wrap; gap: .3rem; }
+.lab .ob-concs .btn { min-height: 34px; padding: .2rem .55rem; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.lab .ob-status:empty { display: none; }
+.ob-chart { display: block; width: 100%; height: 190px; margin: .4rem 0 .6rem; border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; }
+.ob-graph { display: block; width: 100%; max-width: 620px; height: auto; border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; }
+.ob-graph .gl { stroke: #e3ebf3; stroke-width: 1; }
+.ob-graph .g50 { stroke: var(--ink-3); stroke-dasharray: 4 4; }
+.ob-graph .gt { font: 12px/1 var(--body); fill: var(--ink-2); }
+.ob-ec ul { list-style: none; margin: .5rem 0; padding: 0; font-variant-numeric: tabular-nums; }
+.ob-ec li { margin: .2rem 0; }
+.ob-ec li i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: .45rem; vertical-align: middle; }
+.ob-ec .ob-dr { font-weight: 700; }
+.ob-details { margin: .4rem 0; }
+.ob-table { border-collapse: collapse; margin-top: .4rem; font-variant-numeric: tabular-nums; }
+.ob-table th, .ob-table td { border: 1px solid var(--line); padding: .25rem .5rem; text-align: left; }
+@media (max-width: 560px) { .ob-top { grid-template-columns: 1fr; } .ob-bath { width: 86px; margin: 0 auto; } }

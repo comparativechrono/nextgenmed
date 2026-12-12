@@ -25,6 +25,7 @@
   <h3>By the end of this module you will be able to</h3>
   <ul>
     <li>explain how competitive and non-competitive inhibitors work, and how a medicine can block an enzyme;</li>
+    <li>build concentration–response curves on a log scale, and tell a competitive antagonist from one that lowers the maximum;</li>
     <li>find a rate from the gradient of a tangent, and interpret rate graphs with inhibitors;</li>
     <li>identify chiral centres and explain why enantiomers can act differently in the body;</li>
     <li>explain how variants in our genes change how we respond to medicines;</li>
@@ -75,6 +76,54 @@
       <li data-correct data-why="Right. The change in the shape and bonding of the pocket stops imatinib binding, but ATP can still bind, so the kinase keeps working.">Isoleucine cannot hydrogen-bond to imatinib and its bulkier side chain blocks the pocket, so imatinib no longer fits</li>
       <li data-why="The mutation changes the enzyme, not the medicine.">It breaks down the imatinib molecule</li>
       <li data-why="If the kinase stopped working, the cancer would stop growing: resistance means the kinase still works.">It stops the kinase working at all</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="receptors" data-lab="bath" data-time="20">
+  <h2>Blocking a receptor</h2>
+  <p>Many medicines act on <dfn data-def="A protein, usually in a cell's membrane, that a chemical messenger binds to, changing what the cell does.">receptors</dfn> rather than enzymes. A receptor is a protein that a chemical messenger binds to, changing what the cell does. A drug that binds to a receptor and activates it, as the messenger does, is an <dfn data-def="A drug that binds to a receptor and activates it.">agonist</dfn>. A drug that binds without activating it, and so blocks the messenger, is an <dfn data-def="A drug that binds to a receptor without activating it, and so stops the agonist acting.">antagonist</dfn>.</p>
+  <p>Acetylcholine, the transmitter released by parasympathetic nerves, binds to muscarinic receptors on the smooth muscle of the gut and makes it contract. Atropine, first found in deadly nightshade, is an antagonist at the same receptors. Hospitals use it to speed up a heart that is beating too slowly.</p>
+  <p>For about a century, pharmacologists measured drugs like these on a strip of guinea-pig ileum, part of the small intestine, hung in an <dfn data-def="A warm, oxygenated bath of salt solution in which a piece of tissue is kept alive, tied to a transducer that records how hard it contracts.">organ bath</dfn>. The one in the lab is a simulation, from our BMS workbench, so no animal was needed for it: an example of the first of the 3Rs, replacing animals with another method.</p>
+  <h3>Concentration–response curves</h3>
+  <p>Plot each response against the concentration that gave it. The concentrations go up in steps of about three times, from 10⁻⁹ M to 10⁻⁴ M, so they are plotted on a log scale, where each step of ten takes the same space and the curve comes out S-shaped. The <dfn data-def="The concentration of an agonist that gives half of the largest response. A lower EC₅₀ means a more potent drug.">EC₅₀</dfn> is the concentration that gives half of the largest response.</p>
+  <button class="try" type="button" data-open-lab="bath">Open the organ bath</button>
+  <div class="activity">
+    <p class="act-t">Curves for acetylcholine</p>
+    <ol class="steps">
+      <li data-task="m8-bath-ctrl" data-auto="bath:control:acetylcholine>=6">Build a curve for acetylcholine: add 10⁻⁹ M, then raise the concentration one step at a time until the response stops growing, without washing in between. Then wash the bath.</li>
+      <li data-task="m8-bath-atr" data-auto="bath:atropine:acetylcholine>=6">Put atropine 10⁻⁸ M in the washing solution and build the curve again. You will need higher concentrations of acetylcholine this time.</li>
+      <li data-task="m8-bath-pap" data-auto="bath:papaverine:acetylcholine>=5">Swap the atropine for papaverine 10⁻⁵ M, a drug that relaxes smooth muscle from inside the cells, and build the curve once more.</li>
+      <li data-task="m8-bath-hist" data-auto="bath:atropine:histamine>=3|bath:control:histamine>=3" data-optional>Optional: try histamine, which acts on a different receptor, with atropine in the bath.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m8-bath-shift">
+    <p class="q-text">With atropine in the bath, what happened to the curve for acetylcholine?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Atropine competes with acetylcholine for the same binding site, so a high enough concentration of acetylcholine outcompetes it and still gives the full response. The curve shifts to the right, in parallel.">It moved to the right, but still reached the same maximum</li>
+      <li data-why="That is what papaverine did. Look again at the atropine curve's highest point.">It reached a lower maximum</li>
+      <li data-why="Atropine made acetylcholine less potent, not more: you needed more of it for the same response.">It moved to the left</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-bath-dr" data-type="num" data-answer="11" data-tol="3">
+    <p class="q-text">The lab works out the EC₅₀ of each curve. Divide the EC₅₀ with atropine by the EC₅₀ without it. What is this dose ratio?</p>
+    <p class="q-hint">The lab shows both EC₅₀s, and the dose ratio, under the curves.</p>
+    <div class="q-model">About 11: with atropine 10⁻⁸ M you need about eleven times as much acetylcholine for the same response. For a competitive antagonist, the dose ratio is 1 + [antagonist] ÷ K<sub>B</sub>, where K<sub>B</sub> is the concentration of antagonist that occupies half the receptors. For atropine, K<sub>B</sub> is about 10⁻⁹ M, so the dose ratio is 1 + 10⁻⁸ ÷ 10⁻⁹ = 11.</div>
+  </div>
+  <div class="q" data-q="m8-bath-pap">
+    <p class="q-text">Papaverine lowered the maximum, and more acetylcholine could not bring it back. Which kind of enzyme inhibitor behaves like that?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. A non-competitive inhibitor doesn't compete with the substrate, so adding more substrate doesn't help. Papaverine doesn't compete with acetylcholine either: it acts inside the muscle cells, after the receptors.">A non-competitive inhibitor</li>
+      <li data-why="A competitive inhibitor can be outcompeted by more substrate, as atropine was by more acetylcholine.">A competitive inhibitor</li>
+      <li data-why="Papaverine still lets the tissue respond, just less. It doesn't stop the reaction altogether.">An inhibitor that stops the reaction completely</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-bath-log">
+    <p class="q-text">On the graph, 10⁻⁶ M is two steps to the right of 10⁻⁸ M. How many times more concentrated is it?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Each step of the log scale is a factor of ten, so two steps is 10 × 10 = 100.">100 times</li>
+      <li data-why="That would be the difference on an ordinary scale. On a log scale each step multiplies by ten.">2 times</li>
+      <li data-why="That is one step, a factor of ten. Two steps multiply by ten twice.">10 times</li>
     </ul>
   </div>
 </section>
@@ -295,6 +344,7 @@
         "text": "Threonine 315 (red, T315) at the back of the pocket. Its OH group forms a hydrogen bond with imatinib. In resistant leukaemia it is often replaced by isoleucine, which has no OH group and is bulkier, so imatinib no longer fits." }
     ] }
   </script></div>
+  <div class="lab" data-lab="bath" data-kind="organbath" data-title="Organ bath"></div>
   <div class="lab" data-lab="kinetics" data-title="Rates"></div>
   <div class="lab" data-lab="chiral" data-title="Mirror images"></div>
   <div class="lab" data-lab="pgx" data-title="Codeine"></div>
@@ -328,6 +378,7 @@
 <script src="../assets/js/course.js"></script>
 <script src="../assets/js/labs/common.js"></script>
 <script src="../assets/js/labs/mol3d.js"></script>
+<script src="../assets/js/labs/organbath.js"></script>
 <script src="../assets/js/labs/kinetics.js"></script>
 <script src="../assets/js/labs/chiral.js"></script>
 <script src="../assets/js/labs/pgx.js"></script>

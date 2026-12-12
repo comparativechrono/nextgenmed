@@ -48,6 +48,13 @@ Protein Data Bank entries are released without restriction on use (CC0). The seq
 (NCBI, Ensembl, UniProt) place no restriction on the use of the sequences themselves. Each is cited
 on the page that uses it, and in the credits on the about page.
 
+## The organ bath
+
+The organ bath lab in module 8 (`assets/js/labs/organbath.js`) uses the model of the organ bath in the
+[BMS workbench](https://github.com/comparativechrono/BMS-workbench), which was written by the same author as this site;
+its `build/organbath/README.md` sets out the model and where its values come from. It is a teaching simulation,
+not data from real tissue.
+
 ## Slides in `assets/slides/`
 
 The microscope in modules 1, 7, 8, 10, 11 and 12 shows slides copied from the

@@ -278,6 +278,7 @@
       chapters: [
         ['mission', 'A cancer caused by a fused gene', ['bio']],
         ['enzymes', 'Stopping an enzyme', ['bio', 'chem']],
+        ['receptors', 'Blocking a receptor', ['bio', 'maths']],
         ['rates', 'Rates and gradients', ['maths', 'chem']],
         ['shape', 'Shape and handedness', ['chem']],
         ['pgx', 'Your genes and your medicines', ['bio']],
@@ -286,7 +287,7 @@
         ['career', 'Career file: the drug discovery scientist', ['chem']]
       ],
       spec: [
-        ['aqa-bio', '3.1.4.2', 'Enzymes and their inhibitors'], ['aqa-bio', '3.8.2.3', 'Gene expression and cancer'], ['aqa-bio', '3.8.4.2', 'Screening for drug responses; personalised medicine'], ['aqa-bio', '3.2.1.3', 'Methods of studying cells: magnification and resolution'],
+        ['aqa-bio', '3.1.4.2', 'Enzymes and their inhibitors'], ['aqa-bio', '3.8.2.3', 'Gene expression and cancer'], ['aqa-bio', '3.8.4.2', 'Screening for drug responses; personalised medicine'], ['aqa-bio', '3.2.1.3', 'Methods of studying cells: magnification and resolution'], ['aqa-bio', '3.6.2.2', 'Synaptic transmission: predicting the effects of drugs'],
         ['ocr-bio', '2.1.4(c), (f)', 'Mechanism of enzyme action; inhibitors'], ['ocr-bio', '2.1.1(f)', 'Magnification and resolution'], ['ocr-bio', '5.1.2(b)', 'The structure and histology of the liver'],
         ['aqa-chem', '3.3.13.3', 'Enzymes, inhibitor drugs and computer-aided drug design'], ['aqa-chem', '3.3.7', 'Optical isomerism'], ['aqa-chem', '3.1.5', 'Kinetics'],
         ['ocr-chem', '6.2.2(c), (d)', 'Optical isomerism and chiral centres'], ['ocr-chem', '5.1.1', 'Rates of reaction'],
