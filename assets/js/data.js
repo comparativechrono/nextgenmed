@@ -135,6 +135,7 @@
       chapters: [
         ['mission', 'Your first day', ['bio']],
         ['zoom', 'From body to base pair', ['bio']],
+        ['microscope', 'Under the microscope', ['bio', 'maths']],
         ['helix', 'The double helix', ['bio', 'chem']],
         ['data', 'A genome is data', ['cs', 'maths']],
         ['ethics', 'Ethics lab: whose genome is it?', ['ethics']],
@@ -143,6 +144,7 @@
       spec: [
         ['aqa-bio', '3.1.5.1', 'Structure of DNA and RNA'], ['aqa-bio', '3.4.1', 'DNA, genes and chromosomes'], ['aqa-bio', '3.2.1.1', 'Structure of eukaryotic cells'],
         ['ocr-bio', '2.1.3(a), (b), (d)', 'Nucleotides, polynucleotides and the structure of DNA'], ['ocr-bio', '2.1.1', 'Cell structure'],
+        ['aqa-bio', '3.2.1.3', 'Methods of studying cells: measuring with an optical microscope; the magnification formula'], ['ocr-bio', '2.1.1(b), (c), (e)', 'Light microscopy with an eyepiece graticule and stage micrometer; staining; the magnification formula'],
         ['aqa-chem', '3.3.13.4', 'DNA'], ['aqa-chem', '3.1.3.7', 'Forces between molecules (hydrogen bonding)'],
         ['ocr-chem', '2.2.2(l)', 'Hydrogen bonding as intermolecular bonding'],
         ['aqa-cs', '4.5.2, 4.5.3', 'Number bases; units of information'], ['aqa-cs', '4.5.6.9', 'Data compression'],
@@ -278,15 +280,16 @@
         ['rates', 'Rates and gradients', ['maths', 'chem']],
         ['shape', 'Shape and handedness', ['chem']],
         ['pgx', 'Your genes and your medicines', ['bio']],
+        ['liver', 'Inside the liver', ['bio', 'maths']],
         ['ethics', 'Ethics lab: patents, prices and animals', ['ethics']],
         ['career', 'Career file: the drug discovery scientist', ['chem']]
       ],
       spec: [
-        ['aqa-bio', '3.1.4.2', 'Enzymes and their inhibitors'], ['aqa-bio', '3.8.2.3', 'Gene expression and cancer'], ['aqa-bio', '3.8.4.2', 'Screening for drug responses; personalised medicine'],
-        ['ocr-bio', '2.1.4(c), (f)', 'Mechanism of enzyme action; inhibitors'],
+        ['aqa-bio', '3.1.4.2', 'Enzymes and their inhibitors'], ['aqa-bio', '3.8.2.3', 'Gene expression and cancer'], ['aqa-bio', '3.8.4.2', 'Screening for drug responses; personalised medicine'], ['aqa-bio', '3.2.1.3', 'Methods of studying cells: magnification and resolution'],
+        ['ocr-bio', '2.1.4(c), (f)', 'Mechanism of enzyme action; inhibitors'], ['ocr-bio', '2.1.1(f)', 'Magnification and resolution'], ['ocr-bio', '5.1.2(b)', 'The structure and histology of the liver'],
         ['aqa-chem', '3.3.13.3', 'Enzymes, inhibitor drugs and computer-aided drug design'], ['aqa-chem', '3.3.7', 'Optical isomerism'], ['aqa-chem', '3.1.5', 'Kinetics'],
         ['ocr-chem', '6.2.2(c), (d)', 'Optical isomerism and chiral centres'], ['ocr-chem', '5.1.1', 'Rates of reaction'],
-        ['maths', 'G1', 'The derivative as a gradient'], ['maths', 'B11', 'Functions in modelling'],
+        ['maths', 'G1', 'The derivative as a gradient'], ['maths', 'B11', 'Functions in modelling'], ['maths', 'OT2.5', 'Making reasoned estimates'],
         ['ocr-cs', '2.2.2', 'Computational methods: visualisation, heuristics'],
         ['ocr-rs', 'H573/02', 'Business ethics'], ['aqa-rs', '7062 paper 1', 'Use of animals in scientific procedures']
       ] },

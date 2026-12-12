@@ -25,6 +25,7 @@
   <h3>By the end of this module you will be able to</h3>
   <ul>
     <li>describe how DNA is packed into chromosomes in the nucleus, and how big each level is, in standard form;</li>
+    <li>measure cells with a microscope, using an eyepiece graticule calibrated against a stage micrometer, and use the magnification formula;</li>
     <li>explain the structure of DNA in the language of chemistry: condensation reactions, phosphodiester bonds and hydrogen bonds;</li>
     <li>work out how much computer memory a genome needs, and why the genetic code uses three bases for each amino acid;</li>
     <li>use three ethical theories to argue about who should know what is in your genome.</li>
@@ -77,6 +78,69 @@
   <div class="q" data-q="m1-sperm" data-accept="^23$" data-placeholder="A number">
     <p class="q-text">How many chromosomes are in a human sperm cell?</p>
     <div class="q-model">23: one of each pair. Sperm and egg cells are made by meiosis, which halves the chromosome number, so that when they join at fertilisation the baby has 46 again.</div>
+  </div>
+</section>
+
+<section class="chapter" id="microscope" data-lab="scope" data-time="20">
+  <h2>Under the microscope</h2>
+  <p>The zoom used drawings. The microscope in the lab holds a real slide: a slice of human liver, thinner than a single cell. It comes from the GTEx project, which collected tissue from nearly a thousand donors, most of them after death, to find out which genes are used in which parts of the body.</p>
+  <p>The slice is stained with two dyes. <dfn data-def="A dye that colours nuclei purple-blue. It sticks to negatively charged groups, such as the phosphate groups of DNA.">Haematoxylin</dfn> sticks to the negatively charged phosphate groups of DNA, so it colours nuclei purple. <dfn data-def="A dye that colours most proteins pink.">Eosin</dfn> colours most proteins pink. Every purple dot on the slide is a nucleus, and that is where each cell keeps its DNA.</p>
+  <button class="try" type="button" data-open-lab="scope">Open the microscope</button>
+  <div class="activity">
+    <p class="act-t">Look around the liver</p>
+    <ol class="steps">
+      <li data-task="m1-mic-40" data-auto="scope:mag:liver>=40">Start at 4×, where you can see the most of the slide. Then try 10× and 40×.</li>
+      <li data-task="m1-mic-two">At 40×, find a liver cell with two nuclei. Many liver cells have two.</li>
+    </ol>
+  </div>
+  <h3>Measuring with an eyepiece graticule</h3>
+  <p>The eyepiece of a microscope can hold a <dfn data-def="A scale in the eyepiece of a microscope, usually 100 divisions with no units. You see it on top of the slide.">graticule</dfn>: a scale of 100 divisions with no units. A division covers a different length of the slide at each objective, so before you measure anything you <em>calibrate</em> the graticule against a <dfn data-def="A slide with a very accurate scale on it. Ours is 1 mm long, in 100 divisions of 0.01 mm (10 µm).">stage micrometer</dfn>, a slide with a scale whose divisions are exactly 10 µm apart.</p>
+  <div class="activity">
+    <p class="act-t">Calibrate the graticule</p>
+    <ol class="steps">
+      <li data-task="m1-mic-cal10" data-auto="scope:eye:stage-micrometer:10">Choose the stage micrometer, switch on the eyepiece and choose 10×. Move the slide until a line of the micrometer lines up exactly with one of the numbered lines of the graticule.</li>
+      <li data-task="m1-mic-cal40" data-auto="scope:eye:stage-micrometer:40">Do the same at 40×.</li>
+    </ol>
+  </div>
+  <div class="formula">length of one eyepiece division = number of micrometer divisions × 10 µm ÷ number of eyepiece divisions<span class="note-in">Find a place further along where a line of the graticule and a line of the micrometer line up again, and count the divisions of each between the two places.</span></div>
+  <div class="q" data-q="m1-cal10" data-type="num" data-answer="4" data-tol="0.1" data-unit="µm">
+    <p class="q-text">At 10×, how many micrometres does one division of the eyepiece graticule cover?</p>
+    <p class="q-hint">Look for the next place where the lines line up again. How many micrometer divisions (10 µm each) is that, and how many graticule divisions?</p>
+    <div class="q-model">The lines meet again after 5 graticule divisions and 2 micrometer divisions, which is 20 µm. So one graticule division covers 20 ÷ 5 = 4 µm. Counting over a longer stretch is more accurate: 50 graticule divisions match 20 micrometer divisions, 200 µm, and 200 ÷ 50 is 4 µm again.</div>
+  </div>
+  <div class="q" data-q="m1-cal40" data-type="num" data-answer="1" data-tol="0.05" data-unit="µm">
+    <p class="q-text">And at 40×?</p>
+    <div class="q-model">10 graticule divisions match one micrometer division (10 µm), so one graticule division covers 1 µm. The 40× objective magnifies four times as much as the 10×, so each division covers a quarter of the length.</div>
+  </div>
+  <div class="activity">
+    <p class="act-t">Measure nuclei</p>
+    <ol class="steps">
+      <li data-task="m1-mic-grat">Go back to the liver at 40×, with the eyepiece on. Lay the graticule across a nucleus and count how many divisions it covers.</li>
+      <li data-task="m1-mic-meas" data-auto="scope:measure:liver>=3">Now switch off the eyepiece, choose Measure, and drag across three different nuclei.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m1-nucleus" data-type="num" data-answer="8.5" data-tol="3.5" data-unit="µm">
+    <p class="q-text">What is the mean diameter of the nuclei you measured?</p>
+    <p class="q-hint">Add up your three measurements and divide by three.</p>
+    <div class="q-model">Most of the nuclei in this liver are 7 to 10 µm across. Some are larger: many liver cells copy their whole genome without dividing, and their nuclei grow to hold the extra DNA.</div>
+  </div>
+  <h3>Magnification</h3>
+  <p>Magnification tells you how many times bigger the image is than the real object. Before you divide, put both sizes in the same unit: 1 mm = 1000 µm, and 1 µm = 1000 nm.</p>
+  <div class="formula">magnification = size of image ÷ size of real object</div>
+  <div class="q" data-q="m1-mag" data-type="num" data-answer="2000" data-tolpct="1" data-placeholder="×">
+    <p class="q-text">You print a picture of the liver. On the print, a nucleus is 16 mm across. The real nucleus is 8 µm across. What is the magnification of the print?</p>
+    <p class="q-hint">Change 16 mm into micrometres first.</p>
+    <div class="q-model">16 mm = 16 000 µm, and 16 000 ÷ 8 = 2000. The magnification is ×2000.</div>
+  </div>
+  <div class="q" data-q="m1-real" data-type="num" data-answer="24" data-tol="0.3" data-unit="µm">
+    <p class="q-text">In a textbook photograph at ×1500, a liver cell is 36 mm wide. How wide is the real cell?</p>
+    <p class="q-hint">Rearrange the formula: size of real object = size of image ÷ magnification.</p>
+    <div class="q-model">36 mm = 36 000 µm, and 36 000 ÷ 1500 = 24 µm.</div>
+  </div>
+  <div class="q" data-q="m1-pack" data-type="num" data-answer="250000" data-tolpct="6">
+    <p class="q-text">In the last chapter you worked out that the DNA in one cell is about 2 m long. How many times longer is that than the width of an 8 µm nucleus? Give your answer in standard form.</p>
+    <p class="q-hint">8 µm = 8 × 10⁻⁶ m. Divide 2 m by that.</p>
+    <div class="q-model">2 ÷ (8 × 10⁻⁶) = 2.5 × 10⁵. The DNA is a quarter of a million times longer than the nucleus is wide, which is why it is wound round histones and folded up, as you saw in the zoom.</div>
   </div>
 </section>
 
@@ -251,6 +315,12 @@
 <div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
 <section class="bench" aria-label="Lab">
   <div class="lab" data-lab="zoom" data-title="Zoom"></div>
+  <div class="lab" data-lab="scope" data-title="Microscope"><script type="application/json">
+{"title": "The microscope",
+ "intro": "Drag the slide to move it, and choose an objective lens to change the magnification. The eyepiece adds a graticule for measuring; the stage micrometer is for calibrating it.",
+ "slides": [{"id": "liver", "name": "Liver"}, {"id": "stage-micrometer", "name": "Stage micrometer"}],
+ "start": {"slide": "liver", "obj": 4, "x": 1.0, "y": 1.0}}
+</script></div>
   <div class="lab" data-lab="builder" data-kind="dnabuilder" data-title="Build DNA"></div>
   <div class="lab" data-lab="dna3d" data-kind="mol3d" data-title="DNA in 3D"><script type="application/json">
   { "title": "A real DNA molecule in 3D",
@@ -291,6 +361,7 @@
 <script src="../assets/js/course.js"></script>
 <script src="../assets/js/labs/common.js"></script>
 <script src="../assets/js/labs/zoom.js"></script>
+<script src="../assets/js/labs/scope.js"></script>
 <script src="../assets/js/labs/dnabuilder.js"></script>
 <script src="../assets/js/labs/mol3d.js"></script>
 <script src="../assets/js/labs/bytes.js"></script>

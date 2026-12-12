@@ -28,6 +28,7 @@
     <li>find a rate from the gradient of a tangent, and interpret rate graphs with inhibitors;</li>
     <li>identify chiral centres and explain why enantiomers can act differently in the body;</li>
     <li>explain how variants in our genes change how we respond to medicines;</li>
+    <li>find the blood vessels of the liver in a real slide, and explain why a light microscope cannot show the enzymes inside a cell;</li>
     <li>discuss the ethics of medicine prices, patents and animal research.</li>
   </ul>
   <div class="q" data-q="m8-warm">
@@ -177,6 +178,51 @@
   </div>
 </section>
 
+<section class="chapter" id="liver" data-lab="liver" data-time="16">
+  <h2>Inside the liver</h2>
+  <p>CYP2D6 is made in <dfn data-def="The main cells of the liver. They take up about 80% of its volume and do most of its work, including breaking down medicines.">hepatocytes</dfn>, the main cells of the liver. The lab has a slide of human liver, stained so that nuclei are purple and the rest of each cell is pink.</p>
+  <p>Blood reaches the liver by two routes. The hepatic artery brings oxygenated blood from the heart, and the <dfn data-def="The vein that carries blood from the stomach and intestines to the liver, with everything that has just been absorbed.">hepatic portal vein</dfn> brings blood from the intestines, carrying whatever has just been absorbed. Branches of both run through the liver in <dfn data-def="Small patches of connective tissue in the liver, each holding a branch of the hepatic portal vein, a branch of the hepatic artery and a bile duct.">portal tracts</dfn>, beside small bile ducts. From a portal tract, blood seeps along channels called sinusoids, between plates of hepatocytes, and drains into a <dfn data-def="A small vein in the middle of a liver lobule. Blood from the sinusoids drains into it, and from there into the hepatic veins.">central vein</dfn>.</p>
+  <p>So a medicine that has been swallowed passes the hepatocytes before it reaches the rest of the body. For some medicines, the liver breaks down a large part of each dose on this first pass.</p>
+  <button class="try" type="button" data-open-lab="liver">Open the microscope</button>
+  <div class="activity">
+    <p class="act-t">Follow the blood</p>
+    <ol class="steps">
+      <li data-task="m8-liv-pt" data-auto="scope:find:portal-tract">Find a portal tract: at 4×, look for a small patch of paler connective tissue with a vein and tiny ducts in it.</li>
+      <li data-task="m8-liv-cv" data-auto="scope:find:central-vein">Find a central vein: a round, thin-walled vein with no ducts beside it. The plates of hepatocytes point towards it.</li>
+      <li data-task="m8-liv-dist" data-auto="scope:measure:liver>=1">Choose Measure, and measure from a portal tract to a central vein near it.</li>
+      <li data-task="m8-liv-cells" data-auto="scope:measure:liver>=4">At 40×, measure the width of three hepatocytes.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m8-liv-far">
+    <p class="q-text">About how far does blood travel past the hepatocytes, from a portal tract to a central vein?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. On this slide it is about 0.4 to 0.7 mm, past a line of around 20 hepatocytes.">About half a millimetre</li>
+      <li data-why="That is less than the width of a single hepatocyte.">About 5 µm</li>
+      <li data-why="That is wider than this whole slide, which is about 3.5 mm across.">About 5 mm</li>
+      <li data-why="That is far smaller than a cell: a nucleus alone is about 8000 nm across.">About 50 nm</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m8-liv-width" data-type="num" data-answer="25" data-tol="10" data-unit="µm">
+    <p class="q-text">What is the mean width of the hepatocytes you measured?</p>
+    <p class="q-hint">Measure from one edge of a cell to the other, through its nucleus.</p>
+    <div class="q-model">Hepatocytes are usually 20 to 30 µm across, about three times the width of their nuclei.</div>
+  </div>
+  <div class="q" data-q="m8-liv-count" data-type="num" data-answer="7.68e10" data-tolpct="12">
+    <p class="q-text">An adult's liver has a volume of about 1.5 litres, which is 1.5 × 10¹⁵ µm³, and about 80% of it is hepatocytes. If each hepatocyte were a cube 25 µm wide, roughly how many would there be? Give your answer in standard form.</p>
+    <p class="q-hint">Work out the volume of one cube (25 × 25 × 25 µm³), then divide the volume taken up by hepatocytes by it.</p>
+    <div class="q-model">Hepatocytes take up 0.8 × 1.5 × 10¹⁵ = 1.2 × 10¹⁵ µm³. One cube is 25³ = 1.56 × 10⁴ µm³. 1.2 × 10¹⁵ ÷ 1.56 × 10⁴ ≈ 7.7 × 10¹⁰, or roughly a hundred billion hepatocytes, each of them able to make CYP2D6.</div>
+  </div>
+  <div class="q" data-q="m8-liv-resolve">
+    <p class="q-text">CYP2D6 sits in the membranes of the endoplasmic reticulum inside each hepatocyte. Why can't you see it on this slide, even at 40×?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Magnifying an image more doesn't show more detail. You can see this at 40× on this slide: the picture gets bigger but no sharper, because each pixel of the scan is 0.5 µm across. Resolution sets the limit, and you would need an electron microscope to see the endoplasmic reticulum.">A light microscope can't resolve details smaller than about 0.2 µm, and the enzyme and these membranes are smaller than that</li>
+      <li data-why="More magnification only makes the image bigger. Without better resolution, it shows no more detail.">40× isn't enough, but a 100× objective would show it</li>
+      <li data-why="Even with a stain of its own, the enzyme would be far too small for a light microscope to show.">Eosin stains it the same pink as the rest of the cell</li>
+      <li data-why="Hepatocytes make CYP2D6 whether or not anyone takes codeine.">Hepatocytes only make CYP2D6 after a person takes codeine</li>
+    </ul>
+  </div>
+</section>
+
 <section class="chapter" id="ethics" data-lab="ethics" data-time="15">
   <h2>Ethics lab: patents, prices and animals</h2>
   <p>Developing a new medicine takes many years and most candidates fail, so companies patent their discoveries. A patent gives them the sole right to sell the medicine, usually for 20 years from when the patent was filed (sometimes a little longer), which lets them charge high prices. When it ends, other companies can make cheaper generic versions: imatinib became much cheaper in the UK when generics arrived.</p>
@@ -252,6 +298,14 @@
   <div class="lab" data-lab="kinetics" data-title="Rates"></div>
   <div class="lab" data-lab="chiral" data-title="Mirror images"></div>
   <div class="lab" data-lab="pgx" data-title="Codeine"></div>
+  <div class="lab" data-lab="liver" data-kind="scope" data-title="Microscope"><script type="application/json">
+{"title": "The liver under the microscope",
+ "intro": "Drag the slide to move it, and choose an objective lens to change the magnification. Labels shows the main structures, once you have found them yourself.",
+ "slides": [{"id": "liver", "name": "Liver"}],
+ "start": {"slide": "liver", "obj": 4, "x": 1.0, "y": 1.5},
+ "labels": true,
+ "find": [{"key": "portal-tract", "text": "a portal tract"}, {"key": "central-vein", "text": "a central vein"}]}
+</script></div>
   <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
   { "title": "Testing on animals",
     "scenario": "<p>A team has designed a new kinase inhibitor for a childhood cancer. It works well on cancer cells in a dish and in computer models. Before it can be given to children, regulators require evidence that it is safe, and some of that evidence must come from studies in animals: for this medicine, in rats and in one other species.</p>",
@@ -277,6 +331,7 @@
 <script src="../assets/js/labs/kinetics.js"></script>
 <script src="../assets/js/labs/chiral.js"></script>
 <script src="../assets/js/labs/pgx.js"></script>
+<script src="../assets/js/labs/scope.js"></script>
 <script src="../assets/js/labs/ethics.js"></script>
 </body>
 </html>

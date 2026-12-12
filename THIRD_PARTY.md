@@ -11,6 +11,7 @@ terms. Full licence texts are kept beside the files they cover.
 | **NGL Viewer** | 2.5.0 | The 3D molecule labs (modules 1, 5, 7, 8, 12) | MIT, see `assets/vendor/ngl/LICENSE` | <https://nglviewer.org/> |
 | **Biowasm** programs and the **Aioli** runner | base 1.0.0, seq-align 2017.10.18, Kalign 3.3.1, FastTree 2.1.11 | Real bioinformatics programs, compiled to WebAssembly, in modules 4 and 12 | MIT, see `assets/vendor/biowasm/LICENSE.txt`; the programs keep their own licences (seq-align: public domain; Kalign: GPL-3.0; FastTree: GPL-2.0-or-later) | <https://biowasm.com/> |
 | **sql.js** | 1.17.0 | SQLite in the browser, for the SQL lab in module 9 | MIT, see `assets/vendor/sqljs/LICENSE`; SQLite itself is public domain | <https://sql.js.org/> |
+| **OpenSeadragon** | 5.0.1 (the minified release build, unchanged) | Draws the microscope's slides (modules 1 and 8) | BSD 3-clause, see `assets/vendor/openseadragon/LICENSE.txt` | <https://openseadragon.github.io/> |
 
 Local changes to the Biowasm runtime are described in `assets/vendor/biowasm/RUNTIME-PATCHES.txt`,
 with the reason for each one. They were made so that the programs behave in a web page as they do on
@@ -46,6 +47,18 @@ the body font here.
 Protein Data Bank entries are released without restriction on use (CC0). The sequence databases
 (NCBI, Ensembl, UniProt) place no restriction on the use of the sequences themselves. Each is cited
 on the page that uses it, and in the credits on the about page.
+
+## Slides in `assets/slides/`
+
+The microscope in modules 1 and 8 shows two slides copied from the
+[BMS workbench](https://github.com/comparativechrono/BMS-workbench), in the format it uses: an image
+pyramid of WebP tiles in one file (`tiles.pack`), an index of the tiles (`tiles.idx`) and a description
+(`slide.json`, which also gives the source, licence and labels of each slide).
+
+| Slide | What it is | Source and terms |
+|---|---|---|
+| `liver/` | A region of an H&E-stained section of human liver (GTEx sample GTEX-RWSA-1425) | The **Genotype-Tissue Expression (GTEx) project**, obtained from the **NCI Imaging Data Commons** (collection `gtex`; [doi:10.5281/zenodo.11099100](https://doi.org/10.5281/zenodo.11099100)). **CC BY 4.0**, credit: the GTEx Consortium. A region of the scan was cut out and re-encoded as WebP tiles; nothing else was changed. *The Genotype-Tissue Expression (GTEx) Project was supported by the Common Fund of the Office of the Director of the National Institutes of Health, and by NCI, NHGRI, NHLBI, NIDA, NIMH, and NINDS.* |
+| `stage-micrometer/` | A drawing of a stage micrometer: 1 mm in 100 divisions of 10 µm | Drawn for the BMS workbench (not a photograph). CC0 1.0 |
 
 Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
 "Sequencing costs" data, which is in the public domain.
