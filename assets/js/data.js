@@ -258,14 +258,15 @@
         ['mission', 'A ward round', ['bio']],
         ['membrane', 'Across the membrane', ['bio', 'chem']],
         ['cftr', 'When a channel fails', ['bio']],
+        ['organs', 'Where the damage happens', ['bio']],
         ['screening', 'Screening every baby', ['bio', 'maths']],
         ['modulators', 'Medicines that repair a protein', ['chem', 'bio']],
         ['ethics', 'Ethics lab: who pays for a medicine?', ['ethics']],
         ['career', 'Career file: the clinical lecturer', ['bio']]
       ],
       spec: [
-        ['aqa-bio', '3.2.3', 'Transport across cell membranes'], ['aqa-bio', '3.3.2', 'Gas exchange'], ['aqa-bio', '3.7.1, 3.7.2', 'Inheritance; Hardy–Weinberg'],
-        ['ocr-bio', '2.1.5', 'Biological membranes, diffusion and osmosis'], ['ocr-bio', '3.1.1', 'Exchange surfaces'], ['ocr-bio', '6.1.2', 'Patterns of inheritance'],
+        ['aqa-bio', '3.2.3', 'Transport across cell membranes'], ['aqa-bio', '3.2.1.3', 'Methods of studying cells: measuring with an optical microscope'], ['aqa-bio', '3.3.2', 'Gas exchange'], ['aqa-bio', '3.7.1, 3.7.2', 'Inheritance; Hardy–Weinberg'],
+        ['ocr-bio', '2.1.5', 'Biological membranes, diffusion and osmosis'], ['ocr-bio', '5.1.4(c)', 'The histology of the pancreas'], ['ocr-bio', '3.1.1', 'Exchange surfaces'], ['ocr-bio', '6.1.2', 'Patterns of inheritance'],
         ['aqa-chem', '3.3.13.2', 'Proteins: tertiary structure'], ['ocr-chem', '2.2.2', 'Bonding and structure'],
         ['maths', 'M1', 'Probability'], ['maths', 'OT3.1', 'Making a mathematical model'],
         ['aqa-cs', '4.4.1.3', 'Abstraction'], ['ocr-cs', '2.1.1', 'Thinking abstractly'],
@@ -341,6 +342,7 @@
         ['design', 'Designing a guide', ['cs', 'bio']],
         ['odds', 'The odds of cutting the wrong place', ['maths']],
         ['therapy', 'From the lab to a patient', ['bio']],
+        ['count', 'Counting cells', ['bio', 'maths']],
         ['ethics', 'Ethics lab: editing embryos', ['ethics']],
         ['career', 'Career file: the PhD student', ['bio']]
       ],
@@ -358,6 +360,7 @@
       chapters: [
         ['mission', 'A new virus', ['bio']],
         ['immunity', 'Viruses and the immune response', ['bio']],
+        ['spleen', 'Inside the spleen', ['bio', 'maths']],
         ['model', 'Modelling an epidemic', ['maths', 'cs']],
         ['trees', 'Genomes track the spread', ['bio', 'cs']],
         ['resistance', 'Superbugs', ['bio']],
@@ -365,9 +368,9 @@
         ['career', 'Career file: the science communicator', ['bio']]
       ],
       spec: [
-        ['aqa-bio', '3.2.4', 'Cell recognition, the immune system and vaccination'], ['aqa-bio', '3.4.4', 'Natural selection and antibiotic resistance'], ['aqa-bio', '3.7.3', 'Evolution and directional selection'],
+        ['aqa-bio', '3.2.4', 'Cell recognition, the immune system and vaccination'], ['aqa-bio', '3.2.1.3', 'Methods of studying cells: measuring with an optical microscope'], ['aqa-bio', '3.4.4', 'Natural selection and antibiotic resistance'], ['aqa-bio', '3.7.3', 'Evolution and directional selection'],
         ['ocr-bio', '4.1.1', 'Communicable diseases, vaccination and antibiotics'], ['ocr-bio', '4.2.2(h), (i)', 'Natural selection; evolution of resistance'],
-        ['maths', 'F7', 'Exponential growth'], ['maths', 'G6', 'Differential equations in context'], ['maths', 'I2', 'Iterative methods'],
+        ['maths', 'F7', 'Exponential growth'], ['maths', 'OT2.5', 'Making reasoned estimates'], ['maths', 'G6', 'Differential equations in context'], ['maths', 'I2', 'Iterative methods'],
         ['aqa-cs', '4.4.1.3', 'Abstraction'], ['aqa-cs', '4.2.5', 'Trees'], ['ocr-cs', '2.1.1', 'Thinking abstractly'], ['ocr-cs', '1.5.2', 'Censorship and the internet'],
         ['aqa-phil', '3.2.1', 'Utilitarianism: liberty, rights and the tyranny of the majority']
       ] }

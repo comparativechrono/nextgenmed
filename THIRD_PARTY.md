@@ -50,7 +50,7 @@ on the page that uses it, and in the credits on the about page.
 
 ## Slides in `assets/slides/`
 
-The microscope in modules 1, 8 and 10 shows three slides copied from the
+The microscope in modules 1, 7, 8, 10, 11 and 12 shows slides copied from the
 [BMS workbench](https://github.com/comparativechrono/BMS-workbench), in the format it uses: an image
 pyramid of WebP tiles in one file (`tiles.pack`), an index of the tiles (`tiles.idx`) and a description
 (`slide.json`, which also gives the source, licence and labels of each slide).
@@ -59,6 +59,10 @@ pyramid of WebP tiles in one file (`tiles.pack`), an index of the tiles (`tiles.
 |---|---|---|
 | `liver/` | A region of an H&E-stained section of human liver (GTEx sample GTEX-RWSA-1425) | The **Genotype-Tissue Expression (GTEx) project**, obtained from the **NCI Imaging Data Commons** (collection `gtex`; [doi:10.5281/zenodo.11099100](https://doi.org/10.5281/zenodo.11099100)). **CC BY 4.0**, credit: the GTEx Consortium. A region of the scan was cut out and re-encoded as WebP tiles; nothing else was changed. *The Genotype-Tissue Expression (GTEx) Project was supported by the Common Fund of the Office of the Director of the National Institutes of Health, and by NCI, NHGRI, NHLBI, NIDA, NIMH, and NINDS.* |
 | `testis/` | A region of an H&E-stained section of human testis (GTEx sample GTEX-XAJ8-1325) | As for `liver/`: the **GTEx project** via the **NCI Imaging Data Commons**, **CC BY 4.0**, credit: the GTEx Consortium; a region re-encoded as WebP tiles. We added one label to its `slide.json`, for the air bubble under the coverslip |
+| `pancreas/` | A region of an H&E-stained section of human pancreas (GTEx sample GTEX-OHPM-1025) | As for `liver/`: the **GTEx project** via the **NCI Imaging Data Commons**, **CC BY 4.0**, credit: the GTEx Consortium; a region re-encoded as WebP tiles |
+| `skin/` | A region of an H&E-stained section of human skin (GTEx sample GTEX-1I6K7-1925) | As for `liver/`. We added labels for two more sweat glands to its `slide.json`, and drew the first as an outline rather than a circle |
+| `spleen/` | A region of an H&E-stained section of human spleen (GTEx sample GTEX-WHWD-0125) | As for `liver/` |
+| `haemocytometer/` | A drawing of an improved Neubauer haemocytometer holding cells mixed 1:1 with trypan blue | Drawn for the BMS workbench (not a photograph). CC0 1.0 |
 | `stage-micrometer/` | A drawing of a stage micrometer: 1 mm in 100 divisions of 10 µm | Drawn for the BMS workbench (not a photograph). CC0 1.0 |
 
 Sequencing cost figures in module 3 come from the National Human Genome Research Institute's

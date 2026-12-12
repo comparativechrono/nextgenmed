@@ -28,6 +28,7 @@
     <li>explain what makes a target suitable, and why every target must be checked;</li>
     <li>use powers and combinations to work out how often a near-match turns up by chance;</li>
     <li>describe how gene therapy reaches patients, using Casgevy as an example;</li>
+    <li>count cells with a haemocytometer and work out how many are alive, and how many there are in each mL;</li>
     <li>discuss the ethics of editing embryos, and why the law treats it differently.</li>
   </ul>
   <div class="q" data-q="m11-warm">
@@ -178,6 +179,40 @@
   </div>
 </section>
 
+<section class="chapter" id="count" data-lab="count" data-time="15">
+  <h2>Counting cells</h2>
+  <p>Before cells are edited, and again before they go back into a patient, the lab checks how many there are and how many are alive. One way is to count them under a microscope in a <dfn data-def="A thick glass slide with a grid of squares ruled on it and a chamber of known depth, used to count cells in a known volume of liquid.">haemocytometer</dfn>: a thick slide with a grid of squares and a chamber exactly 0.1 mm deep, so the liquid over each 1 mm square has a volume of 0.1 mm³.</p>
+  <p>The cells are first mixed with an equal volume of <dfn data-def="A blue dye that cannot cross an intact cell membrane. Living cells keep it out; dead cells take it up and turn blue.">trypan blue</dfn>. A living cell's membrane keeps the dye out, so the cell looks clear. A dead cell's membrane lets it in, so the cell turns blue. Our haemocytometer is a drawing, made for the BMS workbench, but its cells are counted just like real ones.</p>
+  <p>Cells that sit on a line could be counted twice, in two squares, so there is a rule: count a cell that touches the top or left line of a square, but not one that touches the bottom or right line.</p>
+  <button class="try" type="button" data-open-lab="count">Open the microscope</button>
+  <div class="activity">
+    <p class="act-t">Count the cells</p>
+    <ol class="steps">
+      <li data-task="m11-ct-find">At 4×, find the four large squares in the corners of the grid. Each is 1 mm across.</li>
+      <li data-task="m11-ct-count" data-auto="scope:count:haemocytometer>=40">Choose Count and go to 10×. In the top-left large square, mark every living cell, then choose "Dead (blue)" and mark the blue ones. Move square by square so you don't count any cell twice.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m11-ct-live" data-type="num" data-answer="60" data-tol="6">
+    <p class="q-text">How many living cells are there in the top-left large square?</p>
+    <div class="q-model">60 living cells and 8 dead ones, following the rule for cells on the lines. Counts of a few either way are usual: that is why labs count several squares and take the mean.</div>
+  </div>
+  <div class="q" data-q="m11-ct-viab" data-type="num" data-answer="88" data-tol="4" data-unit="%">
+    <p class="q-text">What percentage of the cells in that square are alive? This is the sample's viability.</p>
+    <p class="q-hint">Divide the living cells by all the cells you counted, living and dead, and multiply by 100.</p>
+    <div class="q-model">60 ÷ (60 + 8) × 100 = 88%.</div>
+  </div>
+  <div class="q" data-q="m11-ct-conc" data-type="num" data-answer="1.145e6" data-tolpct="3">
+    <p class="q-text">The four corner squares held 60, 64, 60 and 45 living cells. The liquid over each square is 0.1 mm³, which is 10⁻⁴ mL, and the cells were diluted 1 to 1 with trypan blue. How many living cells were there in each mL of the original sample? Give your answer in standard form.</p>
+    <p class="q-hint">Find the mean count per square. Multiply by 10⁴ to get cells per mL, then by 2 to undo the dilution.</p>
+    <div class="q-model">The mean is 229 ÷ 4 = 57.25 cells per square. 57.25 × 10⁴ = 5.725 × 10⁵ cells per mL in the chamber, and × 2 for the dilution: 1.145 × 10⁶ living cells per mL.</div>
+  </div>
+  <div class="q" data-q="m11-ct-dose" data-type="num" data-answer="131" data-tolpct="5" data-unit="mL">
+    <p class="q-text">The smallest dose of Casgevy is 3 × 10⁶ edited stem cells for each kilogram of the patient's body mass. If the cells were in a suspension like this one, how many mL would hold enough for a patient of 50 kg?</p>
+    <p class="q-hint">First work out how many cells the patient needs. Then divide by the number of living cells in each mL.</p>
+    <div class="q-model">The patient needs 50 × 3 × 10⁶ = 1.5 × 10⁸ cells, and 1.5 × 10⁸ ÷ 1.145 × 10⁶ = 131 mL. In practice the edited cells are packed far more densely, millions in each mL, so the dose fits in a few small bags.</div>
+  </div>
+</section>
+
 <section class="chapter" id="ethics" data-lab="ethics" data-time="15">
   <h2>Ethics lab: editing embryos</h2>
   <p>In November 2018, a scientist in China, He Jiankui, announced that twin girls had been born from embryos he had edited, aiming to make them resistant to HIV. Scientists around the world condemned the work: it was secretive, the medical need was doubtful, the editing was imprecise and the risks to the children unknown. In 2019 a Chinese court sentenced him to three years in prison.</p>
@@ -236,6 +271,14 @@
 <section class="bench" aria-label="Lab">
   <div class="lab" data-lab="crispr" data-title="CRISPR"></div>
   <div class="lab" data-lab="address" data-title="Addresses"></div>
+  <div class="lab" data-lab="count" data-kind="scope" data-title="Cell count"><script type="application/json">
+{"title": "A haemocytometer under the microscope",
+ "intro": "Drag the slide to move it, and choose an objective lens to change the magnification. Count marks each cell you click on; click a mark again to remove it.",
+ "slides": [{"id": "haemocytometer", "name": "Haemocytometer"}],
+ "start": {"slide": "haemocytometer", "obj": 4, "x": 1.7, "y": 1.7},
+ "labels": true,
+ "count": [{"key": "live", "name": "Living (clear)"}, {"key": "dead", "name": "Dead (blue)"}]}
+</script></div>
   <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
   { "title": "Should we edit an embryo?",
     "scenario": "<p>Two parents both have the same recessive condition, which causes severe disability and a short life. Because they both have two variant copies of the gene, every child they conceive together will inherit the condition: embryo testing cannot find an unaffected embryo, because there will not be one.</p><p>A clinic could, in principle, edit an embryo to correct the gene. The technique has worked in laboratory embryos that were never used for pregnancy, but it has never been tried in a baby, and some embryos were found afterwards to have unintended changes.</p>",
@@ -259,6 +302,7 @@
 <script src="../assets/js/labs/common.js"></script>
 <script src="../assets/js/labs/crispr.js"></script>
 <script src="../assets/js/labs/address.js"></script>
+<script src="../assets/js/labs/scope.js"></script>
 <script src="../assets/js/labs/ethics.js"></script>
 </body>
 </html>

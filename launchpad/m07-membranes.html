@@ -26,6 +26,7 @@
   <ul>
     <li>explain diffusion, facilitated diffusion, osmosis and active transport across membranes;</li>
     <li>explain how a failing chloride channel causes the symptoms of cystic fibrosis;</li>
+    <li>find the parts of the pancreas and skin that cystic fibrosis damages, in real slides;</li>
     <li>explain how newborn screening works, and why a positive screen is not a diagnosis;</li>
     <li>describe how modulator medicines repair the CFTR protein;</li>
     <li>discuss how a health service decides which expensive medicines to pay for.</li>
@@ -123,6 +124,45 @@
   <div class="q" data-q="m7-mucus" data-type="text">
     <p class="q-text">Explain how a deletion of three bases in the CFTR gene leads to repeated chest infections.</p>
     <div class="q-model">The deletion removes phenylalanine 508, so the CFTR protein misfolds and is destroyed before it reaches the membrane. With few chloride channels, less chloride leaves the airway cells, the airway liquid has a higher water potential, and less water follows by osmosis. The liquid layer becomes too thin for the cilia to beat, so the mucus becomes thick and sticky and is not cleared. Bacteria are trapped in it and grow, causing infections.</div>
+  </div>
+</section>
+
+<section class="chapter" id="organs" data-lab="organs" data-time="16">
+  <h2>Where the damage happens</h2>
+  <p>CFTR matters in many organs. The lab has slides of two of them, both from the GTEx project: the pancreas and the skin.</p>
+  <p>Most of the pancreas is made of <dfn data-def="Small clusters of cells in the pancreas that make digestive enzymes and release them into ducts.">acini</dfn>, clusters of cells that make digestive enzymes. The enzymes flow along ducts into the small intestine, and cells lining the ducts use CFTR to add chloride, bicarbonate and water, which wash them along. In cystic fibrosis the secretions are thick, the ducts block, and the enzymes never reach the food. That is why most people with cystic fibrosis take enzyme capsules with their meals. Scattered among the acini are paler groups of cells with no ducts at all, the <dfn data-def="Groups of cells in the pancreas that make the hormones insulin and glucagon and release them into the blood.">islets of Langerhans</dfn>, which make insulin and glucagon. Over the years the damage can spread to them, and many adults with cystic fibrosis develop diabetes.</p>
+  <p>In the skin, each sweat gland is a long tube coiled up deep in the dermis. The coiled part makes sweat that is about as salty as blood plasma. On its way up the duct to the surface, the cells lining the duct take chloride back through CFTR, and sodium follows, so the sweat that reaches your skin is much less salty. Without working CFTR the chloride stays in, which is what the sweat test measures.</p>
+  <button class="try" type="button" data-open-lab="organs">Open the microscope</button>
+  <div class="activity">
+    <p class="act-t">The pancreas and a sweat gland</p>
+    <ol class="steps">
+      <li data-task="m7-org-islet">On the pancreas at 10×, find an islet of Langerhans: a paler, rounded group of cells among the purple acini.</li>
+      <li data-task="m7-org-acini" data-auto="scope:mag:pancreas>=40">At 40×, look at the cells of an acinus: purple at their base, and pink at their tip, where the enzymes are stored.</li>
+      <li data-task="m7-org-duct" data-auto="scope:measure:pancreas>=1">Find the large duct running between two lobules, and measure the width of its channel.</li>
+      <li data-task="m7-org-sweat" data-auto="scope:find:sweat-gland">On the skin, find a sweat gland.</li>
+      <li data-task="m7-org-tubes" data-auto="scope:measure:skin>=3">Measure across three of the tubes of a sweat gland.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m7-org-digest">
+    <p class="q-text">Why do blocked pancreatic ducts leave someone short of nutrients, even when they eat well?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Without enzymes from the pancreas, fats and proteins are not fully broken down, so they cannot be absorbed. Enzyme capsules taken with food replace them.">The enzymes made by the acini cannot reach the small intestine, so food is not fully digested and absorbed</li>
+      <li data-why="Insulin goes straight into the blood from the islets, which have no ducts. Blocked ducts do not stop it leaving.">Insulin cannot get out of the pancreas</li>
+      <li data-why="The acini go on making enzymes. The problem is that the enzymes cannot get out.">The acini stop making enzymes</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-org-islets">
+    <p class="q-text">The islets of Langerhans have no ducts. How do their hormones leave the pancreas?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Each islet is full of capillaries, and its hormones pass straight into the blood. Glands that work like this are endocrine; the acini, which release enzymes into ducts, are exocrine.">Into the blood, through the capillaries in each islet</li>
+      <li data-why="That is the route of the digestive enzymes, which come from the acini.">Along the ducts into the small intestine</li>
+      <li data-why="Hormones are carried by the blood to cells all over the body. Nothing in the pancreas sends them through the lymph.">Into the lymph, which carries them to the liver</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m7-org-tube" data-type="num" data-answer="70" data-tol="30" data-unit="µm">
+    <p class="q-text">What is the mean width of the sweat gland tubes you measured?</p>
+    <p class="q-hint">Measure across round tubes, cut straight across, from the outside of one side to the outside of the other.</p>
+    <div class="q-model">The tubes on this slide are about 55 to 85 µm across, so the channel inside them, where the sweat flows, is only a few micrometres wide.</div>
   </div>
 </section>
 
@@ -278,6 +318,15 @@
         "text": "Elexacaftor (orange) and tezacaftor (purple), the correctors, and ivacaftor (green), the potentiator. All three bind in the part of the protein that lies in the membrane, each at a different site: the correctors stabilise the protein as it folds, and ivacaftor helps the channel open." }
     ] }
   </script></div>
+  <div class="lab" data-lab="organs" data-kind="scope" data-title="Microscope"><script type="application/json">
+{"title": "The pancreas and the skin",
+ "intro": "Drag the slide to move it, and choose an objective lens to change the magnification. Labels shows the main structures, once you have looked for them yourself.",
+ "slides": [{"id": "pancreas", "name": "Pancreas"}, {"id": "skin", "name": "Skin"}],
+ "start": {"slide": "pancreas", "obj": 4, "x": 1.19, "y": 0.99},
+ "starts": {"skin": {"obj": 4, "x": 2.27, "y": 0.74}},
+ "labels": true,
+ "find": [{"key": "sweat-gland", "text": "a sweat gland", "slide": "skin"}]}
+</script></div>
   <div class="lab" data-lab="funnel" data-title="Screening"><script type="application/json">
   { "title": "Screening 100,000 newborn babies for cystic fibrosis",
     "intro": "A model of two-step screening. Change how good each test is and see how many babies get a positive result, and how many of those really have cystic fibrosis.",
@@ -310,6 +359,7 @@
 <script src="../assets/js/labs/common.js"></script>
 <script src="../assets/js/labs/membrane.js"></script>
 <script src="../assets/js/labs/mol3d.js"></script>
+<script src="../assets/js/labs/scope.js"></script>
 <script src="../assets/js/labs/funnel.js"></script>
 <script src="../assets/js/labs/ethics.js"></script>
 </body>

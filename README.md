@@ -44,7 +44,7 @@ assets/js/
   videos.js           one entry per film; see VIDEOS.md
   labs/               one file per lab, registered with LP.Labs.register
 assets/data/          sequences and structures the labs load
-assets/slides/        the microscope's slides (liver, testis, stage micrometer), copied from the BMS workbench
+assets/slides/        the microscope's slides (seven tissues and two drawn slides), copied from the BMS workbench
 assets/vendor/        third-party code, served from here rather than a CDN (see THIRD_PARTY.md)
 assets/img/avatars/   the twelve avatars
 assets/video/         the thirty films, their captions and their poster frames (see VIDEOS.md)

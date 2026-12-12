@@ -16,8 +16,10 @@
    Configuration (JSON in the lab's div):
      slides  [{ id, name }]          the slides on offer, from assets/slides/
      start   { slide, obj, x, y }    where to begin (x and y in mm from the top left of the slide)
+     starts  { <slide>: { obj, x, y } } where each slide begins, the first time it is opened
      labels  true                    offer a Labels button that shows the labels that come with the slide
-     find    [{ key, text }]         structures to find: the slide's labels with that key
+     find    [{ key, text, slide }]  structures to find: the labels with that key (on that slide, if given)
+     count   [{ key, name }]         offer a Count tool, with these categories (a click marks a cell; a click on a mark removes it)
      title, intro                    the heading and the line under it
 
    Events, for the steps that tick themselves:
@@ -26,7 +28,8 @@
      scope:eyepiece                           1         the eyepiece view is switched on
      scope:eye:<slide>:<objective>            1         the eyepiece view is on, at that objective, on that slide
      scope:measure, scope:measure:<slide>     n         how many measurements the student has made (in all; on that slide)
-     scope:find:<key>                         1         the student found a structure */
+     scope:find:<key>                         1         the student found a structure
+     scope:count:<slide>, scope:count:<slide>:<category key>   n   how many things the student has marked on that slide */
 (function () {
   'use strict';
   const LP = window.LP, h = LP.h;
@@ -130,7 +133,11 @@
       h('p', { class: 'lab-intro' }, cfg.intro || 'Drag the slide to move it, and choose an objective lens to change the magnification.'));
     const slideSeg = seg(slides.map((s) => [s.id, s.name]), null, (v) => open(v), 'Slide');
     const objSeg = seg(OBJ.map((o) => [o, o + '×']), null, (v) => setObj(v, true), 'Objective lens');
-    const toolSeg = seg([['move', 'Move'], ['measure', 'Measure']], 'move', (v) => setTool(v), 'Tool');
+    const cats = Array.isArray(cfg.count) ? cfg.count.slice(0, 3) : [];
+    const CAT_COL = ['#17803a', '#1f5fd1', '#e08a00'];
+    const toolSeg = seg([['move', 'Move'], ['measure', 'Measure']].concat(cats.length ? [['count', 'Count']] : []), 'move', (v) => setTool(v), 'Tool');
+    let cat = cats.length ? cats[0].key : null;
+    const catSeg = seg(cats.map((c) => [c.key, c.name]), cat, (v) => { cat = v; }, 'What to count');
     const eyeBtn = h('button', { class: 'btn ghost small', type: 'button', 'aria-pressed': 'false', title: 'Look through the eyepiece, with its graticule (key E)' }, 'Eyepiece');
     eyeBtn.addEventListener('click', () => setEye(!eyeOn));
     const labelBtn = cfg.labels ? h('button', { class: 'btn ghost small', type: 'button', 'aria-pressed': 'false', title: 'Show the labels that come with the slide' }, 'Labels') : null;
@@ -140,6 +147,8 @@
       h('div', { class: 'controls scope-row' }, slides.length > 1 ? field('Slide', slideSeg.el) : null, field('Objective', objSeg.el)),
       h('div', { class: 'controls scope-row' }, field('Tool', toolSeg.el), eyeBtn, labelBtn)
     ];
+    const catRow = cats.length ? h('div', { class: 'controls scope-row', hidden: true }, field('Counting', catSeg.el)) : null;
+    if (catRow) rows.push(catRow);
     if (cfg.find && cfg.find.length) {
       rows.push(h('div', { class: 'controls scope-row' }, h('span', { class: 'scope-k' }, 'Find'),
         ...cfg.find.map((f) => h('button', { class: 'btn ghost small', type: 'button', onclick: () => startFind(f) }, f.text))));
@@ -157,8 +166,11 @@
     const list = h('ol', { class: 'scope-list' });
     const measBox = h('div', { class: 'scope-meas', hidden: true }, h('h4', null, 'Your measurements on this slide'), list,
       h('button', { class: 'btn ghost small', type: 'button', onclick: clearMeasures }, 'Clear them'));
+    const countSum = h('p', { class: 'scope-countsum' });
+    const countBox = h('div', { class: 'scope-meas', hidden: true }, h('h4', null, 'Your count on this slide'), countSum,
+      h('button', { class: 'btn ghost small', type: 'button', onclick: clearCounts }, 'Clear the count'));
     const credit = h('p', { class: 'small muted scope-credit' });
-    el.append(...rows, view, msg, measBox, credit);
+    el.append(...rows, view, msg, measBox, countBox, credit);
     function fail(text) { note.hidden = false; note.replaceChildren(h('p', { class: 'lab-error' }, text)); }
 
     try { await LP.load(api.root + 'assets/vendor/openseadragon/openseadragon.min.js'); }
@@ -184,6 +196,7 @@
     /* ---------- state ---------- */
     const views = api.state('views') || {};       // slide id → { obj, x, y }: the objective and the middle of the view
     let measures = api.state('measures') || [];   // [{ slide, a, b, um, obj }], a and b in image pixels
+    let counts = api.state('counts') || [];       // [{ slide, k, x, y }]: the marks of the Count tool, in image pixels
     let cur = null;                                // the open slide: { id, info, mpp, labels }
     let obj = 10, tool = 'move', eyeOn = false, labelsOn = false;
     let centre = null;                             // the middle of the view, in image pixels of the open slide
@@ -231,7 +244,7 @@
       });
     }
     function startFor(id, info) {
-      const st = cfg.start && cfg.start.slide === id ? cfg.start : {};
+      const st = (cfg.starts && cfg.starts[id]) || (cfg.start && cfg.start.slide === id ? cfg.start : {});
       return { obj: OBJ.includes(st.obj) ? st.obj : 4, x: st.x != null ? (st.x * 1000) / info.mpp : info.width / 2, y: st.y != null ? (st.y * 1000) / info.mpp : info.height / 2 };
     }
     async function open(id) {
@@ -262,6 +275,7 @@
       api.state('slide', s.id);
       if (await whenSized()) place();
       listMeasures();
+      listCounts();
       draw();
       api.emit('scope:open:' + s.id, 1);
       emitView();
@@ -311,8 +325,10 @@
       tool = t;
       toolSeg.set(t);
       pending = null;
-      view.classList.toggle('measuring', t === 'measure');
+      view.classList.toggle('measuring', t === 'measure' || t === 'count');
+      if (catRow) catRow.hidden = t !== 'count';
       if (t === 'measure') { stopFind(true); say('Drag across what you want to measure. To move the slide again, choose Move.'); }
+      else if (t === 'count') { stopFind(true); say('Click on each one you count. Click on a mark again to remove it. You can still drag to move the slide.'); }
       else if (!findTask) say('');
       drawOver();
     }
@@ -374,8 +390,39 @@
       say('');
     }
 
+    /* ---------- counting ---------- */
+    const mineCounts = () => (cur ? counts.filter((c) => c.slide === cur.id) : []);
+    function countAt(p, screenPos) {
+      const near = mineCounts().find((c) => dist(toScreen(c.x, c.y), screenPos) < 9);
+      if (near) counts = counts.filter((c) => c !== near);
+      else counts.push({ slide: cur.id, k: cat, x: Math.round(p.x), y: Math.round(p.y) });
+      api.state('counts', counts);
+      listCounts();
+      drawOver();
+      const own = mineCounts();
+      const c = cats.find((x) => x.key === cat);
+      say(near ? 'Mark removed.' : c.name + ': ' + own.filter((x) => x.k === cat).length, near ? '' : 'ok');
+      api.emit('scope:count:' + cur.id, own.length);
+      for (const x of cats) api.emit('scope:count:' + cur.id + ':' + x.key, own.filter((m) => m.k === x.key).length);
+    }
+    function listCounts() {
+      const own = mineCounts();
+      countBox.hidden = !cats.length || !own.length;
+      countSum.replaceChildren(...cats.map((c, i) => h('span', { class: 'scope-cat' }, h('i', { style: 'background:' + CAT_COL[i] }), c.name + ': ', h('b', null, String(own.filter((m) => m.k === c.key).length)))),
+        h('span', { class: 'scope-cat' }, 'Total: ', h('b', null, String(own.length))));
+    }
+    function clearCounts() {
+      if (!cur) return;
+      counts = counts.filter((c) => c.slide !== cur.id);
+      api.state('counts', counts);
+      listCounts();
+      drawOver();
+      say('');
+    }
+
     /* ---------- find tasks ---------- */
-    function startFind(f) {
+    async function startFind(f) {
+      if (f.slide && (!cur || cur.id !== f.slide)) await open(f.slide);
       if (!cur) return;
       const labels = cur.labels.filter((L) => L.key === f.key && (L.r || L.poly));
       if (!labels.length) return;
@@ -391,6 +438,7 @@
       drawOver();
     }
     viewer.addHandler('canvas-click', (e) => {
+      if (e.quick && cur && ti() && tool === 'count' && !findTask) { e.preventDefaultAction = true; countAt(toImage(e.position), e.position); return; }
       if (!e.quick || !cur || !findTask || !ti()) return;
       e.preventDefaultAction = true;
       const p = toImage(e.position);
@@ -485,6 +533,13 @@
         const a = toScreen(m.a.x, m.a.y), b = toScreen(m.b.x, m.b.y);
         if (vis(a) || vis(b)) parts.push(line(a, b, fmtLen(m.um), 'meas'));
       }
+      cats.forEach((c, i) => {
+        for (const m of mineCounts()) {
+          if (m.k !== c.key) continue;
+          const q = toScreen(m.x, m.y);
+          if (vis(q)) parts.push('<g class="mark"><circle cx="' + q.x.toFixed(1) + '" cy="' + q.y.toFixed(1) + '" r="6.5" fill="' + CAT_COL[i] + '"/><path d="M' + (q.x - 3).toFixed(1) + ' ' + q.y.toFixed(1) + 'h6M' + q.x.toFixed(1) + ' ' + (q.y - 3).toFixed(1) + 'v6"/></g>');
+        }
+      });
       if (pending && pending.moved) parts.push(line(toScreen(pending.a.x, pending.a.y), toScreen(pending.b.x, pending.b.y), fmtLen(dist(pending.a, pending.b) * cur.mpp), 'meas live'));
       over.innerHTML = parts.join('');
     }

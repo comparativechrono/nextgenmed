@@ -25,6 +25,7 @@
   <h3>By the end of this module you will be able to</h3>
   <ul>
     <li>describe how a virus infects cells and how the immune system responds;</li>
+    <li>find where the immune response happens in a slide of spleen, and estimate how many lymphocytes it holds;</li>
     <li>use the SIR model and R₀ to explain how an epidemic grows and stops;</li>
     <li>use genome sequences to work out how an infection spread;</li>
     <li>explain antibiotic resistance as natural selection;</li>
@@ -75,6 +76,46 @@
       <li data-correct data-why="Right. The immune system responds to antigens, not to whole viruses, and makes memory cells against that protein; no virus is needed, and none can be assembled from one protein's instructions.">The immune system responds to that protein as an antigen and makes memory cells against it</li>
       <li data-why="The vaccine carries instructions for one protein only; a whole virus cannot be built from it.">The vaccine builds a whole virus inside the cell</li>
       <li data-why="mRNA vaccines do not enter the nucleus or change your DNA; the mRNA is broken down within days.">The mRNA becomes part of your DNA</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="spleen" data-lab="spleen" data-time="15">
+  <h2>Inside the spleen</h2>
+  <p>The specific immune response happens in lymphoid tissue: the lymph nodes, the tonsils, patches in the wall of the gut, and the spleen, which filters the blood. The lab has a slide of human spleen from the GTEx project.</p>
+  <p>Two kinds of tissue make up the spleen. The <dfn data-def="The parts of the spleen packed with lymphocytes, arranged around small arteries.">white pulp</dfn> is packed with lymphocytes, arranged around small arteries called central arterioles. Here B cells and T cells meet antigens carried in the blood, and a B cell whose antibody fits an antigen divides again and again, making plasma cells and memory cells. The <dfn data-def="The parts of the spleen full of blood, where old and damaged red blood cells are removed.">red pulp</dfn> around it is full of blood, and there old and damaged red blood cells are taken out of circulation.</p>
+  <button class="try" type="button" data-open-lab="spleen">Open the microscope</button>
+  <div class="activity">
+    <p class="act-t">White pulp and red pulp</p>
+    <ol class="steps">
+      <li data-task="m12-sp-find">At 4×, find the white pulp: dark purple patches, often with a small artery near the middle.</li>
+      <li data-task="m12-sp-meas" data-auto="scope:measure:spleen>=3">Choose Measure, and measure across three patches of white pulp.</li>
+      <li data-task="m12-sp-40" data-auto="scope:mag:spleen>=40">At 40×, compare the white pulp, packed with small round lymphocytes, with the red pulp.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m12-sp-width" data-type="num" data-answer="380" data-tol="180" data-unit="µm">
+    <p class="q-text">What is the mean width of the patches of white pulp you measured?</p>
+    <div class="q-model">The patches on this slide are about 250 to 550 µm across, up to half a millimetre. They grow when the immune system is busy, as B cells that have met their antigen divide.</div>
+  </div>
+  <div class="q" data-q="m12-sp-stain">
+    <p class="q-text">Why does the white pulp look purple, and the red pulp pink?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. A lymphocyte is little more than a nucleus with a thin rim of cytoplasm, so haematoxylin colours the white pulp purple. Red blood cells have no nucleus, and eosin colours them pink.">The white pulp is packed with lymphocytes, which are mostly nucleus; the red pulp is full of red blood cells, which have no nucleus</li>
+      <li data-why="The colours come from the stain, haematoxylin and eosin, not from the cells' own colour.">Lymphocytes are naturally purple, and red blood cells are red</li>
+      <li data-why="Both kinds of pulp have a blood supply. The difference is in which cells fill them.">The white pulp has no blood vessels</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m12-sp-cells" data-type="num" data-answer="1.12e5" data-tolpct="15">
+    <p class="q-text">Treat a patch of white pulp as a ball 400 µm across, and a lymphocyte as a ball 7 µm across. If lymphocytes fill about 60% of the patch, roughly how many are there in it? Give your answer in standard form.</p>
+    <p class="q-hint">The volume of a ball is ⁴⁄₃πr³. You can save work: the ratio of the two volumes is (400 ÷ 7)³.</p>
+    <div class="q-model">(400 ÷ 7)³ = 1.87 × 10⁵, and 60% of that is about 1.1 × 10⁵: a hundred thousand lymphocytes in one patch, each with its own receptor.</div>
+  </div>
+  <div class="q" data-q="m12-sp-sickle">
+    <p class="q-text">In sickle cell disease (module 5), sickled cells block the small vessels of the spleen, and many children lose the use of it. Why are they given extra vaccines and daily antibiotics?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Without a working spleen, bacteria in the blood are not filtered out, and the white pulp is not there to start an immune response against them, so infections can become serious fast.">Without a working spleen, bacteria in the blood are not filtered out or met by the spleen's lymphocytes</li>
+      <li data-why="The spleen does not make antibiotics. It helps the body respond to bacteria in the blood.">The spleen makes antibiotics, which they no longer have</li>
+      <li data-why="Red blood cells carry oxygen. Losing the spleen does not stop them doing that.">Without a spleen, red blood cells cannot carry oxygen</li>
     </ul>
   </div>
 </section>
@@ -261,6 +302,13 @@
         "text": "Both proteins carry sugar chains (orange), which the virus uses to hide parts of its surface from antibodies. The grey sphere in ACE2 is a zinc ion, needed for its own job in the body." }
     ] }
   </script></div>
+  <div class="lab" data-lab="spleen" data-kind="scope" data-title="Microscope"><script type="application/json">
+{"title": "The spleen under the microscope",
+ "intro": "Drag the slide to move it, and choose an objective lens to change the magnification. Labels shows some of the structures, once you have looked for them yourself.",
+ "slides": [{"id": "spleen", "name": "Spleen"}],
+ "start": {"slide": "spleen", "obj": 4, "x": 2.08, "y": 1.33},
+ "labels": true}
+</script></div>
   <div class="lab" data-lab="sir" data-title="Epidemic"></div>
   <div class="lab" data-lab="outbreak" data-title="Outbreak"></div>
   <div class="lab" data-lab="resistance" data-title="Resistance"></div>
@@ -287,6 +335,7 @@
 <script src="../assets/js/labs/common.js"></script>
 <script src="../assets/js/labs/mol3d.js"></script>
 <script src="../assets/js/labs/biowasm.js"></script>
+<script src="../assets/js/labs/scope.js"></script>
 <script src="../assets/js/labs/sir.js"></script>
 <script src="../assets/js/labs/outbreak.js"></script>
 <script src="../assets/js/labs/resistance.js"></script>
