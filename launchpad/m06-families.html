@@ -28,6 +28,7 @@
     <li>work out risks with tree diagrams, the binomial distribution and conditional probability;</li>
     <li>use the chi-squared test to decide whether results fit an expected ratio;</li>
     <li>use the Hardy–Weinberg equations, and explain genetic drift;</li>
+    <li>read an ECG: measure a heart rate and the PR and QT intervals, recognise ectopic beats and fibrillation, and explain why a long QT runs in families;</li>
     <li>discuss the right to know, and not to know, your genetic future.</li>
   </ul>
   <div class="q" data-q="m6-warm">
@@ -203,6 +204,91 @@
   </div>
 </section>
 
+<section class="chapter" id="heart" data-lab="ecg" data-time="20">
+  <h2>A heart rhythm that runs in families</h2>
+  <p>Ellie is 15. Last summer she fainted while swimming, and her friends pulled her out of the pool. In hospital her ECG showed a long QT interval, and a genetic test found a variant in <em>KCNQ1</em>, a gene for a potassium channel in heart muscle cells. She has long QT syndrome, which affects about 1 person in 2,000. It is usually autosomal dominant, like Huntington's disease, so her family needs a genetic counsellor too.</p>
+  <h3>What an ECG shows</h3>
+  <p>An <dfn data-def="An electrocardiogram: a recording, from electrodes on the skin, of the electrical activity that spreads through the heart with each beat.">ECG</dfn> records, from electrodes on the skin, the electrical activity that spreads through the heart with each beat. Each beat starts in the <dfn data-def="The sinoatrial node: a group of cells in the wall of the right atrium that starts each heartbeat. It is the heart's pacemaker.">sinoatrial node</dfn> (SAN), the heart's pacemaker. A wave of electrical activity spreads over the atria, which contract. The <dfn data-def="The atrioventricular node: a group of cells between the atria and the ventricles that delays the impulse, then passes it on to the bundle of His.">atrioventricular node</dfn> (AVN) holds it back for a moment, so that the atria finish emptying, then passes it down the bundle of His and the Purkyne fibres to the bottom of the ventricles, which contract from the bottom up.</p>
+  <ul>
+    <li>The <strong>P wave</strong> is the atria depolarising.</li>
+    <li>The <strong>QRS complex</strong> is the ventricles depolarising. It is the largest wave, because the ventricles have the most muscle.</li>
+    <li>The <strong>T wave</strong> is the ventricles repolarising: their cells resetting, ready for the next beat.</li>
+  </ul>
+  <p>ECG paper moves at 25 mm a second, so each small square is 0.04 s and each large square 0.2 s. The time between two R waves, the tops of two QRS complexes, is one beat, so the heart rate in beats a minute is 60 ÷ the R–R interval in seconds.</p>
+  <div class="formula">heart rate (beats a minute) = 60 ÷ R–R interval (s)</div>
+  <button class="try" type="button" data-open-lab="ecg">Open the ECG</button>
+  <div class="activity">
+    <p class="act-t">Read a healthy ECG</p>
+    <ol class="steps">
+      <li data-task="m6-ecg-rr" data-auto="ecg:rr:healthy>=1">On "A healthy heart", switch on the calipers and drag them onto the tops of two neighbouring R waves.</li>
+      <li data-task="m6-ecg-pr">Measure the PR interval, from the start of the P wave to the start of the QRS complex.</li>
+      <li data-task="m6-ecg-qt">Measure the QT interval, from the start of the QRS complex to the end of the T wave.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-ecg-rate" data-type="num" data-answer="72" data-tol="8" data-unit="beats a minute">
+    <p class="q-text">What is this man's heart rate?</p>
+    <p class="q-hint">Measure the R–R interval in seconds, then divide 60 by it.</p>
+    <div class="q-model">His R–R intervals are about 0.83 s, and 60 ÷ 0.83 = 72 beats a minute: a normal resting rate. Below 60 is called bradycardia, and above 100 tachycardia.</div>
+  </div>
+  <div class="q" data-q="m6-ecg-pri" data-type="num" data-answer="0.17" data-tol="0.04" data-unit="s">
+    <p class="q-text">How long is his PR interval?</p>
+    <div class="q-model">About 0.17 s, a little over four small squares. Most of it is the delay at the AVN. A PR interval longer than 0.2 s means the impulse is slow to get through.</div>
+  </div>
+  <div class="q" data-q="m6-ecg-qti" data-type="num" data-answer="0.40" data-tol="0.05" data-unit="s">
+    <p class="q-text">How long is his QT interval?</p>
+    <div class="q-model">About 0.40 s, ten small squares: the time from the start of the ventricles depolarising to the end of their repolarising.</div>
+  </div>
+  <h3>Abnormal rhythms</h3>
+  <p>Ectopic beats start somewhere other than the SAN, and come early. In fibrillation, part of the heart quivers instead of contracting together. The lab has a real example of each.</p>
+  <div class="activity">
+    <p class="act-t">Two abnormal rhythms</p>
+    <ol class="steps">
+      <li data-task="m6-ecg-ect" data-auto="ecg:open:ectopic">Open "Ectopic beats" and switch on the labels. Cardiologists marked each beat: N is a normal beat, and V a beat that started in the ventricles.</li>
+      <li data-task="m6-ecg-af" data-auto="ecg:rr:af>=3">Open "Atrial fibrillation" and find where the rhythm changes. Look for the P waves before and after, and measure a few R–R intervals.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m6-ecg-v">
+    <p class="q-text">How are the ventricular ectopic beats different from the normal beats?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The impulse starts in the ventricles and spreads slowly through the muscle instead of along the Purkyne fibres, so the QRS is wide and strange, and no P wave comes before it.">They come early, have no P wave before them, and a wide, odd-shaped QRS</li>
+      <li data-why="An ectopic beat has no P wave before it: the atria haven't started it.">They have a taller P wave</li>
+      <li data-why="They come early, not late, and a pause often follows them.">They come later than the normal beats</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-ecg-afq">
+    <p class="q-text">Once the atria fibrillate, why do the R–R intervals vary with no pattern?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Without a single wave from the SAN there are no P waves, and the impulses that happen to get through the AVN come at random times.">The atria no longer contract together, so impulses reach the AVN irregularly, and only some get through</li>
+      <li data-why="The ventricles are still working. It is the atria that are fibrillating.">The ventricles stop contracting</li>
+      <li data-why="The SAN's signal is lost among the chaotic activity of the atria, and does not set the rhythm.">The SAN beats faster and faster</li>
+    </ul>
+  </div>
+  <h3>A long QT</h3>
+  <p>The QT interval gets shorter as the heart rate rises, so doctors correct it for the rate. One common way is Bazett's formula. In Ellie's kind of long QT syndrome the potassium channels let too little potassium out of the heart muscle cells, so they take longer to repolarise and the QT is long. Then a dangerous rhythm can start, often during exercise: swimming is a well-known trigger.</p>
+  <div class="formula">QTc = QT ÷ √(R–R interval)<span class="note-in">with both in seconds; a QTc of 0.48 s (480 ms) or more is one of the strongest signs of long QT syndrome</span></div>
+  <div class="q" data-q="m6-ecg-qtc" data-type="num" data-answer="581" data-tolpct="2" data-unit="ms">
+    <p class="q-text">Ellie's QT interval is 0.52 s and her R–R interval 0.80 s. What is her QTc, in milliseconds?</p>
+    <p class="q-hint">√0.80 = 0.894. Divide, then multiply by 1000 to change seconds into milliseconds.</p>
+    <div class="q-model">0.52 ÷ √0.80 = 0.52 ÷ 0.894 = 0.581 s, or 581 ms: well above 480 ms.</div>
+  </div>
+  <div class="q" data-q="m6-ecg-brother">
+    <p class="q-text">Ellie's father carries the same <em>KCNQ1</em> variant; her mother does not. What is the chance that her younger brother inherited it?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Her father has one copy of the variant, and passes on either it or his other copy, so each of his children has a 1 in 2 chance, whatever happened to their brothers and sisters.">1 in 2</li>
+      <li data-why="1 in 4 is the chance of a child with a recessive condition when both parents are carriers. Here one copy is enough, and only the father has it.">1 in 4</li>
+      <li data-why="The variant itself never skips a generation: each of her father's children has a 1 in 2 chance of inheriting it. Some carriers have no symptoms, which can make a condition like this seem to skip one.">None: it skips a generation</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m6-ecg-aunt">
+    <p class="q-text">Ellie's aunt, her father's sister, has a normal ECG. Should she still be offered the genetic test?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. Some people who carry a variant like this have a normal QT at rest. If she has it, she can avoid medicines that lengthen the QT, take a beta blocker if her doctors advise it, and her children can be tested too.">Yes: some people who carry the variant have a normal ECG at rest</li>
+      <li data-why="A normal resting ECG does not rule it out. This is why families are offered genetic tests as well as ECGs.">No: a normal ECG shows that she doesn't have it</li>
+      <li data-why="Many people are glad to know: it can be treated, and dangerous situations can be avoided. But it is her choice whether to have the test, which is the subject of this module's ethics lab.">No: there is nothing she could do about it anyway</li>
+    </ul>
+  </div>
+</section>
+
 <section class="chapter" id="ethics" data-lab="ethics" data-time="14">
   <h2>Ethics lab: the right not to know</h2>
   <p>Huntington's disease is caused by an expanded section of the HTT gene. It usually starts between the ages of 30 and 50, slowly affecting movement, thinking and mood, and there is not yet a cure. Each child of an affected parent has a 1 in 2 chance of inheriting it. A predictive test can tell them, years before any symptoms, whether they have.</p>
@@ -258,6 +344,11 @@
   <div class="lab" data-lab="chance" data-title="Probability"></div>
   <div class="lab" data-lab="chi" data-title="Chi-squared"></div>
   <div class="lab" data-lab="hw" data-title="Populations"></div>
+  <div class="lab" data-lab="ecg" data-title="ECG"><script type="application/json">
+{"title": "The ECG",
+ "intro": "Real ECGs from PhysioNet, drawn on ECG paper. Drag the trace to move along it. Switch on the calipers and drag their two lines to measure the time between two points.",
+ "recordings": [{"id": "ecg-healthy", "name": "A healthy heart"}, {"id": "ecg-ectopic", "name": "Ectopic beats"}, {"id": "ecg-af", "name": "Atrial fibrillation"}]}
+</script></div>
   <div class="lab" data-lab="ethics" data-title="Ethics lab"><script type="application/json">
   { "title": "One test, two futures",
     "scenario": "<p>Alex and Sam are identical twins, aged 25. Their mother has Huntington's disease. Identical twins have the same genome, so if one of them has inherited the expanded gene, so has the other.</p><p>Alex wants the predictive test: <i>I can't plan my life without knowing.</i> Sam does not want to know, and says that if Alex is tested, Sam will find out too, whether Sam likes it or not.</p>",
@@ -283,6 +374,7 @@
 <script src="../assets/js/labs/chance.js"></script>
 <script src="../assets/js/labs/chi.js"></script>
 <script src="../assets/js/labs/hw.js"></script>
+<script src="../assets/js/labs/ecg.js"></script>
 <script src="../assets/js/labs/ethics.js"></script>
 </body>
 </html>

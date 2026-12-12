@@ -295,3 +295,15 @@ table.xl td, table.xl th { text-align: left; }
 .ob-table { border-collapse: collapse; margin-top: .4rem; font-variant-numeric: tabular-nums; }
 .ob-table th, .ob-table td { border: 1px solid var(--line); padding: .25rem .5rem; text-align: left; }
 @media (max-width: 560px) { .ob-top { grid-template-columns: 1fr; } .ob-bath { width: 86px; margin: 0 auto; } }
+
+/* ecg: ECG paper and calipers */
+.ecg-paper { display: block; width: 100%; height: 260px; margin: .4rem 0 .2rem; border: 1px solid #ecc4bf; border-radius: var(--r-m); cursor: grab; touch-action: pan-y; }
+.ecg-paper:active { cursor: grabbing; }
+.ecg-paper:focus-visible { outline: none; box-shadow: var(--focus); }
+.ecg-slider { display: block; width: 100%; accent-color: var(--ink); margin: .2rem 0 .4rem; }
+.lab .ecg-read { font-variant-numeric: tabular-nums; }
+.ecg-lab .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ecg-about { color: var(--ink-2); max-width: 70ch; }
+.ecg-credit { margin-bottom: .2rem; }
+.ecg-cite summary { cursor: pointer; }
+.ecg-cite p { margin: .35rem 0 0; overflow-wrap: anywhere; }

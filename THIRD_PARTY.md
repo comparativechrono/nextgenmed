@@ -11,7 +11,7 @@ terms. Full licence texts are kept beside the files they cover.
 | **NGL Viewer** | 2.5.0 | The 3D molecule labs (modules 1, 5, 7, 8, 12) | MIT, see `assets/vendor/ngl/LICENSE` | <https://nglviewer.org/> |
 | **Biowasm** programs and the **Aioli** runner | base 1.0.0, seq-align 2017.10.18, Kalign 3.3.1, FastTree 2.1.11 | Real bioinformatics programs, compiled to WebAssembly, in modules 4 and 12 | MIT, see `assets/vendor/biowasm/LICENSE.txt`; the programs keep their own licences (seq-align: public domain; Kalign: GPL-3.0; FastTree: GPL-2.0-or-later) | <https://biowasm.com/> |
 | **sql.js** | 1.17.0 | SQLite in the browser, for the SQL lab in module 9 | MIT, see `assets/vendor/sqljs/LICENSE`; SQLite itself is public domain | <https://sql.js.org/> |
-| **OpenSeadragon** | 5.0.1 (the minified release build, unchanged) | Draws the microscope's slides (modules 1 and 8) | BSD 3-clause, see `assets/vendor/openseadragon/LICENSE.txt` | <https://openseadragon.github.io/> |
+| **OpenSeadragon** | 5.0.1 (the minified release build, unchanged) | Draws the microscope's slides (modules 1, 7, 8, 10, 11 and 12) | BSD 3-clause, see `assets/vendor/openseadragon/LICENSE.txt` | <https://openseadragon.github.io/> |
 
 Local changes to the Biowasm runtime are described in `assets/vendor/biowasm/RUNTIME-PATCHES.txt`,
 with the reason for each one. They were made so that the programs behave in a web page as they do on
@@ -48,6 +48,9 @@ Protein Data Bank entries are released without restriction on use (CC0). The seq
 (NCBI, Ensembl, UniProt) place no restriction on the use of the sequences themselves. Each is cited
 on the page that uses it, and in the credits on the about page.
 
+Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
+"Sequencing costs" data, which is in the public domain.
+
 ## The organ bath
 
 The organ bath lab in module 8 (`assets/js/labs/organbath.js`) uses the model of the organ bath in the
@@ -72,8 +75,26 @@ pyramid of WebP tiles in one file (`tiles.pack`), an index of the tiles (`tiles.
 | `haemocytometer/` | A drawing of an improved Neubauer haemocytometer holding cells mixed 1:1 with trypan blue | Drawn for the BMS workbench (not a photograph). CC0 1.0 |
 | `stage-micrometer/` | A drawing of a stage micrometer: 1 mm in 100 divisions of 10 µm | Drawn for the BMS workbench (not a photograph). CC0 1.0 |
 
-Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
-"Sequencing costs" data, which is in the public domain.
+## Recordings in `assets/recordings/`
+
+The ECG lab in module 6 (`assets/js/labs/ecg.js`) shows three ECGs from open-access databases on
+[PhysioNet](https://physionet.org/), copied from the [BMS workbench](https://github.com/comparativechrono/BMS-workbench)
+in the format its recorder uses: a description (`<id>.json`, which also gives the source, licence and citations of the
+recording, and the beats and rhythms its database marks) and the samples (`<id>.bin`, 16-bit integers). The workbench
+keeps several channels of each recording; for Launchpad only one lead of each was kept, as each JSON file's
+`source.changes` says. The files are under the **Open Data Commons Attribution License v1.0** (ODC-By 1.0).
+
+| Recording | What it is | Source and citations |
+|---|---|---|
+| `ecg-healthy` | Lead II of the resting ECG of a healthy 29-year-old man: 30 s (5–35 s) of record `patient182/s0308lre`, resampled by the workbench from 1000 to 500 samples a second | The **PTB Diagnostic ECG Database** (version 1.0.0), [physionet.org/content/ptbdb/1.0.0](https://physionet.org/content/ptbdb/1.0.0/). *Bousseljot R, Kreiseler D, Schnabel A. Nutzung der EKG-Signaldatenbank CARDIODAT der PTB über das Internet. Biomedizinische Technik 40, Ergänzungsband 1, S 317 (1995).* *PTB Diagnostic ECG Database (version 1.0.0). PhysioNet. https://doi.org/10.13026/C28C71.* |
+| `ecg-ectopic` | One minute (10–70 s) of record 119, a modified lead II, with ventricular ectopic beats and ventricular bigeminy; the beats and rhythms were labelled by cardiologists | The **MIT-BIH Arrhythmia Database** (version 1.0.0), [physionet.org/content/mitdb/1.0.0](https://physionet.org/content/mitdb/1.0.0/). *Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng in Med and Biol 20(3):45–50 (2001).* *Moody G, Mark R. MIT-BIH Arrhythmia Database (version 1.0.0). PhysioNet (2005). https://doi.org/10.13026/C2F305.* |
+| `ecg-af` | 49.5 s (8566–8615.5 s) of the second channel of record 04048, an ambulatory ECG, in which sinus rhythm turns into atrial fibrillation; the rhythms are as the database marks them, except that its "other rhythms" are shown as sinus rhythm, which the P waves and regular beats show it to be | The **MIT-BIH Atrial Fibrillation Database** (version 1.0.0), [physionet.org/content/afdb/1.0.0](https://physionet.org/content/afdb/1.0.0/). *Moody GB, Mark RG. A new method for detecting atrial fibrillation using R-R intervals. Computers in Cardiology 10:227–230 (1983).* *Moody G, Mark R. MIT-BIH Atrial Fibrillation Database (version 1.0.0). PhysioNet (2000). https://doi.org/10.13026/C2MW2D.* |
+
+PhysioNet itself is cited as it asks: *Pollard T, Moody BE, Lehman L, et al. PhysioNet as a global platform for
+biomedical research. Nature Health (2026). <https://doi.org/10.1038/s44360-026-00096-z>*, and the older standard
+citation, *Goldberger AL, Amaral LAN, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new
+research resource for complex physiologic signals. Circulation 101(23):e215–e220 (2000).
+<https://doi.org/10.1161/01.CIR.101.23.e215>*. The lab shows the citations of each recording under it.
 
 ## The avatar maker
 

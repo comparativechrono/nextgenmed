@@ -241,12 +241,13 @@
         ['risk', 'Probability and risk', ['maths']],
         ['chi', 'Is the ratio right? The chi-squared test', ['maths', 'bio', 'cs']],
         ['hardy', 'Genes in populations', ['bio', 'maths']],
+        ['heart', 'A heart rhythm that runs in families', ['bio', 'maths']],
         ['ethics', 'Ethics lab: the right not to know', ['ethics']],
         ['career', 'Career file: the genetic counsellor', ['bio']]
       ],
       spec: [
-        ['aqa-bio', '3.7.1', 'Inheritance, including sex-linkage, codominance and the chi-squared test'], ['aqa-bio', '3.7.2', 'Populations and the Hardy–Weinberg principle'], ['aqa-bio', '3.8.4.2', 'Screening, genetic counselling and personalised medicine'],
-        ['ocr-bio', '6.1.2(b), (c), (f)', 'Genetic diagrams; the chi-squared test; Hardy–Weinberg'],
+        ['aqa-bio', '3.7.1', 'Inheritance, including sex-linkage, codominance and the chi-squared test'], ['aqa-bio', '3.7.2', 'Populations and the Hardy–Weinberg principle'], ['aqa-bio', '3.8.4.2', 'Screening, genetic counselling and personalised medicine'], ['aqa-bio', '3.6.1.3', 'Control of heart rate: the SAN, AVN, bundle of His and Purkyne tissue'],
+        ['ocr-bio', '6.1.2(b), (c), (f)', 'Genetic diagrams; the chi-squared test; Hardy–Weinberg'], ['ocr-bio', '3.1.2(g), (h)', 'How the heartbeat is started and coordinated; ECG traces'],
         ['maths', 'M1, M2', 'Independent events; conditional probability and tree diagrams'], ['maths', 'N1', 'Discrete distributions (binomial)'], ['maths', 'O1', 'The language of hypothesis testing'],
         ['aqa-cs', '4.1.1.8', 'Random number generation'],
         ['aqa-phil', '3.2.1', 'Kantian ethics; utilitarianism'], ['aqa-phil', '3.2.2', 'Applied ethics: telling lies'], ['ocr-rs', 'H573/02', 'Kantian ethics; utilitarianism']

@@ -1,0 +1,95 @@
+{
+ "format": "bms-recording-1",
+ "id": "ecg-healthy",
+ "title": "A healthy heart",
+ "group": "The ECG",
+ "summary": "Lead II of the resting ECG of a healthy 29-year-old man.",
+ "description": "Thirty seconds of the resting ECG of a healthy 29-year-old man, in lead II, which records the voltage between the right arm and the left leg. The impulse usually spreads through the heart in about that direction, so in lead II the P wave, the QRS complex and the T wave all point up. That is why lead II is the lead most often used to show the heart's rhythm.",
+ "look_for": [
+  "The P wave, the QRS complex and the T wave of each beat",
+  "The PR and QT intervals",
+  "The R–R intervals, and the heart rate they give"
+ ],
+ "fs": 500,
+ "n": 15000,
+ "duration": 30.0,
+ "file": "ecg-healthy.bin",
+ "channels": [
+  {
+   "name": "Lead II",
+   "short": "II",
+   "units": "mV",
+   "kind": "ecg",
+   "scale": 2.08613e-05,
+   "offset": 0.418105,
+   "range": [
+    -0.3684,
+    1.205
+   ]
+  }
+ ],
+ "view": {
+  "t0": 0
+ },
+ "beats": {
+  "t": [
+   0.544,
+   1.406,
+   2.266,
+   3.132,
+   3.98,
+   4.82,
+   5.662,
+   6.49,
+   7.308,
+   8.138,
+   8.968,
+   9.792,
+   10.62,
+   11.448,
+   12.246,
+   13.056,
+   13.87,
+   14.71,
+   15.526,
+   16.356,
+   17.188,
+   18.02,
+   18.846,
+   19.682,
+   20.516,
+   21.35,
+   22.174,
+   23.002,
+   23.834,
+   24.656,
+   25.47,
+   26.286,
+   27.104,
+   27.938,
+   28.75,
+   29.566
+  ]
+ },
+ "subject": {
+  "age": 29,
+  "sex": "man",
+  "notes": "A healthy volunteer (a control of the PTB database)."
+ },
+ "source": {
+  "database": "PTB Diagnostic ECG Database",
+  "version": "1.0.0",
+  "url": "https://physionet.org/content/ptbdb/1.0.0/",
+  "record": "patient182/s0308lre",
+  "excerpt": "30 s (5–35 s) of",
+  "licence": "Open Data Commons Attribution License v1.0",
+  "licence_url": "https://physionet.org/content/ptbdb/view-license/1.0.0/",
+  "doi": "https://doi.org/10.13026/C28C71",
+  "cite_database": "PTB Diagnostic ECG Database (version 1.0.0). PhysioNet. https://doi.org/10.13026/C28C71",
+  "cite_original": "Bousseljot R, Kreiseler D, Schnabel A. Nutzung der EKG-Signaldatenbank CARDIODAT der PTB über das Internet. Biomedizinische Technik 40, Ergänzungsband 1, S 317 (1995).",
+  "cite_physionet": "Goldberger AL, Amaral LAN, Glass L, Hausdorff JM, Ivanov PCh, Mark RG, Mietus JE, Moody GB, Peng C-K, Stanley HE. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation 101(23):e215–e220 (2000). https://doi.org/10.1161/01.CIR.101.23.e215 – and, as PhysioNet now asks: Pollard T, Moody BE, Lehman L, et al. PhysioNet as a global platform for biomedical research. Nature Health (2026). https://doi.org/10.1038/s44360-026-00096-z",
+  "changes": "A 30-second excerpt, resampled from 1000 to 500 samples a second (which loses nothing of the ECG); the samples are stored as 16-bit numbers. For Launchpad, only the Lead II channel was kept."
+ },
+ "bytes": 360000,
+ "from": "ecg-12lead"
+}
