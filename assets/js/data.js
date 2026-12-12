@@ -318,6 +318,7 @@
       chapters: [
         ['mission', 'A child without a diagnosis', ['bio']],
         ['denovo', 'Where new variants come from', ['bio']],
+        ['testis', 'Where sperm are made', ['bio', 'maths']],
         ['filter', 'One change among millions', ['cs', 'bio']],
         ['phenotype', 'Matching a child to a gene', ['bio', 'cs']],
         ['screen', 'Screening tests and Bayes', ['maths']],
@@ -325,10 +326,10 @@
         ['career', 'Career file: the consultant geneticist', ['bio']]
       ],
       spec: [
-        ['aqa-bio', '3.4.3', 'Genetic diversity from mutation and meiosis'], ['aqa-bio', '3.8.3', 'Using genome projects'], ['aqa-bio', '3.8.4.2', 'Screening for heritable conditions'],
-        ['ocr-bio', '2.1.6(f), (g)', 'Meiosis'], ['ocr-bio', '6.1.1(a)', 'Gene mutations'], ['ocr-bio', '6.1.3(b)', 'Genome-wide comparisons'],
+        ['aqa-bio', '3.4.3', 'Genetic diversity from mutation and meiosis'], ['aqa-bio', '3.2.1.3', 'Methods of studying cells: measuring with an optical microscope; artefacts'], ['aqa-bio', '3.8.3', 'Using genome projects'], ['aqa-bio', '3.8.4.2', 'Screening for heritable conditions'],
+        ['ocr-bio', '2.1.6(f), (g)', 'Meiosis'], ['ocr-bio', '2.1.6(h), (j)', 'Specialised cells, including sperm cells; stem cells'], ['ocr-bio', '6.1.1(a)', 'Gene mutations'], ['ocr-bio', '6.1.3(b)', 'Genome-wide comparisons'],
         ['aqa-cs', '4.1.1.5', 'Boolean operations'], ['ocr-cs', '1.4.3', 'Boolean algebra'], ['ocr-cs', '2.1.4', 'Thinking logically'],
-        ['maths', 'M2', 'Conditional probability'], ['maths', 'M3', 'Modelling with probability'],
+        ['maths', 'M2', 'Conditional probability'], ['maths', 'M3', 'Modelling with probability'], ['maths', 'OT2.5', 'Making reasoned estimates'],
         ['aqa-rs', '7062 paper 1', 'Issues of human life and death'], ['aqa-phil', '3.2.1', 'Kantian ethics; utilitarianism']
       ] },
 

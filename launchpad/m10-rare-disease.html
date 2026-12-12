@@ -26,6 +26,7 @@
   <h3>By the end of this module you will be able to</h3>
   <ul>
     <li>explain how new mutations arise, and how meiosis creates genetic variation;</li>
+    <li>measure the tubules where sperm are made, find the cells that keep dividing, and tell an artefact from real tissue;</li>
     <li>use Boolean logic to filter millions of variants down to a few;</li>
     <li>match a patient's features to a gene, giving rare features more weight;</li>
     <li>use Bayes' theorem to work out what a positive screening result means;</li>
@@ -78,6 +79,54 @@
       <li data-why="A dominant condition carried by a parent would give 1 in 2, but neither parent carries this variant in their blood.">1 in 2</li>
       <li data-why="It is very low, but a parent can carry the variant in some egg or sperm cells, so it is not impossible.">Zero</li>
     </ul>
+  </div>
+</section>
+
+<section class="chapter" id="testis" data-lab="testis" data-time="16">
+  <h2>Where sperm are made</h2>
+  <p>Most new variants come from the father because the cells that make sperm keep dividing all through his life. You can see those cells in the lab, on a slide of human testis from the GTEx project, stained so that nuclei are purple.</p>
+  <p>A testis is packed with <dfn data-def="The coiled tubes in a testis in which sperm are made. Each is about 0.2 mm across.">seminiferous tubules</dfn>, and on the slide most of them have been cut across, so they look like rings. Against the wall of each tubule sit <dfn data-def="Stem cells at the edge of the seminiferous tubules. They divide by mitosis all through a man's adult life, making more spermatogonia and the cells that go on to make sperm.">spermatogonia</dfn>: stem cells that divide by mitosis, making more spermatogonia and the cells that will become sperm. Further in are spermatocytes, the largest cells, which are going through meiosis. Nearer the middle are spermatids, smaller cells that are turning into sperm. In the spaces between the tubules, groups of Leydig cells make testosterone.</p>
+  <p>Not everything on a slide is part of the tissue. Making a slide can trap air, fold or tear the section, or leave specks of dust, and these <dfn data-def="Something on a slide or a micrograph that was made by preparing it, and is not part of the tissue.">artefacts</dfn> can fool you. There is one on this slide.</p>
+  <button class="try" type="button" data-open-lab="testis">Open the microscope</button>
+  <div class="activity">
+    <p class="act-t">Inside the tubules</p>
+    <ol class="steps">
+      <li data-task="m10-tes-round">At 10×, find a tubule cut straight across, so that it looks round.</li>
+      <li data-task="m10-tes-meas" data-auto="scope:measure:testis>=3">Choose Measure, and measure across three round tubules.</li>
+      <li data-task="m10-tes-40" data-auto="scope:mag:testis>=40">At 40×, follow the cells from the wall of a tubule to the middle: spermatogonia, then spermatocytes with their large nuclei, then spermatids.</li>
+      <li data-task="m10-tes-art" data-auto="scope:find:bubble">Find the artefact.</li>
+    </ol>
+  </div>
+  <div class="q" data-q="m10-tes-width" data-type="num" data-answer="190" data-tol="60" data-unit="µm">
+    <p class="q-text">What is the mean diameter of the tubules you measured?</p>
+    <p class="q-hint">Measure from the outside of the wall on one side to the outside of the wall on the other, through the middle.</p>
+    <div class="q-model">The round tubules on this slide are about 170 to 210 µm across, about a fifth of a millimetre.</div>
+  </div>
+  <div class="q" data-q="m10-tes-where">
+    <p class="q-text">Where are the cells that keep dividing all through a man's life?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. The spermatogonia sit against the tubule's wall. They divide by mitosis to make more of themselves, and some of the cells they make go on into meiosis and become sperm.">Against the wall of each tubule</li>
+      <li data-why="The middle of a tubule (the lumen) is where the finished sperm end up, ready to leave the testis.">In the middle of each tubule</li>
+      <li data-why="Between the tubules are blood vessels and the Leydig cells, which make testosterone. They don't make sperm.">In the spaces between the tubules</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-tes-bubble">
+    <p class="q-text">What is the round grey object with a thick dark rim at the top right of the slide?</p>
+    <ul class="opts">
+      <li data-correct data-why="Yes. It is an artefact, made when the slide was prepared, not part of the tissue. For a long time, scientists found it hard to tell artefacts from real parts of cells.">An air bubble trapped under the coverslip when the slide was made</li>
+      <li data-why="It is about 0.4 mm across, wider than a tubule, and it has no nucleus. No cell on this slide is anywhere near that size.">A very large cell</li>
+      <li data-why="A blood vessel would have a wall made of cells and hold blood cells. This has neither.">A blood vessel cut across</li>
+    </ul>
+  </div>
+  <div class="q" data-q="m10-tes-length" data-type="num" data-answer="424" data-tolpct="10" data-unit="m">
+    <p class="q-text">A testis has a volume of about 20 cm³, which is 2 × 10¹³ µm³, and about two thirds of that is seminiferous tubule. If the tubules were one long cylinder 200 µm across, how long would it be?</p>
+    <p class="q-hint">The volume of a cylinder is πr² × its length, so length = volume ÷ πr². The radius is 100 µm. At the end, change micrometres to metres: 1 m = 10⁶ µm.</p>
+    <div class="q-model">The tubules take up ⅔ × 2 × 10¹³ = 1.33 × 10¹³ µm³. A cross-section is π × 100² = 3.14 × 10⁴ µm². So the length is 1.33 × 10¹³ ÷ 3.14 × 10⁴ = 4.2 × 10⁸ µm, about 420 m. That fits what anatomists have counted: several hundred metres of tubule in each testis, in hundreds of tubules each 70 to 80 cm long.</div>
+  </div>
+  <div class="q" data-q="m10-tes-div" data-type="num" data-answer="605" data-tolpct="3">
+    <p class="q-text">A classic estimate is that the cells that make sperm have divided about 30 times by puberty, at about 15, and then divide about 23 times a year. About how many divisions lie behind a sperm made by a 40-year-old man?</p>
+    <p class="q-hint">How many years has he been past puberty? Multiply by 23, then add the 30 divisions before puberty.</p>
+    <div class="q-model">30 + 23 × (40 − 15) = 30 + 575 = 605 divisions. The DNA in an egg has been copied only about 23 times, all before the mother was born, however old she is. Every division copies the DNA again, which is why most new variants come from the father, and more of them as he gets older. Some newer studies suggest that even more divisions happen before puberty, but the count still goes on rising every year.</div>
   </div>
 </section>
 
@@ -221,6 +270,14 @@
 <div class="divider" role="separator" aria-orientation="vertical" aria-label="Drag to resize the reading and the lab"></div>
 <section class="bench" aria-label="Lab">
   <div class="lab" data-lab="denovo" data-title="New mutations"></div>
+  <div class="lab" data-lab="testis" data-kind="scope" data-title="Microscope"><script type="application/json">
+{"title": "The testis under the microscope",
+ "intro": "Drag the slide to move it, and choose an objective lens to change the magnification. Labels shows some of the structures, once you have looked for them yourself.",
+ "slides": [{"id": "testis", "name": "Testis"}],
+ "start": {"slide": "testis", "obj": 4, "x": 1.14, "y": 1.28},
+ "labels": true,
+ "find": [{"key": "bubble", "text": "the artefact"}]}
+</script></div>
   <div class="lab" data-lab="trio" data-title="Filter"></div>
   <div class="lab" data-lab="phenomatch" data-title="Phenotype"></div>
   <div class="lab" data-lab="funnel" data-title="Screening"><script type="application/json">
@@ -253,6 +310,7 @@
 <script src="../assets/js/course.js"></script>
 <script src="../assets/js/labs/common.js"></script>
 <script src="../assets/js/labs/denovo.js"></script>
+<script src="../assets/js/labs/scope.js"></script>
 <script src="../assets/js/labs/trio.js"></script>
 <script src="../assets/js/labs/phenomatch.js"></script>
 <script src="../assets/js/labs/funnel.js"></script>

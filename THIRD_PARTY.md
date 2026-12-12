@@ -50,7 +50,7 @@ on the page that uses it, and in the credits on the about page.
 
 ## Slides in `assets/slides/`
 
-The microscope in modules 1 and 8 shows two slides copied from the
+The microscope in modules 1, 8 and 10 shows three slides copied from the
 [BMS workbench](https://github.com/comparativechrono/BMS-workbench), in the format it uses: an image
 pyramid of WebP tiles in one file (`tiles.pack`), an index of the tiles (`tiles.idx`) and a description
 (`slide.json`, which also gives the source, licence and labels of each slide).
@@ -58,6 +58,7 @@ pyramid of WebP tiles in one file (`tiles.pack`), an index of the tiles (`tiles.
 | Slide | What it is | Source and terms |
 |---|---|---|
 | `liver/` | A region of an H&E-stained section of human liver (GTEx sample GTEX-RWSA-1425) | The **Genotype-Tissue Expression (GTEx) project**, obtained from the **NCI Imaging Data Commons** (collection `gtex`; [doi:10.5281/zenodo.11099100](https://doi.org/10.5281/zenodo.11099100)). **CC BY 4.0**, credit: the GTEx Consortium. A region of the scan was cut out and re-encoded as WebP tiles; nothing else was changed. *The Genotype-Tissue Expression (GTEx) Project was supported by the Common Fund of the Office of the Director of the National Institutes of Health, and by NCI, NHGRI, NHLBI, NIDA, NIMH, and NINDS.* |
+| `testis/` | A region of an H&E-stained section of human testis (GTEx sample GTEX-XAJ8-1325) | As for `liver/`: the **GTEx project** via the **NCI Imaging Data Commons**, **CC BY 4.0**, credit: the GTEx Consortium; a region re-encoded as WebP tiles. We added one label to its `slide.json`, for the air bubble under the coverslip |
 | `stage-micrometer/` | A drawing of a stage micrometer: 1 mm in 100 divisions of 10 µm | Drawn for the BMS workbench (not a photograph). CC0 1.0 |
 
 Sequencing cost figures in module 3 come from the National Human Genome Research Institute's
